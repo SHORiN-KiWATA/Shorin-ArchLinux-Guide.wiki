@@ -35,11 +35,14 @@ ventoy制作的系统盘可以存放多个系统镜像，推荐。
 
 不知道怎么下载的话下载[图吧工具箱](https://www.tbtool.cn/)，在“其他工具”页面里有ventoy
 
-## 进bios关闭安全启动
+## 进BIOS关闭安全启动
 
-进入Bios关闭安全启动（security boot）。不同的机器进bios方法不同，现代电脑通常是esc、f2、delete，如果不行的查找一下自己主板进bios的方法。
+进入BIOS关闭安全启动（security boot）。不同的机器进bios方法不同，现代电脑通常是esc、f2、delete，如果不行的查找一下自己主板进bios的方法。
 
-## 选择bios启动项
+## 选择启动项
 
 启动项选择刚刚制作的系统盘。
 
+### BIOS和UEFI
+
+本文[安装Archlinux](安装ArchLinux.md)一节只包含UEFI+GPT环境下的安装，不涉及BIOS+MBR下安装。如果你的设备不支持UEFI，在安装引导程序的部分会有不同。
