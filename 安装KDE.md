@@ -105,4 +105,36 @@ sudo systemctl enable --now power-profiles-daemon
 sudo flatpak remote-modify flathub --url=https://mirror.sjtu.edu.cn/flathub
 ```
 
+### 睡眠到硬盘
+
+如果需要睡眠到硬盘功能，且之前设置了硬盘swap的话。
+
+1. 添加hook
+
+   ```
+   sudo vim /etc/mkinitcpio.conf
+   ```
+
+   ```
+   在HOOKS()内添加resume,注意需要添加在udev的后面
+   ```
+
+2. 重新生成initramfs
+
+   ```
+   sudo mkinitcpio -P
+   ```
+
+3. 重启电脑
+
+   ```
+   reboot
+   ```
+
+4. 使用命令进行睡眠
+
+   ```
+   systemctl hibernate
+   ```
+
 ### 接下来你自己根据需求决定安装什么软件，进行什么配置。当然，你也可以选择参考我的。
