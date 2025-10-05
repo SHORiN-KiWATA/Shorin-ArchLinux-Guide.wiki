@@ -1,7 +1,7 @@
 # [安装Linux系统前的准备工作](安装任意Linux系统的前期准备工作)
 
 # ArchLinux
- <details open><summary><strong>展开/收缩</strong></summary>
+ <details open><summary><strong>展开/收起</strong></summary>
 
 ## [安装教程](安装ArchLinux)
 
@@ -15,10 +15,20 @@
 - [全局默认文本编辑器](安装桌面环境前的准备.md#全局默认文本编辑器)
 
 - [创建普通用户](安装桌面环境前的准备.md#创建普通用户)
+
 - [允许安装32位软件](安装桌面环境前的准备.md#开启32位源)
+
 - [基础字体](安装桌面环境前的准备.md#字体)
 
 ## [显卡驱动和硬件编解码](显卡驱动和硬件编解码.md)
+
+## [安装桌面环境](如何选择桌面环境)
+
+- [选择桌面环境](如何选择桌面环境)
+
+- [安装GNOME](安装GNOME)
+
+- [安装KDE Plasma](安装KDE)
 
 </details>
 

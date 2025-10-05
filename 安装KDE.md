@@ -1,0 +1,109 @@
+## 安装KDE
+
+[KED-Archwiki](https://wiki.archlinux.org/title/KDE)
+
+```
+pacman -S plasma-meta konsole dolphin flatpak flatpak-kcm kate firefox
+```
+
+出现选项的话选有pipewire和ffmpeg的，字体选noto-fonts
+
+`konsole` 是kde标配终端仿真器
+
+`dolphin` 是kde标配文档管理器
+
+`flatpak` 是flatpak软件
+
+`flatpak-kcm` 通过系统设置管理flatpak应用的权限
+
+`kate` 是标配文本编辑器
+
+`firefox`是linux上最好用的浏览器
+
+- 开启显示管理器
+
+```
+systemctl start sddm
+```
+
+- 登录普通用户
+- 成功后打开konsole设置显示管理器开机自启
+
+```
+sudo systemctl enable sddm 
+```
+
+### 生成home下目录（如果没有的话）
+
+```
+xdg-user-dirs-update
+```
+
+### 设置系统语言
+
+- 系统设置 > regin&language > 添加简体中文，移动到english上方
+
+- 如果是archinstall安装，需要进行如下操作：
+
+```
+sudo vim /etc/locale.gen 
+```
+
+```
+左斜杠键搜索，取消zh_CN.UTF-8的注释
+```
+
+```
+sudo locale-gen
+```
+
+- 登出
+
+### 声音固件和声音服务
+
+- 安装声音固件
+
+  ```
+  sudo pacman -S --needed sof-firmware alsa-firmware alsa-ucm-conf
+  ```
+
+- 安装声音服务
+
+  ```
+  sudo pacman -S --needed pipewire pipewire-pulse pipewire-alsa pipewire-jack wireplumber
+  ```
+
+* 启用服务
+
+  ```
+  systemctl --user enable --now pipewire pipewire-pulse wireplumber
+  ```
+
+- 可选：安装gui
+
+  ```
+  sudo pacman -S pavucontrol
+  ```
+
+### 启用蓝牙 
+
+```
+sudo systemctl enable --now bluetooth
+```
+
+### 性能模式切换
+
+```
+sudo pacman -S power-profiles-daemon
+sudo systemctl enable --now power-profiles-daemon
+```
+
+### 更换flatpak国内源
+
+这里举例的是上交大的源，要使用其他的可以自行浏览器搜索。
+
+```
+sudo flatpak remote-modify flathub --url=https://mirror.sjtu.edu.cn/flathub
+```
+
+### 接下来你自己根据需求决定安装什么软件，进行什么配置。当然，你也可以选择参考我的。
