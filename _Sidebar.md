@@ -1,5 +1,7 @@
 # [安装Linux系统前的准备工作](安装任意Linux系统的前期准备工作)
 
+<details open>
+<summary><strong>ArchLinux</strong></summary>
 # ArchLinux
 
 ## [安装教程](安装ArchLinux)
@@ -19,3 +21,4 @@
 
 ## [显卡驱动和硬件编解码](显卡驱动和硬件编解码.md)
 
+</details>
