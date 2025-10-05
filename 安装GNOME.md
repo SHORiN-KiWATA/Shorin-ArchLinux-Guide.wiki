@@ -48,12 +48,6 @@
 
    `sudo` 全称substitute user and do something，功能是以管理员身份运行命令。
 
-### 生成home下目录（如果没有的话）
-
-```
-xdg-user-dirs-update
-```
-
 ### 设置系统语言
 
 右键桌面选择setting，选择system，选择region&language
@@ -173,6 +167,12 @@ gsettings get org.gnome.desktop.default-applications.terminal exec-arg
 ```
 ‘ghostty’
 ’-e‘
+```
+
+### 生成home下目录（如果没有的话）
+
+```
+xdg-user-dirs-update
 ```
 
 ### 睡眠到硬盘

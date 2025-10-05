@@ -36,13 +36,6 @@
    sudo systemctl enable sddm 
    ```
 
-
-### 生成home下目录（如果没有的话）
-
-```
-xdg-user-dirs-update
-```
-
 ### 设置系统语言
 
 - 系统设置 > regin&language > 添加简体中文，移动到english上方
@@ -106,6 +99,12 @@ sudo systemctl enable --now power-profiles-daemon
 
 ```
 sudo flatpak remote-modify flathub --url=https://mirror.sjtu.edu.cn/flathub
+```
+
+### 生成home下目录（如果没有的话）
+
+```
+xdg-user-dirs-update
 ```
 
 ### 睡眠到硬盘
