@@ -1,4 +1,3 @@
-## 安装KDE
 
 [KED-Archwiki](https://wiki.archlinux.org/title/KDE)
 

@@ -1,4 +1,3 @@
-## 安装GNOME
 
 [Archwiki_GNOME](https://wiki.archlinux.org/title/GNOME)
 
