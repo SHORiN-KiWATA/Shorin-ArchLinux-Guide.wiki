@@ -1,51 +1,52 @@
-
 [Archwiki_GNOME](https://wiki.archlinux.org/title/GNOME)
 
 这个部分是安装GNOME，以及一些最基本的配置。
 
-```
-pacman -S gnome-desktop gdm ghostty gnome-control-center gnome-software flatpak file-roller nautilus-python firefox 
-```
+1. 安装
 
-jack选择pipewire-jack，因为pipewire是新技术，piperwire-jack兼容jack
+   ```
+   pacman -S gnome-desktop gdm ghostty gnome-control-center gnome-software flatpak file-roller nautilus-python firefox 
+   ```
 
-`gnome-desktop `最小化安装gnome；
+   jack选择pipewire-jack，因为pipewire是新技术，piperwire-jack兼容jack
 
-`gdm` 是显示管理器(gnome display manager)；
+   `gnome-desktop `最小化安装gnome；
 
-`ghostty` 是一个可高度自定义，主打无缝融入任何环境的终端模拟器（terminal emulator）。当然，如果你需要可以自行更换；
+   `gdm` 是显示管理器(gnome display manager)；
 
-`gnome-control-center` 是设置中心；
+   `ghostty` 是一个可高度自定义，主打无缝融入任何环境的终端模拟器（terminal emulator）。当然，如果你需要可以自行更换；
 
-`gnome-software` 是软件商城；
+   `gnome-control-center` 是设置中心；
 
-`nautilus-python`开启ghostty的在文档管理器右键从此处打开终端的功能；
+   `gnome-software` 是软件商城；
 
-`flatpak` 是flatpak软件，这是一种全发行版通用的软件打包形式，软件沙盒运行；
+   `nautilus-python`开启ghostty的在文档管理器右键从此处打开终端的功能；
 
-`nautilus-python`开启文档管理器右键从终端打开的功能；
+   `flatpak` 是flatpak软件，这是一种全发行版通用的软件打包形式，软件沙盒运行；
 
-`file-roller`是和gnome的文档管理器集成的压缩解压缩工具；
+   `nautilus-python`开启文档管理器右键从终端打开的功能；
 
-`firefox`是linux上最好用的浏览器。
+   `file-roller`是和gnome的文档管理器集成的压缩解压缩工具；
 
-* 临时开启GDM
+   `firefox`是linux上最好用的浏览器。
 
-  ```
-  systemctl start gdm 
-  ```
+2. 临时开启gdm
 
-* 登录普通用户账号
+   ```
+   systemctl start gdm 
+   ```
 
-* 开机自启
+3. 登录普通用户账号
 
-  正常开启后打开ghostty设置gdm
+4. 设置gdm开机自启
 
-  ```
-  sudo systemctl enable gdm
-  ```
+   正常开启后打开ghostty设置gdm
 
-  sudo，全称substitute user and do something，功能是以管理员身份运行命令。
+   ```
+   sudo systemctl enable gdm
+   ```
+
+   `sudo` 全称substitute user and do something，功能是以管理员身份运行命令。
 
 ### 生成home下目录（如果没有的话）
 
@@ -59,29 +60,29 @@ xdg-user-dirs-update
 
 ### 声音固件和声音服务
 
-- 安装声音固件
+1. 安装声音固件
 
-  ```
-  sudo pacman -S --needed sof-firmware alsa-firmware alsa-ucm-conf
-  ```
+   ```
+   sudo pacman -S --needed sof-firmware alsa-firmware alsa-ucm-conf
+   ```
 
-- 安装声音服务
+2. 安装声音服务
 
-  ```
-  sudo pacman -S --needed pipewire pipewire-pulse pipewire-alsa pipewire-jack wireplumber
-  ```
+   ```
+   sudo pacman -S --needed pipewire pipewire-pulse pipewire-alsa pipewire-jack wireplumber
+   ```
 
-* 启用服务
+3. 启用服务
 
-  ```
-  systemctl --user enable --now pipewire pipewire-pulse wireplumber
-  ```
+   ```
+   systemctl --user enable --now pipewire pipewire-pulse wireplumber
+   ```
 
-- 可选：安装gui
+4. 可选：安装gui
 
-  ```
-  sudo pacman -S pavucontrol
-  ```
+   ```
+   sudo pacman -S pavucontrol
+   ```
 
 ### 性能模式切换工具 power-profiles-daemon
 
@@ -164,32 +165,33 @@ gsettings get org.gnome.desktop.default-applications.terminal exec-arg
 
 如果需要睡眠到硬盘功能，且之前设置了硬盘swap的话。
 
-- 添加hook
+1. 添加hook
 
-```
-sudo vim /etc/mkinitcpio.conf
-```
+   ```
+   sudo vim /etc/mkinitcpio.conf
+   ```
 
-```
-在HOOKS()内添加resume,注意需要添加在udev的后面
-```
+   ```
+   在HOOKS()内添加resume,注意需要添加在udev的后面
+   ```
 
-- 重新生成initramfs
+2. 重新生成initramfs
 
-```
-sudo mkinitcpio -P
-```
+   ```
+   sudo mkinitcpio -P
+   ```
 
-- reboot
+3. 重启电脑
 
-```
-reboot
-```
+   ```
+   reboot
+   ```
 
-- 使用命令进行睡眠
+4. 使用命令进行睡眠
 
-```
-systemctl hibernate
-```
+   ```
+   systemctl hibernate
+   ```
 
 ### 接下来你自己根据需求决定安装什么软件，进行什么配置。当然，你也可以选择参考我的。
+
