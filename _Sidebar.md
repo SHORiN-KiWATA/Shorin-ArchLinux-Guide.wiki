@@ -1,6 +1,6 @@
 ## [安装Linux系统的准备工作](安装任意Linux系统的前期准备工作)
 
-## [ArchLinux安装教程](安装ArchLinux#手动安装)
+## [ArchLinux安装教程](安装ArchLinux)
 
 - [重要概念讲解](安装ArchLinux#重要概念讲解)
 
