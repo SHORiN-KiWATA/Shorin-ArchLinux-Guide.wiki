@@ -1,0 +1,45 @@
+## 解决安装Linux后Windows时间错乱的问题
+
+[双系统时间同步-CSDN博客](https://blog.csdn.net/zhouchen1998/article/details/108893660)
+
+Linux会把硬件时间改成标准UTC时间，然后根据系统设置的时区对UTC时间进行加减后显示出来。Windows默认读取主板硬件时间作为本地时间，所以此时你Windows显示的时间就变成了标准UTC时间而不是中国 UTC+8。表面上看就像是windows时间错乱。
+
+Windows下管理员身份打开powershell 运行
+
+```powershell
+Reg add HKLM\SYSTEM\CurrentControlSet\Control\TimeZoneInformation /v RealTimeIsUniversal /t REG_DWORD /d 1
+```
+
+上面这条命令修改注册表，让Windows采用和Linux相同的策略，默认硬件时间为UTC，根据系统设置的时区进行相应的加减后再显示。
+
+## 下载ISO文件
+
+去想要安装的Linux系统的官网下载ISO文件。官网下载慢的话可以找一找镜像站，主流Linux发行版通常会在下载页面提供镜像站链接。
+
+- [Archlinux](https://archlinux.org/download/)
+- [LinuxMint](https://linuxmint.com/download.php)
+
+## 制作系统盘
+
+### 方法一 ：压缩卷（没有u盘使用这个方法）
+
+1. windows系统内win+x键，选择磁盘管理。找到想安装archlinux的位置，右键选择压缩卷，空出磁盘空间。
+2. 右击空出的空间选择新增简单卷，大小设置为4096MB（足够装下iso里面的文件就行），盘符随意，格式化选择FAT32。
+3. 双击打开iso，把里面的内容粘贴进刚刚新建的盘符里。
+
+### 方法二：ventoy
+
+[ventoy/Ventoy: A new bootable USB solution.](https://github.com/ventoy/Ventoy)
+
+ventoy制作的系统盘可以存放多个系统镜像，推荐。
+
+不知道怎么下载的话下载[图吧工具箱](https://www.tbtool.cn/)，在“其他工具”页面里有ventoy
+
+## 进bios关闭安全启动
+
+进入Bios关闭安全启动（security boot）。不同的机器进bios方法不同，现代电脑通常是esc、f2、delete，如果不行的查找一下自己主板进bios的方法。
+
+## 选择bios启动项
+
+启动项选择刚刚制作的系统盘。
+
