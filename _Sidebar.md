@@ -1,8 +1,9 @@
 # [安装Linux系统前的准备工作](安装任意Linux系统的前期准备工作)
 
 # ArchLinux
- <details open><summary><strong>展开/收起</strong></summary>
-
+ <details open>
+ <summary><strong>展开/收起</strong></summary>
+<details open><summary><h2>Development</h2></summary>
 ## [安装教程](安装ArchLinux)
 
 - [重要概念讲解](安装ArchLinux#重要概念讲解)
