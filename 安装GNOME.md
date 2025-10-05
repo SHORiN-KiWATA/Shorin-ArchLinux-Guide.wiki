@@ -58,6 +58,20 @@ xdg-user-dirs-update
 
 右键桌面选择setting，选择system，选择region&language
 
+- 如果是archinstall安装，需要进行如下操作：
+
+  1. ```
+     sudo vim /etc/locale.gen 
+     ```
+
+  2. 左斜杠键搜索，取消`zh_CN.UTF-8`的注释
+
+  3. ```
+     sudo locale-gen
+     ```
+
+  4. 登出
+
 ### 声音固件和声音服务
 
 1. 安装声音固件

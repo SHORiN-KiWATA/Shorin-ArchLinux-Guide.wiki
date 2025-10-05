@@ -49,19 +49,17 @@ xdg-user-dirs-update
 
 - 如果是archinstall安装，需要进行如下操作：
 
-```
-sudo vim /etc/locale.gen 
-```
+  1. ```
+     sudo vim /etc/locale.gen 
+     ```
 
-```
-左斜杠键搜索，取消zh_CN.UTF-8的注释
-```
+  2. 左斜杠键搜索，取消`zh_CN.UTF-8`的注释
 
-```
-sudo locale-gen
-```
+  3. ```
+     sudo locale-gen
+     ```
 
-- 登出
+  4. 登出
 
 ### 声音固件和声音服务
 
