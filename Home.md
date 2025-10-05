@@ -1,1 +1,1 @@
-Welcome to the ArchlinuxInstallationGuide-ShorinArchExperience wiki!
+Welcome to the ShorinLinuxExperience wiki!
