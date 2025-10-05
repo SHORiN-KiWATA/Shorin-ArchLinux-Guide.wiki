@@ -40,7 +40,7 @@
 
 4. 设置gdm开机自启
 
-   正常开启后打开ghostty设置gdm
+   正常开启桌面后打开ghostty设置gdm
 
    ```
    sudo systemctl enable gdm

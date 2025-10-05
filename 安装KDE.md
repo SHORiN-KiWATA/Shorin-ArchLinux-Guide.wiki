@@ -1,36 +1,41 @@
-
 [KED-Archwiki](https://wiki.archlinux.org/title/KDE)
 
-```
-pacman -S plasma-meta konsole dolphin flatpak flatpak-kcm kate firefox
-```
+1. 安装
 
-出现选项的话选有pipewire和ffmpeg的，字体选noto-fonts
+   ```
+   pacman -S plasma-meta konsole dolphin flatpak flatpak-kcm kate firefox
+   ```
 
-`konsole` 是kde标配终端仿真器
+   出现选项的话选有pipewire和ffmpeg的，字体选noto-fonts
 
-`dolphin` 是kde标配文档管理器
+   `konsole` 是kde标配终端仿真器
 
-`flatpak` 是flatpak软件
+   `dolphin` 是kde标配文档管理器
 
-`flatpak-kcm` 通过系统设置管理flatpak应用的权限
+   `flatpak` 是flatpak软件
 
-`kate` 是标配文本编辑器
+   `flatpak-kcm` 通过系统设置管理flatpak应用的权限
 
-`firefox`是linux上最好用的浏览器
+   `kate` 是标配文本编辑器
 
-- 开启显示管理器
+   `firefox`是linux上最好用的浏览器
 
-```
-systemctl start sddm
-```
+2. 开启显示管理器sddm
 
-- 登录普通用户
-- 成功后打开konsole设置显示管理器开机自启
+   ```
+   systemctl start sddm
+   ```
 
-```
-sudo systemctl enable sddm 
-```
+3. 登录普通用户
+
+4. 设置sddm开机自启
+
+   成功开启桌面后打开konsole设置显示管理器开机自启
+
+   ```
+   sudo systemctl enable sddm 
+   ```
+
 
 ### 生成home下目录（如果没有的话）
 
