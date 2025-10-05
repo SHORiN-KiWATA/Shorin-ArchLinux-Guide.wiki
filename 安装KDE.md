@@ -56,29 +56,29 @@
 
 ### 声音固件和声音服务
 
-- 安装声音固件
+1. 安装声音固件
 
-  ```
-  sudo pacman -S --needed sof-firmware alsa-firmware alsa-ucm-conf
-  ```
+   ```
+   sudo pacman -S --needed sof-firmware alsa-firmware alsa-ucm-conf
+   ```
 
-- 安装声音服务
+2. 安装声音服务
 
-  ```
-  sudo pacman -S --needed pipewire pipewire-pulse pipewire-alsa pipewire-jack wireplumber
-  ```
+   ```
+   sudo pacman -S --needed pipewire pipewire-pulse pipewire-alsa pipewire-jack wireplumber
+   ```
 
-* 启用服务
+3. 启用服务
 
-  ```
-  systemctl --user enable --now pipewire pipewire-pulse wireplumber
-  ```
+   ```
+   systemctl --user enable --now pipewire pipewire-pulse wireplumber
+   ```
 
-- 可选：安装gui
+4. 可选：安装gui
 
-  ```
-  sudo pacman -S pavucontrol
-  ```
+   ```
+   sudo pacman -S pavucontrol
+   ```
 
 ### 启用蓝牙 
 
