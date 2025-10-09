@@ -659,8 +659,6 @@ cmatrix | lolcat
 
  这部分是arch自带的archinstall脚本使用教程。
  
-有大佬编写了更适合中文用户的脚本，除了固件、驱动、蓝牙、常用软件等步骤外，还会自动配置中文输入法，有兴趣的可以试试：[Arch Installer For Chinese](https://github.com/SZ-XY/AIFC)。
-
 ### 连接网络
 
 有线网自动连接，wifi要自己用命令行工具连接。使用如下命令确认网络连接：
