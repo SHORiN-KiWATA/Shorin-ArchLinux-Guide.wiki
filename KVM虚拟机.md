@@ -1,5 +1,3 @@
-1. [KVM/QEMU虚拟机](#kvm虚拟机)
-2. 
 
 # KVM/QEMU虚拟机
 
