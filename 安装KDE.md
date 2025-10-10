@@ -38,7 +38,7 @@
 
 ### 设置系统语言
 
-- 系统设置 > regin&language > 添加简体中文，移动到english上方
+- 系统设置 > regin&language > language边上的modify > 点击add more添加简体中文 > 移动到english上方
 
 - 如果是archinstall安装，需要进行如下操作：
 
@@ -72,12 +72,6 @@
 
    ```
    systemctl --user enable --now pipewire pipewire-pulse wireplumber
-   ```
-
-4. 可选：安装gui
-
-   ```
-   sudo pacman -S pavucontrol
    ```
 
 ### 启用蓝牙 
