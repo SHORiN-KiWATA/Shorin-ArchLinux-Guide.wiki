@@ -11,3 +11,5 @@
 这个repo有一些别人收集的主题：
 
 https://github.com/Jacksaur/Gorgeous-GRUB
+
+## 下一节：[显卡切换](显卡切换)

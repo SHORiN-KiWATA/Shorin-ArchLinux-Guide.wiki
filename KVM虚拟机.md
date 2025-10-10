@@ -243,46 +243,7 @@ oobe\bypassnro
    reboot
    ```
 
-## 远程桌面
-
-三种方案，parsec、sunshineo+moonlight、looking glass，配置难度和最终效果逐级上升。looking glass仅显卡直通虚拟机可用
-
-### parsec
-
-1. win虚拟机上浏览器搜索安装
-
-2. linux上安装
-
-   ```
-   yay -S parsec-bin
-   ```
-
-3. 两个系统都开启，登录相同账号
-
-
-### sunshine+moonlight
-
-[GitHub - LizardByte/Sunshine: Self-hosted game stream host for Moonlight.](https://github.com/LizardByte/Sunshine)
-
-1. 虚拟机win11内安装sunshine
-
-   https://github.com/LizardByte/Sunshine
-
-   启动后右下角托盘右键sunshine的图标打开web网页，设置账号密码并登录。
-
-2. 虚拟机内安装虚拟显示器
-
-   https://github.com/VirtualDrivers/Virtual-Display-Driver
-
-3. linux安装moonlight
-
-   ```
-   sudo pacman -S moonlight-qt
-   ```
-
-4. linux启动moonlight后会搜索到win11内的sunshine，点击连接会出现pin码，在win11的sunshine web页面设置pin码添加设备就可以了。
-
-### looking glass
+## looking glass
 
 [Installation — Looking Glass B7 documentation](https://looking-glass.io/docs/B7/install/)
 
@@ -290,7 +251,7 @@ oobe\bypassnro
 
 视频教程：[两分钟学会looking glass使用方法_哔哩哔哩_bilibili](https://www.bilibili.com/video/BV1w6tDzKEn1?spm_id_from=333.788.videopod.sections&vd_source=65a8f230813d56660e48ae1afdfa4182)
 
-looking glass通过共享内存实现屏幕分享，也需要安装[Virtual-Display-Driver](https://github.com/VirtualDrivers/Virtual-Display-Driver)
+looking glass通过共享内存实现屏幕分享，专为显卡直通虚拟机设计。win虚拟机内需要安装虚拟显示器：[Virtual-Display-Driver](https://github.com/VirtualDrivers/Virtual-Display-Driver)
 
 1. 计算需要的共享内存大小
    具体可以看官方档案，我是2560x1440@180hz 非HDR，需要大小是64M
@@ -419,6 +380,47 @@ escapeKey=KEY_F9
 [win]
 fullScreen = yes 
 ```
+
+## 远程桌面
+
+三种方案，parsec、sunshineo+moonlight、looking glass，配置难度和最终效果逐级上升。looking glass仅显卡直通虚拟机可用
+
+### parsec
+
+1. win虚拟机上浏览器搜索安装
+
+2. linux上安装
+
+   ```
+   yay -S parsec-bin
+   ```
+
+3. 两个系统都开启，登录相同账号
+
+
+### sunshine+moonlight
+
+[GitHub - LizardByte/Sunshine: Self-hosted game stream host for Moonlight.](https://github.com/LizardByte/Sunshine)
+
+1. 虚拟机win11内安装sunshine
+
+   https://github.com/LizardByte/Sunshine
+
+   启动后右下角托盘右键sunshine的图标打开web网页，设置账号密码并登录。
+
+2. 虚拟机内安装虚拟显示器
+
+   https://github.com/VirtualDrivers/Virtual-Display-Driver
+
+3. linux安装moonlight
+
+   ```
+   sudo pacman -S moonlight-qt
+   ```
+
+4. linux启动moonlight后会搜索到win11内的sunshine，点击连接会出现pin码，在win11的sunshine web页面设置pin码添加设备就可以了。
+
+#
 
 ## KVM虚拟机性能优化和伪装
 
@@ -685,5 +687,7 @@ reboot
     <timer name="tsc" present="yes" mode="native"/>
   </clock>
 ```
+
+## 下一节：[玩游戏](玩游戏)
 
 ---
