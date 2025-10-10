@@ -391,3 +391,5 @@ https://www.gnome-look.org/browse?cat=134&ord=latest
 通常下载页面都有指引，文件路径是`~/.themes/`，放进去之后在user themes扩展的设置里面改可以改主题。
 
 主题主要分gtk-3、gtk-4和gnome-shell。user themes扩展和gnome-tweaks之类的软件修改gnome-shell比较方便。修改gkt-3主题的话建议用nwg-look，gtk-4的文件自己复制粘贴到`~/.config/gtk-4.0/`
+
+下一节：[终端美化](终端美化)

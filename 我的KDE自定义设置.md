@@ -210,3 +210,4 @@ sudo pacman -S kdeconnect
 
 ​		换一个壁纸
 
+下一节：[终端美化](终端美化)

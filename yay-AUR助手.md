@@ -41,3 +41,5 @@ sudo pacman -S --needed git base-devel && git clone https://aur.archlinux.org/ya
 ```
 
 这条命令有四步，每步之间用&&隔开，意思是前一步完成再运行下一步。第一步用`pacman`安装`git`和`base-devel`，这是git管理工具和编译软件需要的包。第二步`git clone`把链接里的文件下载到本地。第三步`cd`命令进入`yay`目录。第四步`makepkg`编译包。
+
+下一节：[中文输入法](中文输入法)
