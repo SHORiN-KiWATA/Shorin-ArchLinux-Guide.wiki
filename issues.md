@@ -1,0 +1,134 @@
+这里是我遇到的问题以及对应的解决方案
+
+1. [星火商店在fish下的问题](#星火商店在fish下的问题)
+
+2. [efibootmgr里面有超级多启动项](#efibootmgr里面有超级多启动项)
+
+3. [kde开机会卡住，必须重启sddm才好](#kde开机会卡住，必须重启sddm才好)
+
+4. [磁盘占用异常](#磁盘占用异常)
+
+5. [提示没有编解码器](#提示没有编解码器)
+
+6. [NAUTILUS无法访问smb共享](#NAUTILUS无法访问smb共享)
+
+7. [域名解析出现暂时性错误](#域名解析出现暂时性错误)
+
+8. [扩展windwos的efi分区空间](#扩展windwos的efi分区空间)
+
+9. [virsh list --all不显示虚拟机加上sudo后显示](#virsh不显示虚拟机加上sudo后显示)
+
+## 星火商店在fish下的问题
+
+（2025.9.15记：重启电脑之后桌面快捷方式还是会消失。就算自己创建.desktop新安装的软件也没法自动创建.desktop，每次手动创建太麻烦了，如果要用星火商店的话还是用[zsh](#zsh)吧 T_T）
+
+1. 把本机shell从fish改成bash
+
+   ```
+   chsh -s /usr/bin/bash
+   ```
+
+2. 在ace容器里安装fish
+
+   ```
+   sudo apt install fish
+   ```
+
+3. 安装starship
+
+   ```
+   curl -sS https://starship.rs/install.sh | sh
+   ```
+
+   如果这条命令安装失败的话，点击[下载starship安装脚本](https://starship.rs/install.sh)，右键属性设置可执行权限，然后在ace里面
+
+   ```
+   sudo 把安装脚本文件拖拽进来
+   ```
+
+4. starship安装完成后登出
+
+5. 把主机shell切换回fish
+
+   ```
+   chsh -s /usr/bin/fish
+   ```
+
+
+## efibootmgr里面有超级多启动项
+
+这是之前其他系统和网络设备的残留的nvram。用efibootmgr清理。
+
+用这条命令列出所有的启动项
+
+```
+sudo efibootmgr -v
+```
+
+找到无用的项目对应的编号删除
+
+```
+sudo efibootmgr -b 0001 -B
+```
+
+此处的0001是编号
+
+
+## 磁盘占用异常
+
+明明没有多少文件，磁盘占用却很高。可以试试删除btrfs快照。
+
+## 提示没有编解码器
+
+安装的时候应该自带了编解码器，可能是删除别的软件时不小心连带着删掉了，重新安装皆可
+
+```
+sudo pacman -S gst-plugins-good gst-libav libde265
+```
+
+
+## NAUTILUS无法访问smb共享
+
+如果你的路由器或者别的设备开启了smb文件共享，安装gvfs-smb可以使你在nautilus访问那些文件
+
+```
+sudo pacman -S gvfs-smb
+```
+
+## 域名解析出现暂时性错误
+
+[解决 Ubuntu 系统中 “Temporary Failure in Name Resolution“ 错误-CSDN博客](https://blog.csdn.net/qq_15603633/article/details/141032652)
+
+```
+sudo vim /etc/resolv.conf
+```
+
+内容修改为
+
+```
+nameserver 8.8.8.8
+nameserver 8.8.4.4
+```
+
+## 扩展windwos的efi分区空间
+
+NIUBI partition Editor free edition 使用这个工具
+
+## grub卡顿
+
+n卡的锅，没辙
+
+## virsh不显示虚拟机加上sudo后显示
+
+因为虚拟机被创建在系统范围的qemu连接里了
+
+```
+sudo vim /etc/environment
+```
+
+写入
+
+```
+VIRSH_DEFAULT_CONNECT_URI=qemu:///system
+```
+
