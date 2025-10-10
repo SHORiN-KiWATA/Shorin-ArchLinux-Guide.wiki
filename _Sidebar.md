@@ -135,15 +135,13 @@
 - [win11虚拟机](KVM虚拟机#安装win11虚拟机)
     - [文件共享](KVM虚拟机#和本机进行文件分享)
 
+- [远程桌面](KVM虚拟机#远程桌面)
+    - [Parsec](KVM虚拟机#parsec)
+    - [SunshineMoonlight](KVM虚拟机#sunshinemoonlight)
+    
 ### [显卡直通](KVM虚拟机#显卡直通)
 
  - [LookingGlass](KVM虚拟机#looking-glass)
-
-### [远程桌面](KVM虚拟机#远程桌面)
-
-- [Parsec](KVM虚拟机#parsec)
-
-- [SunshineMoonlight](KVM虚拟机#sunshinemoonlight)
 
 ### [KVM虚拟机性能优化和伪装](KVM虚拟机#kvm虚拟机性能优化和伪装)
 

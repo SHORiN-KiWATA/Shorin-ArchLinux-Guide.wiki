@@ -137,7 +137,44 @@ oobe\bypassnro
    https://winfsp.dev/rel/
 5. 搜索service（服务），启用VirtIO-FS Service，设置为自动
 
-### 显卡直通
+## 远程桌面
+
+### parsec
+
+1. win虚拟机上浏览器搜索安装
+
+2. linux上安装
+
+   ```
+   yay -S parsec-bin
+   ```
+
+3. 两个系统都开启，登录相同账号
+
+
+### sunshine+moonlight
+
+[GitHub - LizardByte/Sunshine: Self-hosted game stream host for Moonlight.](https://github.com/LizardByte/Sunshine)
+
+1. 虚拟机win11内安装sunshine
+
+   https://github.com/LizardByte/Sunshine
+
+   启动后右下角托盘右键sunshine的图标打开web网页，设置账号密码并登录。
+
+2. 虚拟机内安装虚拟显示器
+
+   https://github.com/VirtualDrivers/Virtual-Display-Driver
+
+3. linux安装moonlight
+
+   ```
+   sudo pacman -S moonlight-qt
+   ```
+
+4. linux启动moonlight后会搜索到win11内的sunshine，点击连接会出现pin码，在win11的sunshine web页面设置pin码添加设备就可以了。
+
+## 显卡直通
 
 [PCI passthrough via OVMF - ArchWiki](https://wiki.archlinux.org/title/PCI_passthrough_via_OVMF)
 
@@ -243,7 +280,7 @@ oobe\bypassnro
    reboot
    ```
 
-## looking glass
+### looking glass
 
 [Installation — Looking Glass B7 documentation](https://looking-glass.io/docs/B7/install/)
 
@@ -380,47 +417,6 @@ escapeKey=KEY_F9
 [win]
 fullScreen = yes 
 ```
-
-## 远程桌面
-
-三种方案，parsec、sunshineo+moonlight、looking glass，配置难度和最终效果逐级上升。looking glass仅显卡直通虚拟机可用
-
-### parsec
-
-1. win虚拟机上浏览器搜索安装
-
-2. linux上安装
-
-   ```
-   yay -S parsec-bin
-   ```
-
-3. 两个系统都开启，登录相同账号
-
-
-### sunshine+moonlight
-
-[GitHub - LizardByte/Sunshine: Self-hosted game stream host for Moonlight.](https://github.com/LizardByte/Sunshine)
-
-1. 虚拟机win11内安装sunshine
-
-   https://github.com/LizardByte/Sunshine
-
-   启动后右下角托盘右键sunshine的图标打开web网页，设置账号密码并登录。
-
-2. 虚拟机内安装虚拟显示器
-
-   https://github.com/VirtualDrivers/Virtual-Display-Driver
-
-3. linux安装moonlight
-
-   ```
-   sudo pacman -S moonlight-qt
-   ```
-
-4. linux启动moonlight后会搜索到win11内的sunshine，点击连接会出现pin码，在win11的sunshine web页面设置pin码添加设备就可以了。
-
-#
 
 ## KVM虚拟机性能优化和伪装
 
