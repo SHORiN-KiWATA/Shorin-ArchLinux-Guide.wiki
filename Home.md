@@ -1,4 +1,4 @@
 Welcome to the ShorinLinuxExperience wiki!
 
-由于文档越写越长，原先所有内容都写入README.md的方式可读性太差，所以开始使用git的wiki功能。
+欢迎阅读此wiki，侧边栏有所有的内容，按需阅读吧。如果你是从零开始的纯小白可以从头开始看：[安装任意Linux系统的前期准备工作](安装任意Linux系统的前期准备工作)
 
