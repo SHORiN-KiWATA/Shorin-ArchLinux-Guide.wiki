@@ -143,7 +143,7 @@ pacman是包管理器，管理软件的安装、卸载之类的
 pacman -S yazi
 ```
 
-pacman命令调用pacman包管理器在当前根目录下进行软件包相关操作，-S代表安装，[yazi](https://yazi-rs.github.io/)是好用的终端文档管理器，另外比较常用的还有[ranger](https://github.com/ranger/ranger)。
+[yazi](https://yazi-rs.github.io/)是好用的终端文档管理器，功能方便的同时内存占用也很低，另外比较常用的还有[ranger](https://github.com/ranger/ranger)。
 
 用`yazi`命令开启鸭子
 
@@ -151,7 +151,7 @@ pacman命令调用pacman包管理器在当前根目录下进行软件包相关�
 yazi
 ```
 
-此时应该会处在一个空的/root目录，按左键切换到上级目录。
+此时应该会处在一个空的/root目录，按左方向键切换到上级目录。
 
 左中右三块区域，左边是上级目录，中间是当前目录，右边是下级目录。上下左右键切换（或者使用vim key，jkhl对应上下左右）。想看什么自己决定吧。
 
@@ -174,11 +174,11 @@ cfdisk /dev/nvme0n1 #选择自己要使用的硬盘进行分区
 
    创建512MB的分区，类型（type）选择efi system。
 
-   PS：也可以不创建efi分区，直接使用windows的efi。如果使用win的efi分区的话跳过格式化efi分区的步骤。（windows更新会搞坏linux的引导，建议给linux单独创建efi分区）
+   PS：也可以直接使用windows的efi，如果使用win的efi分区的话跳过下面格式化efi分区的步骤（windows更新会搞坏linux的引导，建议给linux单独创建efi分区）。
 
 3. 根分区
 
-   其余全部分到一个分区里，类型linux filesystem。
+   其余空间全部分到一个分区里，类型linux filesystem。
 
 #### 格式化分区
 
