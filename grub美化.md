@@ -1,4 +1,4 @@
-## grub主题
+
 
 1. 网上下载grub主题放到`/efi/grub/themes`  
 

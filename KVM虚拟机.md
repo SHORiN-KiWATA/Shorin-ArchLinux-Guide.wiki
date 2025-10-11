@@ -284,7 +284,7 @@ oobe\bypassnro
    reboot
    ```
 
-### looking glass
+### LookingGlass
 
 [Installation — Looking Glass B7 documentation](https://looking-glass.io/docs/B7/install/)
 
