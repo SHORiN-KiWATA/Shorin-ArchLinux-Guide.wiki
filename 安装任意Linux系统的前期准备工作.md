@@ -10,7 +10,19 @@ Windows下管理员身份打开powershell 运行
 Reg add HKLM\SYSTEM\CurrentControlSet\Control\TimeZoneInformation /v RealTimeIsUniversal /t REG_DWORD /d 1
 ```
 
+`Reg add` 添加一个注册表项目
+
+`HKLM\SYSTEM\CurrentControlSet\Control\TimeZoneInformation`是路径
+
+`/v RealTimeIsUniversal` /v指定项目名称
+
+`/t REG_DWORD` /t指定数据类型为REG_DWORD（32位无符号整数）
+
+`/d 1` /d指定具体的值，1代表启用
+
 上面这条命令修改注册表，让Windows采用和Linux相同的策略，默认硬件时间为UTC，根据系统设置的时区进行相应的加减后再显示。
+
+另一种方法是让Linux使用本地时间`timedatectl set-local-rtc 1`，我没试过，说不定会在日志、定时任务之类的地方出问题。由于我主要使用Linux，所以使用上面的方法。
 
 ## 下载ISO文件
 
@@ -20,6 +32,8 @@ Reg add HKLM\SYSTEM\CurrentControlSet\Control\TimeZoneInformation /v RealTimeIsU
 - [LinuxMint](https://linuxmint.com/download.php)
 
 ## 制作系统盘
+
+### ⚠️警告：注意备份重要数据⚠️
 
 ### 方法一 ：压缩卷（没有u盘使用这个方法）
 
@@ -41,7 +55,7 @@ ventoy制作的系统盘可以存放多个系统镜像，推荐。
 
 ## 选择启动项
 
-启动项选择刚刚制作的系统盘。
+启动项选择刚刚制作的系统盘。引导界面会显示你是bios还是uefi，然后系统载入内存。这个环境被称作live环境。
 
 ### BIOS和UEFI
 

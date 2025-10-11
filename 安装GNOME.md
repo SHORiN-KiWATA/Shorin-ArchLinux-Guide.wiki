@@ -20,11 +20,9 @@
 
    `gnome-software` 是软件商城；
 
-   `nautilus-python`开启ghostty的在文档管理器右键从此处打开终端的功能；
+   `nautilus-python`开启ghostty在文档管理器右键从此处打开终端的功能，对于其他终端，还需要`nautilus-open-any-terminal`；
 
    `flatpak` 是flatpak软件，这是一种全发行版通用的软件打包形式，软件沙盒运行；
-
-   `nautilus-python`开启文档管理器右键从终端打开的功能；
 
    `file-roller`是和gnome的文档管理器集成的压缩解压缩工具；
 
@@ -71,14 +69,26 @@
 1. 安装声音固件
 
    ```
-   sudo pacman -S --needed sof-firmware alsa-firmware alsa-ucm-conf
+   sudo pacman -S --needed sof-firmware alsa-ucm-conf alsa-firmware 
    ```
 
-2. 安装声音服务
+   `sof-firmware`为现代音频设备提供固件，通常装这个就可以了
+
+   `alsa-ucm-conf`提供必要的配置文件
+
+   `alsa-firmware`为不常见或者较旧的设备提供固件
+
+2. 安装音视频服务
 
    ```
-   sudo pacman -S --needed pipewire pipewire-pulse pipewire-alsa pipewire-jack wireplumber
+   sudo pacman -S --needed pipewire wireplumber pipewire-pulse pipewire-alsa pipewire-jack 
    ```
+
+   `pipewire`是由redhat主导开发的现代音视频服务
+
+   `wireplumber`会智能管理pipewire
+
+   `pipewire-pulse pipewire-alsa pipewire-jack`分别为pulseAudio、ALSA、JACK提供兼容
 
 3. 启用服务
 
@@ -104,7 +114,7 @@ sudo pacman -S power-profiles-daemon
 sudo systemctl enable --now power-profiles-daemon 
 ```
 
-这个易用而且足够，不建议使用tlp或者auto-cpufreq，功耗上不会有明显区别。如果想折腾的话可以看附录。
+这个易用而且足够，不建议使用tlp或者auto-cpufreq，功耗上不会有明显区别。如果想折腾的话可以看[附录-tlp相关](附录#tlp相关)。
 
 ### 启用蓝牙
 

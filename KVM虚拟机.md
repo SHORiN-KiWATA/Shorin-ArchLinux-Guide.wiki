@@ -178,11 +178,15 @@ oobe\bypassnro
 
 [PCI passthrough via OVMF - ArchWiki](https://wiki.archlinux.org/title/PCI_passthrough_via_OVMF)
 
+需要有两个显卡。
+
 1. 确认iommu是否开启，有输出说明开启
 
    ```
    sudo dmesg | grep -e DMAR -e IOMMU
    ```
+
+   现代设备通常都支持IOMMU且默认开启，BIOS里的选项通常为`Intel VT-d`、`AMD-V`或者`IOMMU`。如果没有的话搜索一下自己的cpu和主板型号看看是否支持。
 
 2. 获取显卡的硬件id，显卡所在group的所有设备的id都记下
 
@@ -286,7 +290,7 @@ oobe\bypassnro
 
 [PCI passthrough via OVMF - ArchWiki](https://wiki.archlinux.org/title/PCI_passthrough_via_OVMF)
 
-视频教程：[两分钟学会looking glass使用方法_哔哩哔哩_bilibili](https://www.bilibili.com/video/BV1w6tDzKEn1?spm_id_from=333.788.videopod.sections&vd_source=65a8f230813d56660e48ae1afdfa4182)
+视频教程：[从这个视频的19分30秒左右开始看](https://www.bilibili.com/video/BV1zyttzPEmp/?share_source=copy_web&vd_source=1c6a132d86487c8c4a29c7ff5cd8ac50)
 
 looking glass通过共享内存实现屏幕分享，专为显卡直通虚拟机设计。win虚拟机内需要安装虚拟显示器：[Virtual-Display-Driver](https://github.com/VirtualDrivers/Virtual-Display-Driver)
 
@@ -641,9 +645,9 @@ reboot
 
  migratable是为服务器集群准备的“搬家”功能，关闭。
 
-5. 在```    <topology sockets="1" dies="1" clusters="1" cores="8" threads="2"/>```下面一行插入（**这里仅适用于amd处理器，由于我没有intel处理器所以没法测试适用于intel的配置，可以问一问ai**）
+5. 在`    <topology sockets="1" dies="1" clusters="1" cores="8" threads="2"/>`下面一行插入（**这里仅适用于amd处理器，由于我没有intel处理器所以没法测试适用于intel的配置，可以问一问ai**）
 
-主要是为了伪装成一个友好的hyper-v，调整cpu时钟，修复cpu安全漏洞、设置高级指令集、隐藏cpu虚拟化。顺便一提如果伪装成hyper-v的话就没法在虚拟机里面安装vmware了，``` <feature policy="disable" name="svm"/> ```这个申明虚拟机cpu没有虚拟化功能，也就玩不了安卓模拟器之类的东西了。
+主要是为了伪装成一个友好的hyper-v，调整cpu时钟，修复cpu安全漏洞、设置高级指令集、隐藏cpu虚拟化。顺便一提如果伪装成hyper-v的话就没法在虚拟机里面安装vmware了，` <feature policy="disable" name="svm"/> `这个申明虚拟机cpu没有虚拟化功能，也就玩不了安卓模拟器之类的东西了。
 
 ```
     <cache mode="passthrough"/>

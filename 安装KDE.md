@@ -90,6 +90,8 @@
 
 ### 启用蓝牙 
 
+kde的蓝牙前端由`bluedevil`提供，`plamsa-meta`已经包含，开启服务即可。
+
 ```
 sudo systemctl enable --now bluetooth
 ```

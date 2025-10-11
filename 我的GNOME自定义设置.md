@@ -345,30 +345,6 @@ ddcutil --display 1 setvcp 10 + 5
 ddcutil --display 1 setvcp 10 -- 5
 ```
 
-## 修改gnome默认终端
-
-- 方法一：dconf-editor
-
-  ```
-  sudo pacman -S dconf-editor
-  ```
-
-  org.gnome.desktop.applications.terminal里的exec取消“使用默认值”，自定义值填ghostty，exec-arg同理，自定义值改成-e。这么写是因为别的程序调用ghostty运行命令时需要通过-e参数把命令传给ghostty。
-
-- 方法二：gsettings命令
-
-  ```
-  gsettings set org.gnome.desktop.default-applications.terminal exec 'ghostty'
-  gsettings set org.gnome.desktop.default-applications.terminal exec-arg '-e'
-  ```
-
-两个方法效果是一样的，可以运行这段命令查看是否修改成功：
-
-```
-gsettings get org.gnome.desktop.default-applications.terminal exec
-gsettings get org.gnome.desktop.default-applications.terminal exec-arg
-```
-
 输出应该为
 
 ```

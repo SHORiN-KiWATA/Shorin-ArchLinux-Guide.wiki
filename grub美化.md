@@ -1,6 +1,25 @@
 ## grub主题
 
-下载grub主题放到```/usr/share/grub/themes/```或者```/boot/grub/themes```或者```/efi/grub/themes```，然后编辑``/etc/default/grub``设置```GRUB_THEME="/path/to/theme.txt"```，修改```GRUB_GFXMODE=2560X1440,1920x1080,auto```设置分辨率，最后重新```grub-mkconfig```生成grub.cfg。
+1. 网上下载grub主题放到`/efi/grub/themes`  
+
+    其他可能会用到的路径有`/usr/share/grub/themes/`和`/boot/grub/themes`。
+
+2. 编辑grub源文件
+
+    ```
+    /etc/default/grub
+    ```
+    - 主题路径
+        `GRUB_THEME="/path/to/theme.txt"`
+
+    - 分辨率
+        `GRUB_GFXMODE=2560X1440,1920x1080,auto`
+
+3. 生成grub的配置文件
+
+    ```
+    `grub-mkconfig -o /efi/grub/grub.cfg`
+    ```
 
 我喜欢的主题：
 

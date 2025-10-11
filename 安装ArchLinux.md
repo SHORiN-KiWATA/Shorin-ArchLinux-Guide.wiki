@@ -114,6 +114,8 @@ timedatectl set-ntp true
 
 ### reflector自动设置镜像源
 
+用reflector配置最快最新的国内镜像源，大幅提高下载速度。
+
 ```
 reflector -a 24 -c cn -f 10 --sort score --save /etc/pacman.d/mirrorlist --v
 
@@ -229,7 +231,7 @@ cfdisk /dev/nvme0n1 #选择自己要使用的硬盘进行分区
   ```shell
   btrfs subvolume create /mnt/@
   btrfs subvolume create /mnt/@home
-  btrfs subvolume create /mnt/@swap #不需要睡眠功能的话跳过这个
+  btrfs subvolume create /mnt/@swap #不需要睡眠到硬盘功能的话跳过这个
   ```
 
 - 可选：确认
@@ -303,7 +305,7 @@ pacstrap命令是把软件安装到指定的根目录下。
 ```
 pacstrap /mnt networkmanager vim sudo amd-ucode
 
-networkmanager 是联网用的，和kde和gnome深度集成，也可以换成别的
+networkmanager 是联网用的，和kde和gnome深度集成，有特殊需求的话可以换成别的
 vim 是文本编辑器，也可以换成别的，比如nano、neovim。
 sudo 和权限管理有关
 amd-ucode 是微码，用来修复和优化cpu，intel用户安装intel-ucode
@@ -464,7 +466,7 @@ hwclock --systohc #系统时钟写入主板硬件时钟
 
    `esc`退出编辑模式；`:wq`保存并退出。
 
-   `/etc/locale.conf`这个文件是系统级的语言设置，`zh_CN.UTF-8`是中文，但是会导致tty的文件变成豆腐块，所以不建议这么做。后续安装完桌面环境后通过桌面环境提供的选项在用户空格修改系统语言即可。例如通过AccountService的偏好储存功能，你上次登录的会话、系统语言等内容都会存在`/var/lib/AccountService/users/你的用户名`这个文件里面。还可以在`~/.config/locale.conf`写入中文设置，覆盖掉`/etc/locale.conf`的设置。
+   `/etc/locale.conf`这个文件是系统级的语言设置，`zh_CN.UTF-8`是中文，但是会导致tty的文件变成豆腐块，所以不建议这么做。后续安装完桌面环境后通过桌面环境提供的选项在用户空格修改系统语言即可。例如通过AccountService的偏好储存功能，你上次登录的会话、系统语言等内容都会存在`/var/lib/AccountService/users/你的用户名`这个文件里面。没有显示管理器的话可以在`~/.config/locale.conf`写入中文设置，覆盖掉`/etc/locale.conf`的设置。
 
 ### 设置主机名
 
