@@ -8,6 +8,8 @@
 
    出现选项的话选有pipewire和ffmpeg的，字体选noto-fonts
 
+   `plasma-meta` 其实`plasma-desktop`这个包可以像`gnome-desktop`那样进行最小化安装，但是kde自带的东西都很实用，装meta就可以了
+
    `konsole` 是kde标配终端仿真器
 
    `dolphin` 是kde标配文档管理器
@@ -54,19 +56,31 @@
 
   4. 登出
 
-### 声音固件和声音服务
+### 声音固件和音视频服务
 
 1. 安装声音固件
 
    ```
-   sudo pacman -S --needed sof-firmware alsa-firmware alsa-ucm-conf
+   sudo pacman -S --needed sof-firmware alsa-ucm-conf alsa-firmware 
    ```
 
-2. 安装声音服务
+   `sof-firmware`为现代音频设备提供固件，通常装这个就可以了
+
+   `alsa-ucm-conf`提供必要的配置文件
+
+   `alsa-firmware`为不常见或者较旧的设备提供固件
+
+2. 安装音视频服务
 
    ```
-   sudo pacman -S --needed pipewire pipewire-pulse pipewire-alsa pipewire-jack wireplumber
+   sudo pacman -S --needed pipewire wireplumber pipewire-pulse pipewire-alsa pipewire-jack 
    ```
+
+   `pipewire`是由redhat主导开发的现代音视频服务
+
+   `wireplumber`会智能管理pipewire
+
+   `pipewire-pulse pipewire-alsa pipewire-jack`分别为pulseAudio、ALSA、JACK提供兼容
 
 3. 启用服务
 

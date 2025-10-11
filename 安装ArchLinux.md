@@ -304,7 +304,7 @@ pacstrap命令是把软件安装到指定的根目录下。
 pacstrap /mnt networkmanager vim sudo amd-ucode
 
 networkmanager 是联网用的，和kde和gnome深度集成，也可以换成别的
-vim 是文本编辑器，也可以换成别的，比如nano
+vim 是文本编辑器，也可以换成别的，比如nano、neovim。
 sudo 和权限管理有关
 amd-ucode 是微码，用来修复和优化cpu，intel用户安装intel-ucode
 ```
@@ -329,7 +329,7 @@ vim是以键盘操作为核心理念的文本编辑器
 
 `! `命令后加上感叹号代表强制执行。
 
-知道这些就可以开始使用了。不习惯的话可以安装nano。nano的基础操作只需要记住Ctrl+S保存和Ctrl+X退出即可。
+知道这些就可以开始使用了。不习惯的话可以安装nano。nano的基础操作只需要记住Ctrl+F搜索、Ctrl+S保存和Ctrl+X退出即可。你也可以选择安装neovim，vim的加强版，更现代更好用。如果安装neovim的话后面所有`vim`命令都改成`nvim`
 
 #### ⚠️没有联网软件的话一会安装完系统连不了网⚠️
 
