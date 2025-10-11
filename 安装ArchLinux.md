@@ -464,7 +464,7 @@ hwclock --systohc #系统时钟写入主板硬件时钟
 
    `esc`退出编辑模式；`:wq`保存并退出。
 
-   `/etc/locale.conf`这个文件是系统级的语言设置，`zh_CN.UTF-8`是中文，但是会导致tty的文件变成豆腐块，所以不建议这么做。后续安装完桌面环境后通过桌面环境提供的选项在用户空格修改系统语言即可。例如通过AccountService的偏好储存功能，你上次登录的会话、系统语言等内容都会存在`/var/lib/AccountService/users/你的用户名`这个文件里面。
+   `/etc/locale.conf`这个文件是系统级的语言设置，`zh_CN.UTF-8`是中文，但是会导致tty的文件变成豆腐块，所以不建议这么做。后续安装完桌面环境后通过桌面环境提供的选项在用户空格修改系统语言即可。例如通过AccountService的偏好储存功能，你上次登录的会话、系统语言等内容都会存在`/var/lib/AccountService/users/你的用户名`这个文件里面。还可以在`~/.config/locale.conf`写入中文设置，覆盖掉`/etc/locale.conf`的设置。
 
 ### 设置主机名
 
