@@ -47,4 +47,4 @@ ventoy制作的系统盘可以存放多个系统镜像，推荐。
 
 本文[安装Archlinux](安装ArchLinux)一节只包含UEFI+GPT环境下的安装，不涉及BIOS+MBR下安装。如果你的设备不支持UEFI，在安装引导程序的部分会有不同。
 
-## 下一节：[Archlinux安装教程](安装教程)
+## 下一节：[Archlinux安装教程](安装ArchLinux)
