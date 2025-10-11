@@ -149,7 +149,7 @@ xdg-user-dirs-update
 
 ## issue--KDE开机会卡住，必须重启sddm才好
 
-显卡驱动没加载完sddm就加载导致的卡死。让sddm晚2s加载就可以解决。
+显卡驱动没加载完sddm就加载导致的卡死。让sddm晚点加载就可以解决。
 
 ```
 sudo systemctl edit sddm.service
@@ -157,7 +157,7 @@ sudo systemctl edit sddm.service
 
 ```
 [Service]
-ExecStartPre=/bin/sleep 2
+ExecStartPre=/bin/sleep 1
 ```
 
 ### 接下来你自己根据需求决定安装什么软件，进行什么配置。当然，你也可以选择参考我的。
