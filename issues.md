@@ -18,6 +18,8 @@
 
 9. [virsh list --all不显示虚拟机加上sudo后显示](#virsh不显示虚拟机加上sudo后显示)
 
+10. [GNOME混合模式独显占用异常](#GNOME混合模式独显占用异常)
+
 ## 星火商店在fish下的问题
 
 （2025.9.15记：重启电脑之后桌面快捷方式还是会消失。就算自己创建.desktop新安装的软件也没法自动创建.desktop，每次手动创建太麻烦了，如果要用星火商店的话还是用[zsh](#zsh)吧 T_T）
@@ -132,3 +134,8 @@ sudo vim /etc/environment
 VIRSH_DEFAULT_CONNECT_URI=qemu:///system
 ```
 
+## GNOME混合模式独显占用异常
+
+```
+sudo pacman -S vulkan-mesa-layers
+```
