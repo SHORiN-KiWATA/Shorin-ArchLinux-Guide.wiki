@@ -1,6 +1,16 @@
 AUR是archlinux用户仓库，让archlinux拥有了远超其他发行版的软件数量。aur助手用于从aur安装软件。推荐使用yay。常用的还有paru，但是paru有些软件无法安装，所以用yay。
 
+
+
 ## 方法一：直接从archlinuxcn源安装（推荐）
+
+前面[安装桌面环境前的准备](安装桌面环境前的准备)部分已经添加了archlinuxcn，可以直接pacman安装yay。
+
+   ```
+   sudo pacman -S yay 
+   ```
+
+如果你没有添加archlinuxcn的话这里是添加方法：
 
 1. 编辑pacman配置文件添加archlinuxcn源
 
@@ -22,12 +32,6 @@ AUR是archlinux用户仓库，让archlinux拥有了远超其他发行版的软�
 
    ```
    sudo pacman -Sy archlinuxcn-keyring 
-   ```
-
-4. 安装yay
-
-   ```
-   sudo pacman -S yay 
    ```
 
 ## 方法二：从github安装
