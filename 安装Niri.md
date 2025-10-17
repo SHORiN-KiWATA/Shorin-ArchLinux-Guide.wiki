@@ -502,10 +502,10 @@ sudo systemctl enable --now bluetooth
    1. 设置`blueman-applet`自动启动
 
       ```
-      vim ~/.config/hypr/hyprland.conf
+      vim ~/.config/niri/config.kdl
       ```
       ```
-      exec-once = blueman-applet
+      spawn-at-starup "blueman-applet"
       ```
 
    2. 现在启动
@@ -524,14 +524,10 @@ sudo systemctl enable --now bluetooth
 sudo pacman -S network-manager-applet dnsmasq
 ```
 
-和蓝牙一样设置`exec-once`自动启动以及在终端用`disown`现在启动即可
+和蓝牙一样设置`spawn-at-starup `自动启动以及在终端用`disown`现在启动即可
 
 ```
-exec-once = nm-applet
-```
-也可以这么写
-```
-exec-once = blueman-applet & nm-applet
+spawn-at-starup "nm-applet"
 ```
 ```
 nm-applet & disown
