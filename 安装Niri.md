@@ -452,7 +452,7 @@ sudo systemctl enable --now power-profiles-daemon
    vim ~/.config/niri/config.kdl
    ```
    ```
-   spawn-at-starup "waybar"
+   spawn-at-startup "waybar"
    ```
 
 4. 设置重启waybar的快捷键
@@ -505,7 +505,7 @@ sudo systemctl enable --now bluetooth
       vim ~/.config/niri/config.kdl
       ```
       ```
-      spawn-at-starup "blueman-applet"
+      spawn-at-startup "blueman-applet"
       ```
 
    2. 现在启动
@@ -527,7 +527,7 @@ sudo pacman -S network-manager-applet dnsmasq
 和蓝牙一样设置`spawn-at-starup `自动启动以及在终端用`disown`现在启动即可
 
 ```
-spawn-at-starup "nm-applet"
+spawn-at-startup "nm-applet"
 ```
 ```
 nm-applet & disown
