@@ -1,32 +1,57 @@
+# 🏗施工中……
+
+本文是在tty从零开始安装hyprland，如果已经安装了其他桌面环境的话会略有不同。
 
 ## 可选：更换shell为fish
 
 由于要频繁用到终端，更换为fish更加便利。
 
+安装
 ```
 sudo pacman -S fish
 ```
+切换
 ```
 chsh -s /usr/bin/fish
 ```
+退出登录
+```
+exit
+```
+输入用户名密码重新登录
 
-重新登录或者重启电脑
-
-## 安装
+## 安装hyprland
 
 ```
-sudo pacman -S hyprland kitty wofi
+sudo pacman -S hyprland kitty wofi firefox
 ```
+出现选项的话选有`piperwire`的，firefox的字体不知道选哪个就选`noto-fonts`
 
-tty运行`hyprland`命令打开会话，或者在显示管理器切换为hyprland会话。
+`hyprland`本体
+
+`kitty`是hyprland默认的终端仿真器，如果你已经安装了别的桌面环境可以不装`kitty`。
+
+`wofi`是默认的应用启动器
+
+`firefox`是linux最好用的浏览器
 
 - 基础使用方法
 
-super+Q打开kitty
+   tty运行`hyprland`命令打开会话，或者在显示管理器切换为hyprland会话。super+Q打开kitty；super+R打开wofi；super+C关闭窗口。
 
-super+R打开wofi
+- 修改默认终端
 
-super+C关闭窗口
+   1. 运行一次`hyprland`生成默认配置文件
+
+   2. super+M退出hyprland
+
+   3. 编辑配置文件
+
+      ```
+      vim ~/.config/hypr/hyprland.conf
+      ```
+      把`$terminal= kitty`的`kitty`改成你使用的终端。
+      
 
 ## 去掉警告
 
@@ -61,7 +86,7 @@ monitor=DP-2,2560x1440@180,1600x0,1
 ## 禁用鼠标加速
 
 ```
-nvim ~/.config/hypr/hyprland.conf
+vim ~/.config/hypr/hyprland.conf
 ```
 
 修改`input{}`，写入`accel_profile = flat`
@@ -71,6 +96,9 @@ input{
     accel_profile = flat
 }
 ```
+## 触摸板自然滚动
+
+`natural_scroll=false`的`false`改成`true`
 
 ## 安装必要软件
 
@@ -86,9 +114,7 @@ https://wiki.archlinux.org/title/XDG_Desktop_Portal
 
     `mako` 极其轻量的通知服务
 
-    `xdg-desktop-portal-hyprland` 提供屏幕分享、全局快捷键等等
-
-    `xdg-desktop-portal-gtk` 提供选取文件功能
+    `xdg-desktop-portal-hyprland` `xdg-desktop-portal-gtk`提供屏幕分享、全局快捷键、选取文件等功能。如果你已经安装了桌面环境这里装只装hyprland的portal就可以了。
 
     `hyprpolkitagent` 软件会通过这个软件询问管理员权限
 
@@ -109,6 +135,35 @@ https://wiki.archlinux.org/title/XDG_Desktop_Portal
 
     super+M退出hyprland，重新打开。
 
+## 修改系统语言
+
+1. 编辑配置文件
+   ```
+   vim ~/.config/locale.conf
+   ```
+   写入
+
+   ```
+   LANG=zh_CN.UTF-8
+   ```
+2. super+M退出hyprland会话（用显示管理器的话可以直接`reboot`重启）
+
+3. `exit`退出登录
+
+4. 重新登录即可激活
+
+- 如果是archinstall安装，需要额外进行如下操作：
+
+  1. ```
+     sudo vim /etc/locale.gen 
+     ```
+
+  2. 左斜杠键搜索，取消`zh_CN.UTF-8`的注释
+
+  3. ```
+     sudo locale-gen
+     ```
+
 ## GUI文档管理器
 
 最适合`xdg-desktop-poratal-gtk`的文档管理器是thunar，内存占用极低，仅50MB。
@@ -116,6 +171,8 @@ https://wiki.archlinux.org/title/XDG_Desktop_Portal
 ```
 sudo pacman -S thunar tumbler ffmpegthumbnailer poppler-glib gvfs-smb
 ```
+
+出选项的话选`pipewire-jack`
 
 `tumbler`提供图片预览功能
 
@@ -132,11 +189,10 @@ vim ~/.config/hypr/hyprland.conf
 ```
 搜索`dolphin`，改成`thunar`。默认快捷键是mainMod+E
 
-### 生成home目录下的目录
+搜索bind，找到快捷键绑定的部分修改
 
 ```
-sudo pacman -S xdg-user-dirs
-xdg-user-dirs-update
+bind = $mainMod , E, exec, $fileManager 
 ```
 
 ### 右键从此处打开终端
@@ -150,67 +206,126 @@ thunar的默认终端为gnome-terminal和xfce4-terminal，可以通过链接把k
 ```
 sudo ln -s /usr/bin/kitty /usr/bin/gnome-terminal
 ```
-
-## 修改系统语言
-
-```
-vim ~/.config/locale.conf
-```
-写入
+### 生成home目录下的目录
 
 ```
-LANG=zh_CN.UTF-8
-```
-```
-reboot
+sudo pacman -S xdg-user-dirs
+xdg-user-dirs-update
 ```
 
-## 壁纸
+- 可选：文件夹切换成英文名
+   
+   1. 编辑配置文件
 
-使用swww，因为有更换壁纸的特效，很酷。
+      ```
+      vim ~/.config/user-dirs.dirs
+      ```
+      ```
+      XDG_DESKTOP_DIR="$HOME/Desktop"
+      XDG_DOCUMENTS_DIR="$HOME/Documents"
+      XDG_DOWNLOAD_DIR="$HOME/Downloads"
+      XDG_MUSIC_DIR="$HOME/Music"
+      XDG_PICTURES_DIR="$HOME/Pictures"
+      XDG_PUBLICSHARE_DIR="$HOME/Public"
+      XDG_TEMPLATES_DIR="$HOME/Templates"
+      XDG_VIDEOS_DIR="$HOME/Videos"
+      ```
+      
+   2. 创建对应的文件夹
 
-1. 安装
+      ```
+      mkdir -p ~/Desktop ~/Documents ~/Downloads ~/Music ~/Pictures ~/Public ~/Templates ~/Videos
+      ```
+   
+   3. 更新
+
+      ```
+      xdg-user-dirs-update
+      ```
+
+   4. 删除原先的中文文件夹
+
+      ```
+      rm -r 公共 模板 视频 图片 文档 下载 音乐 桌面 
+      ```
+
+   5. 创建thunar书签
+
+      右键发送到书签，或者把文件夹拖到侧边栏
+
+## xwayland缩放问题
+
+xwayland软件在hyprland会像素化，需要在hyprland配置文件新增`xwayland{}`，填入`force_zero_scaling=true`
+
+```
+xwayland{
+	force_zero_scaling=true
+}
+```
+
+## 音视频固件和服务
+
+1. 安装音视频固件
 
    ```
-   sudo pacman -S swww
+   sudo pacman -S --needed sof-firmware alsa-ucm-conf alsa-firmware 
    ```
 
-2. 开启守护进程
+   `sof-firmware`为现代音视频设备提供固件，通常装这个就可以了
+
+   `alsa-ucm-conf`提供必要的配置文件
+
+   `alsa-firmware`为不常见或者较旧的设备提供固件
+
+2. 安装音视频服务
 
    ```
-   swww-daemon & disown
+   sudo pacman -S --needed pipewire wireplumber pipewire-pulse pipewire-alsa pipewire-jack 
    ```
 
-   通常从终端开启一个软件后关闭终端的话软件也会随之关闭，`disown`之后就不会了。
+   `pipewire`是由redhat主导开发的现代音视频服务
 
-3. 换个壁纸试试
+   `wireplumber`会智能管理pipewire
 
-   ```
-   swww img /path/to/yourwallpaper.png
-   ```
+   `pipewire-pulse pipewire-alsa pipewire-jack`分别为pulseAudio、ALSA、JACK提供兼容
 
-4. 设置swww开机自启
+3. 启用服务
 
    ```
-   nvim ~/.config/hypr/hyprland.conf
+   systemctl --user enable --now pipewire pipewire-pulse wireplumber
    ```
 
-   ```
-   exec-once = swww-daemon
-   ```
-   记住这部分，这是hyprland设置程序自动启动的方法。
+4. 可选：安装gui
 
-- 禁用hyprland的壁纸
+   ```
+   sudo pacman -S pavucontrol
+   ```
+
+## 性能模式切换工具 power-profiles-daemon
+
+性能模式切换，有三个档位，performance性能、balance平衡、powersave节电。一般平衡档位就够用了，也不需要调节风扇什么的。
+
+```
+sudo pacman -S power-profiles-daemon
+```
+
+```
+sudo systemctl enable --now power-profiles-daemon 
+```
+
+这个易用而且足够，不建议使用tlp或者auto-cpufreq，功耗上不会有明显区别。如果想折腾的话可以看[附录-tlp相关](附录#tlp相关)。
 
 ## 面板（任务栏）
 
-初学使用waybar既可
+初学使用waybar即可
 
 1. 安装
 
    ```
-   sudo pacman -S waybar
+   sudo pacman -S waybar ttf-jetbrains-mono-nerd
    ```
+
+   `ttf-jetbrains-mono-nerd starship`提供图标文字
 
 2. 现在启动
 
@@ -226,10 +341,12 @@ reboot
 
 4. 设置重启waybar的快捷键
 
-   后续自定义waybar需要频繁更新waybar配置，所以设置一个重启waybar的快捷键。虽然waybar提供了systemd服务，但是hyprland并像niri那样和systemd结合得比较好，所以用命令就行。
+   后续自定义waybar需要频繁更新waybar配置，所以设置一个重启waybar的快捷键。
+   
+   虽然waybar提供了systemd服务，但是hyprland并像niri那样和systemd结合得比较好，所以用命令就行。
 
    ```
-   nvim ~/.config/hypr/hyprland.conf
+   vim ~/.config/hypr/hyprland.conf
    ```
 
    找到`bind`的部分，新增以下内容
@@ -256,326 +373,92 @@ reboot
 
    所以这段命令的意思是：尝试`pkill waybar`杀死waybar进程，成功则运行`waybar`开启waybar，失败（waybar尚未启动的情况下pkill会运行失败）则运行`true`发送成功信号触发`waybar`命令开启waybar。
 
-   记住这部分设置快捷键运行命令的内容
-
-## xwayland缩放问题
-
-hyprland配置文件写入
+## 蓝牙
 
 ```
-xwayland{
-	force_zero_scaling=true
-}
-```
-
-然后用应用自己的缩放设置，或者用环境环境变量给单个应用设置缩放（缺点是没法设置分数缩放）GTK应用设置`GDK_SCALE=2`，QT应用设置`QT_SCALE_FACTOR=2`
-
-## 修复微信的模糊问题
-
-需要在配置文件设置windowrule
-
-1. 获取窗口信息
-
-   ```
-   hyprctl clients
-   ```
-
-2. 编辑配置文件
-
-
-   ```
-   windowrule = noborder, class:wechat,title:negative:微信（测试版）
-   windowrule = noblur, class:wechat,title:negative:微信（测试版）
-   windowrule = noshadow, class:wechat,title:negative:微信（测试版）
-
-   ```
-   用`class:`指定wechat相关窗口无边框(noborder)、无模糊（noblur）、无阴影（noshadow）。用`title:nagative:`排除微信的主界面窗口。
-
-## 截图
-
-### grimp+slurp
-
-   仅0.1MB的轻量化工具，是wayland合成器下截图的标配工具，slurp提供坐标，grim用来截图。
-
-   ```
-   sudo pacman -S grim slurp
-   ```
-
-   具体使用方法：
-
-   运行`grim`命令可以截图整个屏幕并默认保存在`~/Pictures`。也可以指定保存位置和名称格式
-
-   ```
-   grim ~/Pictures/screenshots/$(date +'%Y-%m-%d-%H%M%S.png')
-   ```
-   `$()`的意思是运行到此处时先获取括号内命令的输出
-
-   `date`是时间相关的命令
-
-   `+`声明后面引号里的内容是格式模板
-
-   `%Y-%m-%d-%H%M%S.png`的输出格式是2025-10-12-210018.png
-
-   运行`slurp`命令可以选取区域，输出结果类似`2331,244 860x713`。在`grim -g ""`填入slurp输出的坐标就可以指定截图区域。`grim -g "2331,244 860x713"`。实际使用时通过`$(slurp)`将两个命令结合起来：
-
-   ```
-   grim -g "$(slurp)"
-   ```
-   
-   在此基础上指定输出文件的位置，最终的截图命令就是：
-   ```
-   grim -g "$(slurp)" ~/Pictures/screenshots/$(date +'%Y-%m-%d-%H%M%S.png')
-   ```
-
-### 截图保存到剪贴板
-
-需要使用到`wl-clipboard`提供的`wl-copy`命令
-
-```
-sudo pacman -S --needed wl-clipboard
-```
-使用方法：
-```
-grim -g "$(slurp)" - | wl-copy
-```
-
-注意grim后面的短横杠`-`，它所在的位置原本是用来指定保存文件位置的，改成`-`意思是将二进制数据传到输出管道（stdout）而不是保存为图片文件。终端运行`echo $(grim)`和`echo $(grim -)`可以体会到这种差别。`echo`命令用于在终端打印文字。
-
-### 截图并编辑
-
-安装了`grim`、`slurp`和`wl-clipboard`之后就可以使用截图编辑工具了。
-
-- swappy 
-
-   超级轻量化的截图编辑工具，grim+slurp的绝配
-
-   ```
-   sudo pacman -S swappy
-   ```
-
-   ```
-   grim -g "$(slurp)" - | swappy -f -
-   ```
-
-   `swappy -f`通过`-f`指定文件，`-`意思是不读取文件了，改从输入管道（stdin）读取grim传来的二进制数据。管道符的作用是把一个程序的标准输出管道和另一个程序的标准输入管道对接起来。
-
-- gradia
-
-   超级好用的GTK截图编辑工具
-
-   ```
-   yay -S gradia 
-   ```
-   
-   使用方法：
-   
-   ```
-   gradia --screenshot
-   ```
-   
-   建议在hyprland的配置文件设置`windowrule`让gradia作为浮动窗口打开
-   
-   ```
-   windowrule = float, class:be.alexandervanhee.gradia,title:Gradia
-   ```
-
--  flameshot
-
-   如果你只有一个显示器，可以使用flameshot
-
-   ```
-   sudo pacman -S flameshot 
-   ```
-
-   `flameshot gui`开启，`flameshot config`配置
-
-## fuzzel配置
-
-fuzzel是类似wofi的启动器，运行速度和内存占用都远低于fuzzel
-
-```
-sudo pacman -S fuzzel
-```
-
-[这里有一些示例配置，位置是`~/.config/fuzzel/fuzzel.ini`](https://codeberg.org/dnkl/fuzzel/src/branch/master/fuzzel.ini#)
-
-我的配置：
-
-```
-[main]
-#字体
-font=adwaita sans
-#行数
-lines=9
-#宽度
-width=45
-#边距
-horizontal-pad=40
-vertical-pad=15
-inner-pad=5
-#行高
-line-height=30
-[border]
-#边框宽度
-width=2
-#圆角
-radius=10
-```
-
-## 剪贴板
-
-### 剪贴板历史记录
-
-使用`wl-paste`+`cliphist`
-
-`wl-paste`由`wl-clipboard`提供。终端运行`wl-paste`可以打印当前剪贴板的内容。通过管道符将输出输入给cliphist进行保存就达成了剪贴板历史记录功能：
-
-```
-wl-paste | cliphist store
-```
-
-运行`cliphist list`可以打印出当前的剪贴板历史记录。
-
-我们不可能每次都手动记录，通过`wl-paste --watch <command>`命令可以在剪贴板发生变化时自动记录
-
-```
-wl-paste --watch cliphist store
-```
-
-在hyprland的配置文件里添加自动启动
-
-```
-exec-once = wl-paste --watch cliphist store
-```
-
-### 剪贴板菜单
-
-- 如果你想省事可以用`copyq`
-
-   ```
-   sudo pacman -S copyq
-   ```
-   ```
-   copyq & disown 
-   ```
-   hyprland设置copyq的自动启动
-   ```
-   exec-once=copyq
-   ```
-   再设置一个快捷键，命令写`copyq toggle`即可
-
-- cliphist （推荐）
-
-   ```
-   cliphist list | fuzzel --dmenu | cliphist decode | wl-copy
-   ```
-
-   详细解释一下这段命令，因为很有趣。
-
-   运行`cliphist list`会输出当前剪贴板所有的历史记录。
-
-   运行`fuzzel --dmenu`会打开一个什么都没有的wofi菜单。其他像是`wofi`、`dmenu`、`rofi`之类的软件都有这样的功能，由于hyprland默认使用wofi，我就用wofi做演示。`--dmenu`可以简写为`-d`。
-
-   运行`cliphist list | fuzzel --dmenu`，刚刚什么都没有的wofi菜单把剪贴板历史显示了出来。
-
-   选中一项内容回车后会发现终端输出了刚刚选中的内容，大概是这样`11 这是一条剪贴板内容`。此时把这段输出出入到`wl-copy`的话就已经做到剪贴板菜单的功能了。`cliphist list | fuzzel --dmenu | wl-copy`。
-
-   通过`cliphist decode`可以去掉前面无用的数字序号。运行`cliphist list | fuzzel --dmenu | cliphist decode`会发现终端里输出的内容没有数字序号了，最后把这个输出输入到剪贴板就完成了剪贴板菜单功能。
-
-   记得设置一个快捷键
-
-### 剪贴板菜单图片预览
-
-你会发现剪贴板菜单把图片显示成了了`[[ bnary data 290 KiB png 1048x618 ]]`。现在来解决这个问题。
-
-## mako配置
-
-mako是内存占用仅仅几MB大小的通知中心程序
-
-```
-sudo pacman -S mako
+sudo pacman -S --needed bluez blueman
 ```
 
 ```
-exec-once=mako
+sudo systemctl enable --now bluetooth
 ```
 
-我的配置：
+`blueman-manager`启动gui。
+
+- 可选：面板里的蓝牙组件
+
+   1. 设置`blueman-applet`自动启动
+
+      ```
+      vim ~/.config/hypr/hyprland.conf
+      ```
+      ```
+      exec-once = blueman-applet
+      ```
+
+   2. 现在启动
+
+      ```
+      blueman-applet & disown
+      ```
+
+如果需要精简的蓝牙GUI可以使用blueberry
+
+## 网络面板组件
+
+如果使用networkmanager的话，可以安装对应的面板组件
 
 ```
-border-size=2
-border-radius=8
-icon-border-radius=8
-icons=1
-anchor=top-right
-default-timeout=8000
-margin=10
-padding=10,0
-font=adwaita sans regular 11
-history=1
-max-visible=20
-max-history=100
+sudo pacman -S network-manager-applet dnsmasq
 ```
 
-## 复制我的dotfile
+和蓝牙一样设置`exec-once`自动启动以及在终端用`disown`现在启动即可
 
 ```
-yay -S matugen starship ttf-jetbrains-mono-nerd eza waybar-cava-git cava waybar-updates wlogout blueberry python-pywal hyprpicker wl-clipboard python-pywalfox
+exec-once = nm-applet
+```
+也可以这么写
+```
+exec-once = blueman-applet & nm-applet
+```
+```
+nm-applet & disown
 ```
 
-## qt主题
+如果追求精简的话可以不安装这个组件，用`nmtui`命令启动TUI进行网络连接就行了。甚至可以不装networkmanager，在这方面有需求的话可以看[archwiki的networkconfiguration页面](https://wiki.archlinux.org/title/Network_configuration)
 
-qt5ct qt6ct
-
-
-
-## hyprland plugins
-
-https://hypr.land/plugins/
+## 笔记本亮度控制
 
 ```
-sudo pacman -S meson cmake 
-hyprpm update
-hyprpm add https://github.com/hyprwm/hyprland-plugins
+sudo pacman -S brightnessctl
 ```
 
-- 激活你想要的插件
-
-  ```
-  hyprpm list 
-  hyprpm enable <plugin-name>
-  ```
-
-  ```
-  hyprpm enable hyprexpo hyprtrails hyprscrolling
-  ```
-
-### hyprexpo
+## flatpak
 
 ```
-bind = SUPER, g, hyprexpo:expo, toggle
-```
-
-
-## matugen
-
-### gtk theme
-
-手动处理主题文件
-
-gtk.css底部导入
-
-### qt theme
-
-```
-ln -s $HOME/.local/share/color-schemes/Matugen.colors $HOME/.config/kdeglobals
+sudo pacman -S gnome-software flatpak
 ```
 
 ```
-vim ~/.config/kdeglobals
+reboot 
 ```
 
-```
-[UiSettings]
-ColorScheme=Matugen
-```
+- 换源
+
+    - flathub
+
+        ```
+        flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+        ```
+    - 国内源
+    
+        这里举例的是上交大的源，要使用其他的可以自行浏览器搜索。
+
+        ```
+        sudo flatpak remote-modify flathub --url=https://mirror.sjtu.edu.cn/flathub
+        ```
+
+
+### 基础的安装就此结束。接下来你可以按照自己的需求决定安装什么软件。当然，你也可以选择参考我的。为了防止安装出现问题，建议先配置快照
+
+## 下一节：[快照](快照)

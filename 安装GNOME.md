@@ -129,7 +129,7 @@ sudo systemctl enable --now bluetooth
 ### 安装高级网络配置工具nm-connection-editor
 
 ```
-sudo pacman -S --needed network-manager-applet dnsmasq
+sudo pacman -S --needed nm-connection-editor dnsmasq
 ```
 
 ### 更换flatpak国内源

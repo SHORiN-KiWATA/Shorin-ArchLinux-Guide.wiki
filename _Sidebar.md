@@ -32,6 +32,10 @@
 
 - [安装KDE Plasma](安装KDE)
 
+- [安装Hyprland](安装Hyprland)
+
+- [安装Niri](安装Niri)
+
 ## [btrfs快照（回档功能）](快照)
 
 - [snapper](快照#snapper)
