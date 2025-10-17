@@ -173,6 +173,12 @@ Mod+X { toggle-column-tabbed-display; }
 Mod+Shift+Ctrl+E { quit; }
 ```
 
+## 自动窗口宽度
+
+```
+default-column-width {}
+```
+
 ## 禁用按键教程的开机自启
 
 取消注释`hotkey-overlay{}`里面的`skip-at-startup`
@@ -422,6 +428,11 @@ theme = ghostty.conf
 
 不知道该怎么让pywal别重载waybar，所以采用了破坏代码功能的的方式。reload文件的位置在`/usr/lib/python3.13/site-packages/pywal/reload.py`。注释掉waybar reload相关的内容。
 
+## niriswitcher
+
+```
+yay -S niriswitcher
+```
 
 ## 好用的软件
 
@@ -469,3 +480,5 @@ vv 终端图片查看
 ```
 yay -S --needed ddcutil pavucontrol nm-connection-editor wtype ghostty kitty 
 ````
+
+
