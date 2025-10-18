@@ -9,7 +9,7 @@ niri的配置文件在``~/.config/niri/config.kdl``
 vim ~/.config/niri/config.kdl
 ```
 
-## 窗口圆角和透明度
+## 窗口圆角、透明度、取消focusring的背景
 
 找到这一段window-rule取消注释（就是那个``/-``符号）或者自己写入。
 
@@ -18,6 +18,7 @@ window-rule {
     geometry-corner-radius 14
     clip-to-geometry true
     opacity 0.95
+    draw-border-with-background false 
 }
 ```
 
@@ -249,6 +250,11 @@ reboot
 
 1. 显示后台应用✅
 
+tray
+
+waybar-niri-taskbar
+
+
 2. 网络/蓝牙（能弹出一个小组件让我调节，像是gnome的那种设计，而不是弹出一个软件。）✅
 
 3. 输入法✅
@@ -370,8 +376,7 @@ reboot
 23. 不同工作区使用不同壁纸、不同颜色配置
 
 
-
-
+ 
 
 matugen pywal 
 
