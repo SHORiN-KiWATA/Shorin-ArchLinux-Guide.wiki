@@ -8,6 +8,9 @@ niri的配置文件在``~/.config/niri/config.kdl``
 ```shell
 vim ~/.config/niri/config.kdl
 ```
+## wl-mirror
+
+## niri-float-sticky
 
 ## 窗口圆角、透明度、取消focusring的背景
 
