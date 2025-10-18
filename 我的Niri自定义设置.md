@@ -337,6 +337,8 @@ waybar-niri-taskbar
 
 20. 壁纸切换
 
+    waypaper
+
     ```
     sudo pacman -S swww 
     ```
