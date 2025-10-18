@@ -48,15 +48,13 @@ Linux的目录是由`/`左斜杠开头的树状结构，所以`/`被称为根目
 
 /boot是最典型的挂载点，很多bootloader程序只有esp挂载点为/boot时才能正常工作。由于/boot还存放着内核文件，所以/boot做挂载点需要分配较大空间。
 
-使用Grub和rEFind时，esp挂载点可以是任意位置，但通常是/boot/efi或者/efi。因为/boot/efi会复杂化挂载过程，所以此时的推荐挂载点为/efi。
+使用Grub和rEFind时，esp挂载点可以是任意位置，但通常是/boot/efi或者/efi。因为/boot/efi会复杂化挂载过程，所以此时的推荐挂载点为/efi。注意，这种情况下无法使用systemd-boot，
 
 影响esp挂载点选择的另一大因素是btrfs的快照功能。esp必须使用FAT文件系统，挂载点为/boot，则无法使用btrfs快照记录和恢复/boot。假设创建快照时的内核版本是6.16，然后更新到了6.17，然后用快照进行回档。此时你的系统文件会被恢复到6.16，但是/boot里的内核文件仍然是6.17，版本不一致导致系统无法正常启动。所以如果要使用btrfs快照，/boot必须是btrfs文件系统。虽然也有完全备份/boot的用法，但是都很繁琐，不如直接把/boot包含进btrfs。
 
-另外，这种情况下无法使用systemd-boot，使用grub也会产生问题。grub无法在btrfs写入grubenv（记忆启动项等功能相关）。解决办法是把grub装进esp。此时要注意，grub在esp内意味着无法被快照，假设你创建快照时的内核只有linux，然后你安装了linux-zen并更新了grub的配置文件使grub多出了linux-zen的启动项。快照回滚后不会修改grub配置文件，grub中的linux-zen因此成为了“幽灵启动项”。手动更新一次grub的配置文件即可解决这个问题。如果不在意记忆启动项之类的功能，可以保持默认安装位置（`/boot/grub`）享受快照的便利。本文采用grub装进esp的方案。
+另外，这种情况下grub也会产生问题。grub处于btrf文件系统时无法在引导阶段无法在写入grubenv，导致无法使用启动项记忆等功能。最简单的解决办法是把grub装进esp。注意，grub在esp内意味着无法被快照，假设你创建快照时的内核只有linux，然后你安装了linux-zen内核并更新了grub的配置文件使grub多出了linux-zen的启动项。接着你使用快照回滚到了没有安装linux-zen的状态，但grub的配置文件并没有更新，grub中的linux-zen因此成为“幽灵启动项”。手动更新一次grub的配置文件即可解决这个问题。如果不在意记忆启动项之类的功能，可以保持默认安装位置（`/boot/grub`）达成全盘快照。我需要记忆启动项功能，所以本文采用grub装进esp的方案。
 
-顺便一提，esp挂载点为/efi，grub装进esp，这个方案的esp内只存放.efi文件和grub的文件，文件大小加起来只有17MB左右，所以分配给esp的空间可以非常小，但是我依旧选择给esp分512MB，奢侈！
-
-
+顺便一提，esp挂载点为/efi，grub装进esp，这个方案的esp内只存放.efi文件和grub的文件，文件大小加起来只有17MB左右，所以分配给esp的空间可以非常非常小，但是我依旧选择给esp分512MB，奢侈！
 
 ## 手动安装
 
