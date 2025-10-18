@@ -51,4 +51,6 @@ Ricing，源自汽车领域的术语，在Linux下指对系统进行超过正常
     ```
     yay -S waypaper
     ```
+    修改waypaper的配置文件可以开启zen模式（简洁模式）
+    
 ## waybar
