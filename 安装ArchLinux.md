@@ -28,7 +28,7 @@ Linux的目录是由`/`左斜杠开头的树状结构，所以`/`被称为根目
 
 [archwiki file system](https://wiki.archlinux.org/title/File_systems)
 
-文件系统决定了文件的存放和检索方式，根分区文件系统常用的有btrfs、ext4、xfs，不同的文件系统有不同的功能和特性。本文使用btrfs文件系统，最大的特点是快照（相当于存档和回档）
+文件系统决定了文件的存放和检索方式，不同的文件系统有不同的功能和特性。本文使用btrfs文件系统，最大的特点是快照（相当于存档和回档）。
 
 ### Bootloader引导程序
 
