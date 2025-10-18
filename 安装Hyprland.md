@@ -4,6 +4,8 @@
 
 ## 可选：更换shell为fish
 
+[FishShell](https://fishshell.com/)
+
 由于要频繁用到终端，更换为fish更加便利。
 
 安装
@@ -21,6 +23,8 @@ exit
 输入用户名密码重新登录
 
 ## 安装hyprland
+
+[Hyprland-Installation](https://wiki.hypr.land/Getting-Started/Installation/)
 
 ```
 sudo pacman -S hyprland kitty wofi firefox
@@ -63,7 +67,7 @@ vim ~/.config/hypr/hyprland.conf
 
 ## 显示器设置
 
-https://wiki.hypr.land/Configuring/Monitors/
+[Hyprland-Monotors](https://wiki.hypr.land/Configuring/Monitors/)
 
 ```
 hyprctl monitors all
@@ -85,6 +89,8 @@ monitor=DP-2,2560x1440@180,1600x0,1
 
 ## 禁用鼠标加速
 
+[Hyprland-Input](https://wiki.hypr.land/Configuring/Variables/#input)
+
 ```
 vim ~/.config/hypr/hyprland.conf
 ```
@@ -102,9 +108,9 @@ input{
 
 ## 安装必要软件
 
-https://wiki.hypr.land/Useful-Utilities/Must-have/
+[Hyprland-Must-have](https://wiki.hypr.land/Useful-Utilities/Must-have/)
 
-https://wiki.archlinux.org/title/XDG_Desktop_Portal
+[Archwiki-XDG-Desktop-Portal](https://wiki.archlinux.org/title/XDG_Desktop_Portal)
 
 1. 安装
 
@@ -137,6 +143,8 @@ https://wiki.archlinux.org/title/XDG_Desktop_Portal
 
 ## 修改系统语言
 
+[Archwiki-Locale](https://wiki.archlinux.org/title/Locale)
+
 1. 编辑配置文件
    ```
    vim ~/.config/locale.conf
@@ -165,6 +173,8 @@ https://wiki.archlinux.org/title/XDG_Desktop_Portal
      ```
 
 ## GUI文档管理器
+
+[Xfce4-Projects](https://www.xfce.org/projects)
 
 最适合`xdg-desktop-poratal-gtk`的文档管理器是thunar，内存占用极低，仅50MB。
 
@@ -201,6 +211,8 @@ bind = $mainMod , E, exec, $fileManager
 
 ### 更改默认终端为kitty
 
+[set kitty as default terminal in Thunar  ](https://www.reddit.com/r/xfce/comments/uhii90/set_kitty_as_default_terminal_in_thunar/)
+
 thunar的默认终端为gnome-terminal和xfce4-terminal，可以通过链接把kitty假装为gnome-terminal
 
 ```
@@ -208,13 +220,15 @@ sudo ln -s /usr/bin/kitty /usr/bin/gnome-terminal
 ```
 ### 生成home目录下的目录
 
+[Archwiki-XDG-user-directories](https://wiki.archlinux.org/title/XDG_user_directories)
+
 ```
 sudo pacman -S xdg-user-dirs
 xdg-user-dirs-update
 ```
 
 - 可选：文件夹切换成英文名
-   
+  
    1. 编辑配置文件
 
       ```
@@ -254,6 +268,8 @@ xdg-user-dirs-update
       右键发送到书签，或者把文件夹拖到侧边栏
 
 ## xwayland缩放问题
+
+[Hyprland-XWayland](https://wiki.hypr.land/Configuring/XWayland/)
 
 xwayland软件在hyprland会像素化，需要在hyprland配置文件新增`xwayland{}`，填入`force_zero_scaling=true`
 
@@ -317,6 +333,8 @@ sudo systemctl enable --now power-profiles-daemon
 
 ## 面板（任务栏）
 
+[Github-Wiki-Waybar](https://github.com/Alexays/Waybar/wiki)
+
 初学使用waybar即可
 
 1. 安装
@@ -374,6 +392,8 @@ sudo systemctl enable --now power-profiles-daemon
    所以这段命令的意思是：尝试`pkill waybar`杀死waybar进程，成功则运行`waybar`开启waybar，失败（waybar尚未启动的情况下pkill会运行失败）则运行`true`发送成功信号触发`waybar`命令开启waybar。
 
 ## 蓝牙
+
+[ArchWiki-Bluetooth](https://wiki.archlinux.org/title/Bluetooth)
 
 ```
 sudo pacman -S --needed bluez blueman

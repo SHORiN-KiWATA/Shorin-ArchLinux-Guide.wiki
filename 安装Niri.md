@@ -22,11 +22,15 @@ Niri的一切都是围绕scrolling layoutg滚动布局设计的。niri有三大�
 
 ##  安装
 
+[Niri-Getting-Started](https://yalter.github.io/niri/Getting-Started.html)
+
 1. 安装
 
     ```
-    sudo pacman -S niri fuzzel xdg-desktop-portal-gnome alacritty（自己喜欢的终端仿真器）  
+    sudo pacman -S niri fuzzel alacritty（自己喜欢的终端仿真器）  
     ```
+
+    出现选项选择`xdg-desktop-portal-gnome`
 
     `niri`本体
 
@@ -66,8 +70,9 @@ Niri的一切都是围绕scrolling layoutg滚动布局设计的。niri有三大�
     
     知道这些就可以开始使用niri啦。
 
-
 ## 可选：更换shell为fish
+
+[FishShell](https://fishshell.com/)
 
 由于会频繁用到命令行，有一个便利的shell会方便很多
 
@@ -87,6 +92,8 @@ Niri的一切都是围绕scrolling layoutg滚动布局设计的。niri有三大�
 
 ## 生成home目录下的目录
 
+[Archwiki-XDG-user-directories](https://wiki.archlinux.org/title/XDG_user_directories)
+
 ```
 sudo pacman -S xdg-user-dirs
 ```
@@ -95,6 +102,8 @@ xdg-user-dirs-update
 ```
 
 ## 修改系统语言为中文
+
+[Archwiki-Locale](https://wiki.archlinux.org/title/Locale)
 
 ```
 sudo vim /etc/loacle.gen
@@ -207,6 +216,10 @@ mouse {
 
 ## 重要程序
 
+[Niri-List-of-Important_Software](https://yalter.github.io/niri/Important-Software.html)
+
+[Niri-XWayland](https://yalter.github.io/niri/Xwayland.html)
+
 1. 安装
     ```
     sudo pacman -S mako xwayland-satellite polkit-gnome gnome-keyring
@@ -234,7 +247,7 @@ mouse {
     ```
 
 3. 现在启动
-    
+   
     可以使用`disown`命令从终端解绑程序
 
     ```
@@ -247,6 +260,8 @@ mouse {
     `&`代表在终端后台运行，这样就可以运行其他命令了。
 
 ## 可选：自动登录
+
+[ArchWiki-getty](https://wiki.archlinux.org/title/Getty)
 
 - 自动登录tty
 
@@ -267,6 +282,8 @@ mouse {
   `shorin`改成要自动登录的账户的用户名
 
 - 自动启动niri
+
+  [Autostarting Niri without a DM     ](https://www.reddit.com/r/niri/comments/1kdgc08/autostarting_niri_without_a_dm/)
 
   ```
   mkdir -p ~/.config/systemd/user
@@ -291,6 +308,8 @@ mouse {
 - 重启电脑
 
 ## GUI文档管理器
+
+[Xfce4-Projects](https://www.xfce.org/projects)
 
 `xdg-desktop-portal-gnome`默认会安装nautilus，但是兼容性可能有些问题（已知可能出现无法重命名的bug），所以装一个适合`xdg-desktop-poratal-gtk`的thunar备用。thunar功能强大且内存占用仅50MB，推荐。
 
@@ -325,6 +344,8 @@ sudo pacman -S thunar tumbler ffmpegthumbnailer poppler-glib gvfs-smb
     在侧边栏的空白处右键即可设置显示哪些东西
 
 ### 更改默认终端为kitty
+
+[set kitty as default terminal in Thunar  ](https://www.reddit.com/r/xfce/comments/uhii90/set_kitty_as_default_terminal_in_thunar/)
 
 thunar和nautilus都默认使用gnome-terminal，通过链接把kitty伪装成gnome-terminal。
 
@@ -428,6 +449,8 @@ sudo systemctl enable --now power-profiles-daemon
 
 ## 面板（任务栏）
 
+[Github-Wiki-Waybar](https://github.com/Alexays/Waybar/wiki)
+
 初学使用waybar即可
 
 1. 安装
@@ -486,6 +509,8 @@ sudo systemctl enable --now power-profiles-daemon
    所以这段命令的意思是：尝试`pkill waybar`杀死waybar进程，成功则运行`waybar`开启waybar，失败（waybar尚未启动的情况下pkill会运行失败）则运行`true`发送成功信号触发`waybar`命令开启waybar。
 
 ## 蓝牙
+
+[ArchWiki-Bluetooth](https://wiki.archlinux.org/title/Bluetooth)
 
 ```
 sudo pacman -S --needed bluez blueman
