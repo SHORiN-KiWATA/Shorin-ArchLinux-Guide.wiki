@@ -22,6 +22,8 @@ exit
 ```
 输入用户名密码重新登录
 
+PS：要完全更换需要重启
+
 ## 可选：修改系统语言
 
 [Archwiki-Locale](https://wiki.archlinux.org/title/Locale)
@@ -160,6 +162,45 @@ xwayland{
 }
 ```
 
+## 音视频固件和服务
+
+1. 安装音视频固件
+
+   ```
+   sudo pacman -S --needed sof-firmware alsa-ucm-conf alsa-firmware 
+   ```
+
+   `sof-firmware`为现代音视频设备提供固件，通常装这个就可以了
+
+   `alsa-ucm-conf`提供必要的配置文件
+
+   `alsa-firmware`为不常见或者较旧的设备提供固件
+
+2. 安装音视频服务
+
+   ```
+   sudo pacman -S --needed pipewire wireplumber pipewire-pulse pipewire-alsa pipewire-jack 
+   ```
+
+   `pipewire`是由redhat主导开发的现代音视频服务
+
+   `wireplumber`会智能管理pipewire
+
+   `pipewire-pulse pipewire-alsa pipewire-jack`分别为pulseAudio、ALSA、JACK提供兼容
+
+3. 启用服务
+
+   ```
+   systemctl --user enable --now pipewire pipewire-pulse wireplumber
+   ```
+
+4. 可选：安装gui
+
+   ```
+   sudo pacman -S pavucontrol
+   ```
+
+
 ## 安装必要软件
 
 [Hyprland-Must-have](https://wiki.hypr.land/Useful-Utilities/Must-have/)
@@ -169,8 +210,10 @@ xwayland{
 1. 安装
 
     ```
-    sudo pacman -S mako xdg-desktop-portal-hyprland xdg-desktop-portal-gtk hyprpolkitagent qt5-wayland qt6-wayland
+    sudo pacman -S libnotify mako xdg-desktop-portal-hyprland xdg-desktop-portal-gtk hyprpolkitagent qt5-wayland qt6-wayland
     ```
+    
+    `libnotify`是通知相关的库
 
     `mako` 极其轻量的通知服务
 
@@ -194,6 +237,8 @@ xwayland{
     ```
 
     super+M退出hyprland，重新打开。
+
+
 
 ## mako配置
 
@@ -232,7 +277,7 @@ mako默认需要点击才能关闭通知，编辑配置解决这个问题。配�
 最适合`xdg-desktop-poratal-gtk`的文档管理器是thunar，内存占用极低，仅50MB。
 
 ```
-sudo pacman -S thunar tumbler ffmpegthumbnailer poppler-glib gvfs-smb file-roller thunar-archive-plugin 
+sudo pacman -S thunar tumbler ffmpegthumbnailer poppler-glib gvfs-smb file-roller thunar-archive-plugin gnome-keyring
 ```
 
 出选项的话选`pipewire-jack`
@@ -248,6 +293,8 @@ sudo pacman -S thunar tumbler ffmpegthumbnailer poppler-glib gvfs-smb file-rolle
  `file-roller` 提供压缩解压缩功能
 
  `thunar-archive-plugin`在thunar的右键菜单添加压缩解压缩选项
+
+ `gnome-keyring`提供密码保存功能。第一次保存密码会让你设置keyring的密码，可以空着。
 
 - 设置快捷键
 
@@ -275,6 +322,9 @@ thunar的默认终端为gnome-terminal和xfce4-terminal，可以通过链接把k
 ```
 sudo ln -s /usr/bin/kitty /usr/bin/gnome-terminal
 ```
+
+注意：这样操作之后不要安装gnome-terminal。
+
 ### 生成home目录下的目录
 
 [Archwiki-XDG-user-directories](https://wiki.archlinux.org/title/XDG_user_directories)
@@ -324,19 +374,6 @@ xdg-user-dirs-update
 
       右键发送到书签，或者把文件夹拖到侧边栏
 
-## 性能模式切换工具 power-profiles-daemon
-
-性能模式切换，有三个档位，performance性能、balance平衡、powersave节电。一般平衡档位就够用了，也不需要调节风扇什么的。
-
-```
-sudo pacman -S power-profiles-daemon
-```
-
-```
-sudo systemctl enable --now power-profiles-daemon 
-```
-
-这个易用而且足够，不建议使用tlp或者auto-cpufreq，功耗上不会有明显区别。如果想折腾的话可以看[附录-tlp相关](附录#tlp相关)。
 
 ## 面板（任务栏）
 
@@ -398,16 +435,13 @@ sudo systemctl enable --now power-profiles-daemon
 
    所以这段命令的意思是：尝试`pkill waybar`杀死waybar进程，成功则运行`waybar`开启waybar，失败（waybar尚未启动的情况下pkill会运行失败）则运行`true`发送成功信号触发`waybar`命令开启waybar。
 
+
 ## 蓝牙
 
 [ArchWiki-Bluetooth](https://wiki.archlinux.org/title/Bluetooth)
 
 ```
 sudo pacman -S --needed bluez blueman
-```
-
-```
-sudo systemctl enable --now bluetooth
 ```
 
 `blueman-manager`启动gui。
@@ -454,28 +488,21 @@ nm-applet & disown
 
 如果追求精简的话可以不安装这个组件，用`nmtui`命令启动TUI进行网络连接就行了。甚至可以不装networkmanager，在这方面有需求的话可以看[archwiki的networkconfiguration页面](https://wiki.archlinux.org/title/Network_configuration)
 
-## 剪贴板
+## 性能模式切换工具 power-profiles-daemon
+
+性能模式切换，有三个档位，performance性能、balance平衡、powersave节电。一般平衡档位就够用了，也不需要调节风扇什么的。
 
 ```
-yay -S copyq
+sudo pacman -S power-profiles-daemon
 ```
 
 ```
-copyq & disown 
+sudo systemctl enable --now power-profiles-daemon 
 ```
 
-```
-copyq toggle
-```
+这个易用而且足够，不建议使用tlp或者auto-cpufreq，功耗上不会有明显区别。如果想折腾的话可以看[附录-tlp相关](附录#tlp相关)。
 
-- 设置float
 
-   ```
-   hyprctl clients
-   ```
-   ```
-   windowrule= float,class:com.github.hluk.copyq
-   ```
 
 ## 锁屏
 
@@ -484,7 +511,8 @@ copyq toggle
 ```
 sudo pacman -S hyprlock
 ```
-设置快捷键
+
+到[hyprlock的github页面](https://github.com/hyprwm/hyprlock/blob/main/assets/example.conf)下载默认的配置文件，放到`~/.config/hypr/`目录下。运行hyprlock命令就可以锁屏了。可以设置了一个快捷键。比如`mod ALT+L`锁屏。
 
 ## 空闲一段时间自动熄屏锁屏休眠
 
@@ -514,16 +542,30 @@ exec-once = swww-daemon
 ```
 swww-daemon & disown
 ```
-打开waypaper切换folder，然后切换壁纸。
 
+- 设置float
 
-## 截图
+   打开waypaper然后运行命令获取窗口信息
+
+   ```
+   hyprctl clients
+   ```
+   ```
+   windowrule= float,class:waypaper
+   ```
+
+## 剪贴板
 
 ```
-yay -S gradia slurp grim
+yay -S copyq
 ```
+
 ```
-gradia --screenshot
+copyq & disown 
+```
+
+```
+copyq toggle
 ```
 
 - 设置float
@@ -534,6 +576,27 @@ gradia --screenshot
    ```
    windowrule= float,class:com.github.hluk.copyq
    ```
+
+## 截图
+
+```
+yay -S gradia slurp grim
+```
+```
+gradia --screenshot
+```
+安装完成后需要重新登录。
+
+- 设置float
+
+   ```
+   hyprctl clients
+   ```
+   ```
+   windowrule= float,class:com.github.hluk.copyq
+   windowrule = float,title:Save Image As
+   ```
+   Save Image As是选取保存位置的窗口
 
 ## flatpak
 

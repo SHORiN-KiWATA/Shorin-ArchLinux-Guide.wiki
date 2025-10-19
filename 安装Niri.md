@@ -313,9 +313,12 @@ mouse {
 
 `xdg-desktop-portal-gnome`默认会安装nautilus，但是兼容性可能有些问题（已知可能出现无法重命名的bug），所以装一个适合`xdg-desktop-poratal-gtk`的thunar备用。thunar功能强大且内存占用仅50MB，推荐。
 
+
 ```
-sudo pacman -S thunar tumbler ffmpegthumbnailer poppler-glib gvfs-smb
+sudo pacman -S thunar tumbler ffmpegthumbnailer poppler-glib gvfs-smb file-roller thunar-archive-plugin gnome-keyring
 ```
+
+出选项的话选`pipewire-jack`
 
 `tumbler`提供图片预览功能
 
@@ -323,7 +326,13 @@ sudo pacman -S thunar tumbler ffmpegthumbnailer poppler-glib gvfs-smb
 
 `poppler-glib`pdf预览
 
-`gvfs-smb`访问smb文件共享、自动检测可挂载设备的服务等等功能
+`gvfs-smb` 检查可挂载的外部设备，访问smb分享等功能
+
+ `file-roller` 提供压缩解压缩功能
+
+ `thunar-archive-plugin`在thunar的右键菜单添加压缩解压缩选项
+
+ `gnome-keyring`提供密码保存功能。第一次保存密码会让你设置keyring的密码，可以空着。
 
 
 - 设置快捷键
