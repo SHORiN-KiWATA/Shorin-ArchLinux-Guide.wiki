@@ -233,7 +233,7 @@ xwayland{
 
     ```
     exec-once = mako
-    exec-once = systemctl --user start hyprpolkitagent
+    exec-once = /usr/lib/hyprpolkitagent
     ```
 
     super+M退出hyprland，重新打开。
