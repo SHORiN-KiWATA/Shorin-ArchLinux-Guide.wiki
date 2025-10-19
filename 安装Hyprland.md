@@ -194,16 +194,16 @@ sudo pacman -S thunar tumbler ffmpegthumbnailer poppler-glib gvfs-smb
 
 - 设置快捷键
 
-```
-vim ~/.config/hypr/hyprland.conf
-```
-搜索`dolphin`，改成`thunar`。默认快捷键是mainMod+E
+   ```
+   vim ~/.config/hypr/hyprland.conf
+   ```
+   搜索`dolphin`，改成`thunar`。默认快捷键是mainMod+E
 
-搜索bind，找到快捷键绑定的部分修改
+   搜索bind，找到快捷键绑定的部分修改
 
-```
-bind = $mainMod , E, exec, $fileManager 
-```
+   ```
+   bind = $mainMod , E, exec, $fileManager 
+   ```
 
 ### 右键从此处打开终端
 

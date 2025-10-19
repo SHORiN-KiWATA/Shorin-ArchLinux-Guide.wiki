@@ -356,6 +356,8 @@ waybar-niri-taskbar
 
 21. 更新助手
 
+[Waybar-module-pacman-updates](https://github.com/coffebar/waybar-module-pacman-updates?tab=readme-ov-file#waybar-config)
+
     ```
     yay -S waybar-module-pacman-updates-git
     ```
@@ -365,12 +367,12 @@ waybar-niri-taskbar
         "format": "{} {icon}",
         "return-type": "json",
         "format-icons": {
-            "has-updates": "󱍷",
+            "has-updates": "",
             "updated": ""
         },
         "exec-if": "which waybar-module-pacman-updates",
         "exec": "waybar-module-pacman-updates --no-zero-output",
-        "on-click": "ghostty -e yay"
+        "on-click": "kitty -e yay"
     }
     ```
 
