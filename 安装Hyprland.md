@@ -1,6 +1,6 @@
 # 🏗施工中……
 
-本文是在tty从零开始安装hyprland，如果已经安装了其他桌面环境的话会略有不同。
+这部分是在tty从零开始安装一个**功能完备**的hyprland，以方便为主而不是以符合wm的理念为主，如果已经安装了其他桌面环境的话有些流程会略有不同。符合wm理念的软件选择、美化、自定义相关内容会在我的Ricing（🚧施工中……）一节中，不包含在此处。
 
 ## 可选：更换shell为fish
 
@@ -21,6 +21,48 @@ chsh -s /usr/bin/fish
 exit
 ```
 输入用户名密码重新登录
+
+## 可选：修改系统语言
+
+[Archwiki-Locale](https://wiki.archlinux.org/title/Locale)
+
+1. 编辑配置文件
+
+   - 系统级
+
+      ```
+      vim /etc/locale.conf
+      ```
+      ```
+      LANG=zh_CN.UTF-8
+      ```
+   - 用户空间
+
+         ```
+         vim ~/.config/locale.conf
+         ```
+         写入
+
+         ```
+         LANG=zh_CN.UTF-8
+         ```
+
+   - 如果是archinstall安装，需要额外进行如下操作：
+
+      1. ```
+         sudo vim /etc/locale.gen 
+         ```
+
+      2. 左斜杠键搜索，取消`zh_CN.UTF-8`的注释
+
+      3. ```
+         sudo locale-gen
+         ```
+2. super+M退出hyprland会话（用显示管理器的话可以直接`reboot`重启）
+
+3. `exit`退出登录
+
+4. 重新登录即可激活
 
 ## 安装hyprland
 
@@ -74,7 +116,7 @@ hyprctl monitors all
 ```
 假设是eDP-1，分辨率2k，刷新率165
 ```
-nvim ~/.config/hypr/hyprland.conf
+vim ~/.config/hypr/hyprland.conf
 ```
 ```
 monitor=eDP-1,2560x144@165,0x0,1.6
@@ -105,6 +147,18 @@ input{
 ## 触摸板自然滚动
 
 `natural_scroll=false`的`false`改成`true`
+
+## xwayland缩放问题
+
+[Hyprland-XWayland](https://wiki.hypr.land/Configuring/XWayland/)
+
+xwayland软件在hyprland会像素化，需要在hyprland配置文件新增`xwayland{}`，填入`force_zero_scaling=true`
+
+```
+xwayland{
+	force_zero_scaling=true
+}
+```
 
 ## 安装必要软件
 
@@ -141,36 +195,35 @@ input{
 
     super+M退出hyprland，重新打开。
 
-## 修改系统语言
+## mako配置
 
-[Archwiki-Locale](https://wiki.archlinux.org/title/Locale)
+mako默认需要点击才能关闭通知，编辑配置解决这个问题。配置文件路径`~/.config/mako/config`
 
-1. 编辑配置文件
-   ```
-   vim ~/.config/locale.conf
-   ```
-   写入
+1. 修改配置文件
 
    ```
-   LANG=zh_CN.UTF-8
+   default-timeout=8000
+   border-radius=5
+   font=JetBarinsMono NEP 15
    ```
-2. super+M退出hyprland会话（用显示管理器的话可以直接`reboot`重启）
 
-3. `exit`退出登录
+   `default-timeout`设置自动关闭时间，毫秒为单位，8000是8s
 
-4. 重新登录即可激活
+   `border-radius`圆角
 
-- 如果是archinstall安装，需要额外进行如下操作：
+   `font`字体和字体大小
 
-  1. ```
-     sudo vim /etc/locale.gen 
-     ```
+2. 重新加载配置
 
-  2. 左斜杠键搜索，取消`zh_CN.UTF-8`的注释
+   ```
+   makoctl reload
+   ```
 
-  3. ```
-     sudo locale-gen
-     ```
+3. 发送通知测试
+
+   ```
+   notify-send 111111
+   ```
 
 ## GUI文档管理器
 
@@ -179,7 +232,7 @@ input{
 最适合`xdg-desktop-poratal-gtk`的文档管理器是thunar，内存占用极低，仅50MB。
 
 ```
-sudo pacman -S thunar tumbler ffmpegthumbnailer poppler-glib gvfs-smb
+sudo pacman -S thunar tumbler ffmpegthumbnailer poppler-glib gvfs-smb file-roller thunar-archive-plugin 
 ```
 
 出选项的话选`pipewire-jack`
@@ -191,6 +244,10 @@ sudo pacman -S thunar tumbler ffmpegthumbnailer poppler-glib gvfs-smb
 `poppler-glib`pdf预览
 
 `gvfs-smb` 检查可挂载的外部设备，访问smb分享等功能
+
+ `file-roller` 提供压缩解压缩功能
+
+ `thunar-archive-plugin`在thunar的右键菜单添加压缩解压缩选项
 
 - 设置快捷键
 
@@ -267,56 +324,6 @@ xdg-user-dirs-update
 
       右键发送到书签，或者把文件夹拖到侧边栏
 
-## xwayland缩放问题
-
-[Hyprland-XWayland](https://wiki.hypr.land/Configuring/XWayland/)
-
-xwayland软件在hyprland会像素化，需要在hyprland配置文件新增`xwayland{}`，填入`force_zero_scaling=true`
-
-```
-xwayland{
-	force_zero_scaling=true
-}
-```
-
-## 音视频固件和服务
-
-1. 安装音视频固件
-
-   ```
-   sudo pacman -S --needed sof-firmware alsa-ucm-conf alsa-firmware 
-   ```
-
-   `sof-firmware`为现代音视频设备提供固件，通常装这个就可以了
-
-   `alsa-ucm-conf`提供必要的配置文件
-
-   `alsa-firmware`为不常见或者较旧的设备提供固件
-
-2. 安装音视频服务
-
-   ```
-   sudo pacman -S --needed pipewire wireplumber pipewire-pulse pipewire-alsa pipewire-jack 
-   ```
-
-   `pipewire`是由redhat主导开发的现代音视频服务
-
-   `wireplumber`会智能管理pipewire
-
-   `pipewire-pulse pipewire-alsa pipewire-jack`分别为pulseAudio、ALSA、JACK提供兼容
-
-3. 启用服务
-
-   ```
-   systemctl --user enable --now pipewire pipewire-pulse wireplumber
-   ```
-
-4. 可选：安装gui
-
-   ```
-   sudo pacman -S pavucontrol
-   ```
-
 ## 性能模式切换工具 power-profiles-daemon
 
 性能模式切换，有三个档位，performance性能、balance平衡、powersave节电。一般平衡档位就够用了，也不需要调节风扇什么的。
@@ -335,7 +342,7 @@ sudo systemctl enable --now power-profiles-daemon
 
 [Github-Wiki-Waybar](https://github.com/Alexays/Waybar/wiki)
 
-初学使用waybar即可
+初学使用waybar即可，此处不涉及waybar的自定义，仅使用waybar默认设置。waybar默认配置虽然不好看，但是功能相当齐全，比起copy别人的dotfile弄来一个自己看不懂的配置文档和功能缺失的waybar，不如用默认。
 
 1. 安装
 
@@ -447,11 +454,86 @@ nm-applet & disown
 
 如果追求精简的话可以不安装这个组件，用`nmtui`命令启动TUI进行网络连接就行了。甚至可以不装networkmanager，在这方面有需求的话可以看[archwiki的networkconfiguration页面](https://wiki.archlinux.org/title/Network_configuration)
 
-## 笔记本亮度控制
+## 剪贴板
 
 ```
-sudo pacman -S brightnessctl
+yay -S copyq
 ```
+
+```
+copyq & disown 
+```
+
+```
+copyq toggle
+```
+
+- 设置float
+
+   ```
+   hyprctl clients
+   ```
+   ```
+   windowrule= float,class:com.github.hluk.copyq
+   ```
+
+## 锁屏
+
+[hyprlock](https://wiki.hypr.land/Hypr-Ecosystem/hyprlock/)
+
+```
+sudo pacman -S hyprlock
+```
+设置快捷键
+
+## 空闲一段时间自动熄屏锁屏休眠
+
+[hypridle](https://wiki.hypr.land/Hypr-Ecosystem/hypridle/)
+
+```
+sudo pacman -S hypridle
+```
+```
+vim ~/.config/hypr/hyprland.conf
+```
+```
+exec-once = hypridle
+```
+
+## 壁纸
+
+```
+yay -S swww waypaper
+```
+```
+vim ~/.config/hypr/hyprland.conf
+```
+```
+exec-once = swww-daemon
+```
+```
+swww-daemon & disown
+```
+打开waypaper切换folder，然后切换壁纸。
+
+
+## 截图
+
+```
+yay -S gradia slurp grim
+```
+```
+gradia --screenshot
+```
+
+- 设置float
+
+   ```
+   hyprctl clients
+   ```
+   ```
+   windowrule= float,class:com.github.hluk.copyq
+   ```
 
 ## flatpak
 
@@ -477,7 +559,6 @@ reboot
         ```
         sudo flatpak remote-modify flathub --url=https://mirror.sjtu.edu.cn/flathub
         ```
-
 
 ### 基础的安装就此结束。接下来你可以按照自己的需求决定安装什么软件。当然，你也可以选择参考我的。为了防止安装出现问题，建议先配置快照
 

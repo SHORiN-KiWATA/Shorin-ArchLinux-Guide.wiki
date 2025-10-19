@@ -325,6 +325,7 @@ sudo pacman -S thunar tumbler ffmpegthumbnailer poppler-glib gvfs-smb
 
 `gvfs-smb`访问smb文件共享、自动检测可挂载设备的服务等等功能
 
+
 - 设置快捷键
 
     ```
