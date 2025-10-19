@@ -443,7 +443,9 @@ xdg-user-dirs-update
 ```
 sudo pacman -S --needed bluez blueman
 ```
-
+```
+sudo systemctl enable --now bluetooth
+```
 `blueman-manager`启动gui。
 
 - 可选：面板里的蓝牙组件
