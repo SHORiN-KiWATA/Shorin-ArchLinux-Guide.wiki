@@ -233,7 +233,7 @@ xwayland{
 
     ```
     exec-once = mako
-    exec-once = /usr/lib/hyprpolkitagent
+    exec-once = /usr/lib/hyprpolkitagent/hyprpolkitagent
     ```
 
     super+M退出hyprland，重新打开。
@@ -295,6 +295,8 @@ sudo pacman -S thunar tumbler ffmpegthumbnailer poppler-glib gvfs-smb file-rolle
  `thunar-archive-plugin`在thunar的右键菜单添加压缩解压缩选项
 
  `gnome-keyring`提供密码保存功能。第一次保存密码会让你设置keyring的密码，可以空着。
+
+其他thunar的额外功能可以看[archwiki的thunar页面](https://wiki.archlinux.org/title/Thunar)
 
 - 设置快捷键
 
