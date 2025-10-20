@@ -664,7 +664,7 @@ cmatrix | lolcat
 
 ## 脚本安装
 
- 这部分是arch自带的archinstall脚本使用教程。
+ 这部分是arch自带的archinstall脚本使用教程。这里有一个国人做的安装脚本，有兴趣的可以尝试：[Arch Installer For Chinese 脚本](https://github.com/SZ-XY/AIFC)
  
 ### 连接网络
 
