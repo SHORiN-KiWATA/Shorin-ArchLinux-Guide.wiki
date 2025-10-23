@@ -23,13 +23,13 @@ PS：这些发行版有的将iniramfs生成工具从archlinux默认的`mkinicpio
 
 - [CachyOS](https://cachyos.org/)
 
-    以“性能调整”为重点，当前最火热的arch-based发行版。稳定性低于普通archlinux，功耗略高，适合台式机游戏用户，笔记本用户不建议安装。使用`dracut`。
+    以“性能调整”为重点，当前最火热的arch-based发行版。缺点是稳定性低于普通archlinux，功耗略高，适合台式机游戏用户。
     
     PS：HandHeld是掌机版本。
 
 - [Garuda Linux](https://garudalinux.org/)
 
-    我个人最推荐的Arch-based发行版。外观漂亮，提供了很多便利工具，资源占用略高。
+    我个人最推荐的Arch-based发行版。外观漂亮，提供了很多便利工具，缺点是资源占用略高。
 
 - [Nyarch Linux](https://nyarchlinux.moe/)
 
