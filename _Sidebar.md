@@ -36,6 +36,8 @@
 
 - [安装Niri](安装Niri)
 
+- [安装MangoWC](安装mangowc)
+
 ## [btrfs快照（回档功能）](快照)
 
 - [snapper](快照#snapper)

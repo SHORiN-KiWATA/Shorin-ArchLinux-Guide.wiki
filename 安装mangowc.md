@@ -37,7 +37,7 @@ mangowc在aur里，所以需要先安装aur助手（点击超链接可以跳转�
 
 ## 移动配置文件
 
-你有两个选择，使用我修改过的配置文件，或者使用官方默认的配置文件。配置文件路径为`~/.config/mango/config.conf`
+你有两个选择，使用我修改过的配置文件，或者使用官方默认的配置文件。配置文件路径为`~/.config/mango/config.conf`。
 
 - 使用我的配置文件（推荐）
 
@@ -53,22 +53,38 @@ mangowc在aur里，所以需要先安装aur助手（点击超链接可以跳转�
         ```
         vim ~/.config/mango/config.conf
         ```
-
+    
     2. 复制我的配置内容
         
         alt+空格打开程序启动器，打开firefox，搜索栏输入`@bing shorin arch`找到我的git仓库，打开`dotfils/.config/mango/config.conf`。
 
         [我的mango配置文件](https://github.com/SHORiN-KiWATA/ShorinArchExperience-ArchlinuxGuide/blob/main/dotfiles/.config/mango/config.conf)
 
-        鼠标点进文件内容，ctrl+a全选，ctrl+c复制，然后鼠标移动到配置文件的窗口，ctrl+shift+v粘贴。然后按两下g键来到文件顶部，按下shift+v键进入整行选中的visual模式，移动光标删除monitorrule的内容。然后:wq保存并退出。
+        鼠标点进文件内容，ctrl+a全选，ctrl+c复制，然后鼠标移动到配置文件的窗口，ctrl+shift+v粘贴。然后按两下g键来到文件顶部，按下shift+v键进入整行选中的visual模式，移动光标选中monitorrule和environment的内容，按d键删除，然后:wq保存并退出。
     
-    3. 重新开启mangowc
+    3. 退出mangowc
         
-        super+m退出mangowc，运行`mango`重新打开mangowc。
+        super+m退出mangowc
 
-    4. 使用方法
+    4. 安装fuzzel和kitty
+    
+        我默认使用的是`fuzzel`和`kitty`，没有安装的话可以安装。`rofi`和`foot`想删除的话可以是用`pacman -Rns`删除。`foot`可以留着，因为可能会用得到。
 
-        super+t打开kitty终端，super+z打开fuzzel程序启动器，super+q关闭窗口，super+f1重新加载配置，ctrl+alt+delete退出mangowc。其他的可以看配置文件，基本都有中文注释。
+        ```
+        sudo pacman -S fuzzel kitty
+        ```
+    5. 修改默认终端和程序启动器
+
+        如果你用的不是fuzzel或kitty可以编辑配置文件更改
+
+        ```
+        vim ~/.config/mango/config.conf
+        ```
+        左斜杠搜索`kitty`，你会看到`kitty -e fish`，这条命令在开启kitty的时候自动运行`fish`命令打开fish。i键进入编辑模式进行更改。esc退出编辑模式，`:wq`冒号小写wq保存并退出。
+
+    6. 使用方法
+
+        super+t打开kitty终端，super+q关闭窗口，super+z打开fuzzel程序启动器，super+f1重新加载配置，ctrl+alt+delete退出mangowc。其他的快捷键可以看配置文件，基本都有中文注释。
 
 - 使用默认配置文件
 
@@ -86,7 +102,11 @@ mangowc在aur里，所以需要先安装aur助手（点击超链接可以跳转�
         ```
         `shorin`改成你的用户名
 
+    默认alt+回车打开foot，ctrl+shift+加减号可以缩放foot；alt+空格打开rofi；alt+q关闭窗口；super+r重新加载配置。
+
 ## 创建程序自动启动脚本
+
+mangowc可以在配置里通过`exec-once`设置软件自动启动，也可以使用autostart.sh脚本，wiki似乎推荐使用脚本。
 
 1. 创建自动程序脚本
 
@@ -100,41 +120,8 @@ mangowc在aur里，所以需要先安装aur助手（点击超链接可以跳转�
     chmod +x ~/.config/mango/autostart.sh
     ```
 
-
-默认alt+回车打开foot，ctrl+shift+加减号可以缩放foot；alt+空格打开rofi；alt+q关闭窗口。
-
-- 可选：使用我的快捷键配置
-
-    虽然我的教程都是授人以渔，从零开始配置，但是mangowc的默认快捷键配置要改的地方真的太多太多了，我强烈建议基于我的配置文件进行修改。我参考了niri的快捷键设置修改了mangowc的默认快捷键，增加了一些中文注释，增加了一些默认配置没有的额外配置（比如布局切换、聚焦切换、窗口移动等等）。
-
-    1. 删除配置文件的默认内容
-
-        ```
-        vim ~/.config/mango/config.conf
-        ```
-        按两次g键到配置文件顶部，接着按下d+shift+g删除全部内容。
-
-
-
-- 可选：修改默认终端
-
-    1. 编辑配置文件
-
-        ```
-        vim ~/.config/mango/config.conf
-        ```
-        左斜杠键搜索`foot`，修改成你想要的。比如我使用kitty，快捷键是super+T。
-        ```
-        bind=SUPER,t,spawn,kitty -e fish
-        ```
-        `kitty -e fish`让kitty在开启的时候自动运行一次fish命令进入fish。
-
-    2. 刷新配置
-
-        默认super+r键可以刷新配置，需要修改的话改配置文件内的`reload_config`的快捷键。
-
 ## 显示器配置
-
+                                                                                    
 1. 使用`wlr-randr`获取显示器信息
 
     ```
@@ -150,6 +137,8 @@ mangowc在aur里，所以需要先安装aur助手（点击超链接可以跳转�
     ```
     vim ~/.config/mango/config.conf
     ```
+    按两下g键盘跳转到文件顶部，按shift+o键在当前行的上方新建一行。
+
     格式：
     ```
     monitorrule=接口名称,mfact,nmaster,平铺布局,旋转,缩放,x轴,y轴,横向分辨率,竖向分辨率,刷新率
@@ -161,9 +150,149 @@ mangowc在aur里，所以需要先安装aur助手（点击超链接可以跳转�
     monitorrule=eDP-1,0.55,1,tile,0,1,0,0,2880,1800,120
     ```
     `eDP-1`是名称；0.55设置master布局主要区域大小，1设置主要区域内窗口数量为1，tile设置平铺布局（这些设置貌似都不生效，维持默认，在别的地方改就行）；0设置没有旋转；1设置缩放；0,0设置位置；2880,1800设置分辨率；120设置刷新率。
- 
+
+    设置完成后esc退出编辑模式，:w保存，然后使用快捷键刷新配置。
+
+## 禁用鼠标加速
+
+左斜杠搜索mouse。`accel_profile=1`可以关闭鼠标/触摸板加速，`accel_speed`可以设置鼠标/触摸板速度。
+
+设置完成后需要重新开启一次mangowc。
+
 ## 重要程序
 
+1. 安装
+
+    ```
+    sudo pacman -S xorg-xwayland libnotify mako polkit-gnome 
+    ```
+
+    `xorg-xwayland`提供xwayland功能
+
+    `libnotify`是通知相关的库
+
+    `mako`提供通知功能
+
+    `polkit-gnome`让软件能够询问管理员权限
+
+2. 设置自动启动
+
+    ```
+    vim ~/.config/mango/autostart.sh
+    ```
+    写入
+    ```
+    #!/bin/bash
+
+    # 通知程序
+    mako & 
+
+    # 权限询问
+    /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 & 
+    ```
+## 音视频固件和服务
+
+1. 安装音视频固件
+
+   ```
+   sudo pacman -S --needed sof-firmware alsa-ucm-conf alsa-firmware 
+   ```
+
+   `sof-firmware`为现代音视频设备提供固件，通常装这个就可以了
+
+   `alsa-ucm-conf`提供必要的配置文件
+
+   `alsa-firmware`为不常见或者较旧的设备提供固件
+
+2. 安装音视频服务
+
+   ```
+   sudo pacman -S --needed pipewire wireplumber pipewire-pulse pipewire-alsa pipewire-jack 
+   ```
+
+   `pipewire`是由redhat主导开发的现代音视频服务
+
+   `wireplumber`会智能管理pipewire
+
+   `pipewire-pulse pipewire-alsa pipewire-jack`分别为pulseAudio、ALSA、JACK提供兼容
+
+3. 启用服务
+
+   ```
+   systemctl --user enable --now pipewire pipewire-pulse wireplumber
+   ```
+
+4. 可选：安装gui
+
+   ```
+   sudo pacman -S pavucontrol
+   ```
+
+## GUI文档管理器
+
+[Xfce4-Projects](https://www.xfce.org/projects)
+
+可以按照你的喜好安装文档管理器和对应的xdg桌面门户，比如dolphin对应xdg-desktop-portal-kde，nautilus对应xdg-desktop-portal-gnome。我比较喜欢thunar。
+
 ```
-sudo pacman -S xorg-xwayland mako polkit-gnome xdg-desktop-portal-gtk xdg-dekstop-portal-wlr
+sudo pacman -S xdg-dekstop-portal-gtk thunar tumbler ffmpegthumbnailer poppler-glib gvfs-smb file-roller thunar-archive-plugin gnome-keyring
 ```
+
+出选项的话选`pipewire-jack`
+
+`xdg-dekstop-portal-gtk`提供文件选取等功能
+
+`tumbler`提供图片预览功能
+
+`ffmpegthumbnailer`视频预览
+
+`poppler-glib`pdf预览
+
+`gvfs-smb` 检查可挂载的外部设备，访问smb分享等功能
+
+ `file-roller` 提供压缩解压缩功能
+
+ `thunar-archive-plugin`在thunar的右键菜单添加压缩解压缩选项
+
+ `gnome-keyring`提供密码保存功能。第一次保存密码会让你设置keyring的密码，可以空着。
+
+其他thunar的额外功能可以看[archwiki的thunar页面](https://wiki.archlinux.org/title/Thunar)
+
+- 设置快捷键
+
+   ```
+   vim ~/.config/hypr/hyprland.conf
+   ```
+   搜索`dolphin`，改成`thunar`。默认快捷键是mainMod+E
+
+   搜索bind，找到快捷键绑定的部分修改
+
+   ```
+   bind = $mainMod , E, exec, $fileManager 
+   ```
+
+### 右键从此处打开终端
+
+点击左上角编辑 > 配置自定义动作 > 选中open in terminal here > 点击小齿轮 > 命令改成`kitty -e fish`
+
+### 更改默认终端为kitty
+
+[set kitty as default terminal in Thunar  ](https://www.reddit.com/r/xfce/comments/uhii90/set_kitty_as_default_terminal_in_thunar/)
+
+thunar的默认终端为gnome-terminal和xfce4-terminal，可以通过链接把kitty假装为gnome-terminal
+
+```
+sudo ln -s /usr/bin/kitty /usr/bin/gnome-terminal
+```
+
+注意：这样操作之后不要安装gnome-terminal。
+
+### 生成home目录下的目录
+
+[Archwiki-XDG-user-directories](https://wiki.archlinux.org/title/XDG_user_directories)
+
+```
+sudo pacman -S xdg-user-dirs
+xdg-user-dirs-update
+```
+
