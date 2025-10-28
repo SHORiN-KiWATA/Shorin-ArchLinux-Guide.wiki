@@ -288,7 +288,7 @@ sudo pacman -S thunar tumbler ffmpegthumbnailer poppler-glib gvfs-smb file-rolle
 
 ### 右键从此处打开终端
 
-点击左上角编辑 > 配置自定义动作 > 选中open in terminal here > 点击小齿轮 > 命令改成`kitty`
+点击左上角编辑 > 配置自定义动作 > 选中open in terminal here > 点击小齿轮 > 命令改成`kitty -e fish`
 
 ### 更改默认终端为kitty
 

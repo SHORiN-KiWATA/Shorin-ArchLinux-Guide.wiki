@@ -360,7 +360,7 @@ sudo ln -s /usr/bin/kitty /usr/bin/gnome-terminal
 
     thunar提供了强大的自定义右键功能。
 
-    点击左上角编辑 > 配置自定义动作 > 选中open in terminal here > 点击小齿轮 > 命令改成`kitty`
+    点击左上角编辑 > 配置自定义动作 > 选中open in terminal here > 点击小齿轮 > 命令改成`kitty -e fish`
 
 - nautilus
 
