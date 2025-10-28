@@ -102,7 +102,7 @@ mangowc在aur里，所以需要先安装aur助手（点击超链接可以跳转�
         ```
         `shorin`改成你的用户名
 
-    默认alt+回车打开foot，ctrl+shift+加减号可以缩放foot；alt+空格打开rofi；alt+q关闭窗口；super+r重新加载配置。
+        默认alt+回车打开foot，ctrl+shift+加减号可以缩放foot；alt+空格打开rofi；alt+q关闭窗口；super+r重新加载配置。
 
 ## 创建程序自动启动脚本
 
@@ -159,6 +159,10 @@ mangowc可以在配置里通过`exec-once`设置软件自动启动，也可以�
 
 设置完成后需要重新开启一次mangowc。
 
+## 触摸板自然滚动
+
+`tracpad_natural_scrolling`的值为1可以设置自然滚动。
+
 ## 重要程序
 
 1. 安装
@@ -190,9 +194,12 @@ mangowc可以在配置里通过`exec-once`设置软件自动启动，也可以�
     # 权限询问
     /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 & 
     ```
+
+3. 重启mangowc
+
 ## 音视频固件和服务
 
-1. 安装音视频固件
+1. 可选：安装音视频固件
 
    ```
    sudo pacman -S --needed sof-firmware alsa-ucm-conf alsa-firmware 
@@ -235,7 +242,7 @@ mangowc可以在配置里通过`exec-once`设置软件自动启动，也可以�
 可以按照你的喜好安装文档管理器和对应的xdg桌面门户，比如dolphin对应xdg-desktop-portal-kde，nautilus对应xdg-desktop-portal-gnome。我比较喜欢thunar。
 
 ```
-sudo pacman -S xdg-dekstop-portal-gtk thunar tumbler ffmpegthumbnailer poppler-glib gvfs-smb file-roller thunar-archive-plugin gnome-keyring
+sudo pacman -S xdg-desktop-portal-gtk thunar tumbler ffmpegthumbnailer poppler-glib gvfs-smb file-roller thunar-archive-plugin gnome-keyring
 ```
 
 出选项的话选`pipewire-jack`
@@ -261,19 +268,17 @@ sudo pacman -S xdg-dekstop-portal-gtk thunar tumbler ffmpegthumbnailer poppler-g
 - 设置快捷键
 
    ```
-   vim ~/.config/hypr/hyprland.conf
+   vim ~/.config/mango/config.conf
    ```
-   搜索`dolphin`，改成`thunar`。默认快捷键是mainMod+E
-
-   搜索bind，找到快捷键绑定的部分修改
+   左斜杠搜索bind，在合适的写入以下内容设置一个打开thunar的快捷键（如果你用的是我的配置文件的话已经配置好了）
 
    ```
-   bind = $mainMod , E, exec, $fileManager 
+   bind=SUPER,e,spawn,thunar
    ```
 
 ### 右键从此处打开终端
 
-点击左上角编辑 > 配置自定义动作 > 选中open in terminal here > 点击小齿轮 > 命令改成`kitty -e fish`
+点击左上角编辑（edit） > 配置自定义动作（configure custom actions） > 选中open in terminal here > 点击小齿轮 > 命令改成`kitty -e fish`
 
 ### 更改默认终端为kitty
 
@@ -295,4 +300,50 @@ sudo ln -s /usr/bin/kitty /usr/bin/gnome-terminal
 sudo pacman -S xdg-user-dirs
 xdg-user-dirs-update
 ```
+
+## 任务栏waybar
+
+1. 安装
+
+    ```
+    sudo pacman -S waybar
+    ```
+2. 下载默认配置
+
+    [在这里下载默认的waybar配置](https://github.com/Alexays/Waybar/tree/master/resources)，分别是config.jsonc、style.css，还有costom_modules目录里的power_menu.xml。把这三个文件剪贴到`~/.config/waybar`目录。
+
+3. 修改默认配置
+    
+    在配置文件的底部，把shutdown改成poweroff。
+
+    然后[在这里复制](https://github.com/DreamMaoMao/mangowc/wiki#config)或者在下面复制mangowcwiki里的waybar模块配置，粘贴到config.jsonc文件末尾最后一个大括号的上面，注意在原先的倒数第二个大括号后面加上逗号。
+
+    ```
+    "ext/workspaces": {
+    "format": "{icon}",
+    "ignore-hidden": true,
+    "on-click": "activate",
+    "on-click-right": "deactivate",
+    "sort-by-id": true,
+    },
+    "dwl/tags": {
+      "num-tags":9,
+    },
+    "dwl/window": {
+      "format": "[{layout}]{title}"
+    },
+    ```
+    然后把文件开头moudules-left里面的"sway/workspaces"改成"ext/workspaces"，把"sway/window"改成"dwl/window"。
+
+4. 现在启动waybar
+
+## 任务栏组件
+
+## 剪贴板
+
+## 壁纸切换
+
+## 录屏
+
+## 截图 
 

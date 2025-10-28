@@ -139,7 +139,7 @@ xwayland{
 
 ## 音视频固件和服务
 
-1. 安装音视频固件
+1. 可选：安装音视频固件
 
    ```
    sudo pacman -S --needed sof-firmware alsa-ucm-conf alsa-firmware 
