@@ -6,65 +6,15 @@
 
 [FishShell](https://fishshell.com/)
 
-由于要频繁用到终端，更换为fish更加便利。
+由于要频繁用到终端，安装fish更加便利。
 
 安装
 ```
 sudo pacman -S fish
 ```
-切换
-```
-chsh -s /usr/bin/fish
-```
-退出登录
-```
-exit
-```
-输入用户名密码重新登录
+运行fish命令就可以打开fish了。
 
-PS：要完全更换需要重启
-
-## 可选：修改系统语言
-
-[Archwiki-Locale](https://wiki.archlinux.org/title/Locale)
-
-1. 编辑配置文件
-
-   - 系统级
-
-      ```
-      vim /etc/locale.conf
-      ```
-      ```
-      LANG=zh_CN.UTF-8
-      ```
-   - 用户空间
-
-         ```
-         vim ~/.config/locale.conf
-         ```
-         写入
-
-         ```
-         LANG=zh_CN.UTF-8
-         ```
-
-   - 如果是archinstall安装，需要额外进行如下操作：
-
-      1. ```
-         sudo vim /etc/locale.gen 
-         ```
-
-      2. 左斜杠键搜索，取消`zh_CN.UTF-8`的注释
-
-      3. ```
-         sudo locale-gen
-         ```
-2. super+M退出hyprland会话（用显示管理器的话可以直接`reboot`重启）
-
-3. `exit`退出登录
-
-4. 重新登录即可激活
+如果想在打开终端的时候自动进入fish的话可以设置类似`kitty -e fish` `ghostty -e fish`这样的快捷键。
 
 ## 安装hyprland
 
@@ -100,6 +50,31 @@ sudo pacman -S hyprland kitty wofi firefox
       ```
       把`$terminal= kitty`的`kitty`改成你使用的终端。
       
+## 修改系统语言
+
+利用配置文件提供的环境变量功能设置系统语言。设置时一定要让LANG为英文，否则中文输入法会出现异常，然后通过LC_MESSAGES变量设置界面为中文。
+
+配置文件顶端写入
+
+```
+env = LANG,en_US.UTF-8
+env = LC_MESSAGES,zh_CN.UTF-8
+```
+重新开启hyprland即可。
+
+- 如果是archinstall安装，需要进行如下操作：
+
+  1. ```
+     sudo vim /etc/locale.gen 
+     ```
+
+  2. 左斜杠键搜索，取消`zh_CN.UTF-8`的注释
+
+  3. ```
+     sudo locale-gen
+     ```
+
+  4. 登出
 
 ## 去掉警告
 

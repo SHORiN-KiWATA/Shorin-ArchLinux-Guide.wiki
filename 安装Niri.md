@@ -76,19 +76,12 @@ Niri的一切都是围绕scrolling layoutg滚动布局设计的。niri有三大�
 
 由于会频繁用到命令行，有一个便利的shell会方便很多
 
-1. ```
-    sudo pacman -S fish
-    ```
-    
-2. ```
-    chsh -s /bin/fish
-    ```
+```
+sudo pacman -S fish
+```
 
-3. super+shit+E退出niri会话。
+运行`fish`命令即可打开fish。如果想在打开终端的时候自动进入fish的话可以设置类似`kitty -e fish` `ghostty -e fish`这样的快捷键.
 
-4. `exi`t退出登录。
-
-5. 再次登录。会注意到提示词的变化。
 
 ## 生成home目录下的目录
 
@@ -103,28 +96,26 @@ xdg-user-dirs-update
 
 ## 修改系统语言为中文
 
-[Archwiki-Locale](https://wiki.archlinux.org/title/Locale)
+利用配置文件提供的环境变量功能设置系统语言。设置时一定要让LANG为英文，否则中文输入法会出现异常，然后通过LC_MESSAGES变量设置界面为中文。
 
 ```
-sudo vim /etc/loacle.gen
+environment {
+    LC_MESSAGES "zh_CN.UTF-8"
+}
 ```
+- 如果是archinstall安装，需要进行如下操作：
 
-取消zh_CN.UTF-8的注释
+  1. ```
+     sudo vim /etc/locale.gen 
+     ```
 
-```
-sudo locale-gen
-```
+  2. 左斜杠键搜索，取消`zh_CN.UTF-8`的注释
 
-```
-vim ~/.config/loacle.conf
-```
+  3. ```
+     sudo locale-gen
+     ```
 
-```
-LANG=zh_CN.UTF-8
-```
-
-重新登录
-
+  4. 登出
 ## 显示器配置
 
 [niri_wiki_outputs](https://github.com/YaLTeR/niri/wiki/Configuration:-Outputs)
