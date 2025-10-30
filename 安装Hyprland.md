@@ -169,7 +169,7 @@ xwayland{
    systemctl --user enable --now pipewire pipewire-pulse wireplumber
    ```
 
-4. 可选：安装gui
+4. 安装gui
 
    ```
    sudo pacman -S pavucontrol
@@ -536,7 +536,7 @@ swww-daemon & disown
 ## 剪贴板
 
 ```
-yay -S copyq
+sudo pacman -S copyq
 ```
 
 ```

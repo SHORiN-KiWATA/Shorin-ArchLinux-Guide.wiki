@@ -229,7 +229,7 @@ mangowc可以在配置里通过`exec-once`设置软件自动启动，也可以�
    systemctl --user enable --now pipewire pipewire-pulse wireplumber
    ```
 
-4. 可选：安装gui
+4. 安装gui
 
    ```
    sudo pacman -S pavucontrol
@@ -300,13 +300,64 @@ sudo ln -s /usr/bin/kitty /usr/bin/gnome-terminal
 sudo pacman -S xdg-user-dirs
 xdg-user-dirs-update
 ```
+## 锁屏
 
+hyprland的部分使用了hyprlock，这里也可以使用hyprlock，为了新鲜感我装个swaylock-effects
+1. 安装
+    ```
+    yay -S swaylock-effects
+    ```
+2. 创建配置文件
+    ```
+    mkdir -p ~/.config/swaylock
+    touch ~/.config/swaylock/config
+    ```
+3. 编辑配置文件
+    ```
+    vim ~/.config/swaylock/config
+    ```
+    写入：
+    ```
+    screenshots           
+    effect-blur=10x5
+    indicator
+    clock
+    indicator-radius=200
+    indicator-thickness=15
+    ```
+    `screenshots`让锁屏显示桌面
+    `effect-blur=10x5`设置模糊
+    `indicator`显示屏幕中间显示一个圆环
+    `clock`显示时钟
+    `indicator-radius=200`圆环大小
+    `indicator-thickness=15`圆环粗细
+    更详细的配置可以浏览器搜索sway-effects
+4. 设置快捷键
+    ```
+    vim ~/.config/mango/config.conf
+    ```
+    我设置了super+alt+L锁屏
+    ```
+    bind=SUPER+ALT,L,spawn,swaylock
+    ```
+    保存后重新加载一次mango的配置，我设置的快捷键是super+f1，默认是super+r
+
+## 自动锁屏/熄屏/休眠
+
+hypridle的配置更加简单，我这里用hypridle
+
+1. 安装
+
+```
+sudo pacman -S hypridle
+```
+2. 创建配置文件
 ## 任务栏waybar
 
 1. 安装
 
     ```
-    sudo pacman -S waybar
+    sudo pacman -S waybar ttf-jetbrains-mono-nerd
     ```
 2. 下载默认配置
 
@@ -335,15 +386,195 @@ xdg-user-dirs-update
     ```
     然后把文件开头moudules-left里面的"sway/workspaces"改成"ext/workspaces"，把"sway/window"改成"dwl/window"。
 
-4. 现在启动waybar
+4. 修改字体
+
+    打开style.css
+
+    在`font-family:`的部分添加`JetBrainsMono NFP,`，修改后是这样的：
+
+    ```
+    font-family: JetBrainsMono NFP, FontAwesome, Roboto ......;
+    ```
+5. 现在启动waybar
+
+    ```
+    waybar & disown
+    ```
+6. 设置重启waybar的快捷键
+
+    ```
+    vim ~/.config/mango/config.conf
+    ```
+    左斜杠搜索bind，在合适的位置新建（我的配置文件里已经有了，super+f2键重启waybar）：
+    ```
+    bind=SUPER,F2,spawn_shell,pkill waybar || true && waybar
+    ```
+
+
+7. 自动启动
+
+    需要编辑autostart.sh
+
+    ```
+    vim ~/.config/mango/autostart.sh
+    ```
+    新增：
+    ```
+    waybar &
+    ```
 
 ## 任务栏组件
 
+- 网络
+
+    1. 安装
+
+    ```
+    sudo pacman -S --needed networkmanager network-manager-applet dnsmasq
+    ```
+    `networkmanager``network-manager-applet`提供联网功能和网络组件
+    
+    `dnsmasq`高级网络配置工具需要
+
+    2. 现在启动
+
+    ```
+    nm-applet & disown
+    ```
+    可以看到waybar的托盘里出现网络组件
+    3. 自动启动
+
+    需要编辑autostart.sh
+
+    ```
+    vim ~/.config/mango/autostart.sh
+    ```
+    新增：
+    ```
+    nm-applet &
+    ```
+
+- 蓝牙
+
+    1. 安装
+
+    ```
+    sudo pacman -S --needed bluez blueman
+    ```
+    ```
+    sudo systemctl enable --now bluetooth
+    ```
+    `blueman-manager`启动gui。
+
+    2. 现在启动
+
+    ```
+    blueman-applet & disown
+    ```
+    可以看到waybar的托盘里出现蓝牙组件
+    3. 自动启动
+    ```
+    vim ~/.config/mango/autostart.sh
+    ```
+    新增：
+    ```
+    blueman-applet &
+    ```
+
+- 性能模式切换
+
+```
+sudo pacman -S power-profiles-daemon
+```
+
+```
+sudo systemctl enable --now power-profiles-daemon 
+```
+
+以上三个都安装完成后使用快捷键重启waybar，或者终端运行`pkill waybar && waybar`重启waybar。
+
 ## 剪贴板
 
+使用开箱即用的copyq
+
+1. 安装
+    ```
+    sudo pacman -S copyq
+    ```
+2. 现在启动
+    ```
+    copyq & disown 
+    ```
+    可以看到任务栏托盘出现一把小剪刀，左键可以打开剪贴板。
+3. 自动启动
+    ```
+    vim ~/.config/mango/autostart.sh
+    ```
+    ```
+    copyq &
+    ```
+4. 设置快捷键
+
+    ```
+    vim ~/.config/mango/config.conf
+    ```
+    ```
+    bind=SUPER+ALT,v,spawn,copyq toggle
+    ```
+    我的配置里已经有了。
+5. 以浮动窗口打开
+
+    终端运行`mmsg -w`命令，然后打开copyq，聚焦之后可以在终端的输出里找到copyq的appid和title。
+    
+    ```
+    vim ~/.config/mango/config.conf
+    ```
+    按shift+g键到文件底部，新增：
+    ```
+    windowrule=isfloating:1,width:500,height:500,appid:com.github.hluk.copyq
+    ```
+    这段配置设置一个新的窗口规则，具体内容为：浮动窗口、宽500、高500，然后用appid指定规则应用的窗口为copyq。
+
+    保存后刷新一次mango，我设置的快捷键是super+f1，默认是super+r。
+    
 ## 壁纸切换
+
+1. 安装
+    ```
+    yay -S swww waypaper
+    ```
+    `swww`提供带动画的壁纸切换功能
+    `waypaper`是gui
+2. 设置自动启动
+    ```
+    vim ~/.config/mango/autostart.sh
+    ```
+    新增
+    ```
+    swww-daemon &
+    ```
+3. 使用waypaper切换壁纸
+    可以从菜单启动waypaper，或者运行`waypaper`命令启动
+
+4. 设置快捷键
+
+    我的配置里设置的是super+alt+w
+    ```
+    bind=SUPER+ALT,W,spawn,waypaper
+    ```
+
+5. 浮动窗口模式打开
+
+    `mmsg -w`获取窗口信息，然后新增一个窗口规则：
+    ```
+    windowrule=isfloating:1,appid:waypaper
+    ```
+    保存后重新加载一次mango的配置
+
+## 截图
 
 ## 录屏
 
-## 截图 
+ 
 
+## 异常修复
