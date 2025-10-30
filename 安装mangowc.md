@@ -156,6 +156,20 @@ mangowc可以在配置里通过`exec-once`设置软件自动启动，也可以�
 
     设置完成后esc退出编辑模式，:w保存，然后使用快捷键刷新配置。
 
+- 开关显示器
+
+    使用wlopm
+    ```
+    yay -S wlopm
+    ```
+    获取显示器名字
+    ```
+    wlopm
+    ```    
+    切换开关
+    ```
+    wlopm --toggle "eDP-1"
+    ```
 ## 禁用鼠标加速
 
 左斜杠搜索mouse。`accel_profile=1`可以关闭鼠标/触摸板加速，`accel_speed`可以设置鼠标/触摸板速度。
@@ -359,7 +373,7 @@ hypridle的配置更加简单所以继续用hypridle
 1. 安装
 
 ```
-sudo pacman -S hypridle
+sudo pacman -S hypridle brightnessctl
 ```
 2. 配置文件
 ```
@@ -368,6 +382,11 @@ vim ~/.config/hypr/hypridle.conf
 [复制wiki底下的示例配置](https://wiki.hypr.land/Hypr-Ecosystem/hypridle/)
 
 把`lock_cmd`里的hyprlock改成swaylock
+
+再把所有的`hyprctl dispatch dpms off`改成`wlopm --off "*"`
+
+所有的`hyprctl dispatch dpms on`改成`wlopm --on "*"`
+
 3. 设置自动启动
 ```
 vim ~/.config/mango/autostart.sh
@@ -433,7 +452,6 @@ hyprdile &
     bind=SUPER,F2,spawn_shell,pkill waybar || true && waybar
     ```
 
-
 7. 自动启动
 
     需要编辑autostart.sh
@@ -476,7 +494,15 @@ hyprdile &
     ```
     nm-applet &
     ```
-
+    4. 浮动模式打开
+    获取appid
+    ```
+    mmsg -w
+    ```
+    编辑配置文件新增窗口规则
+    ```
+    windowrule=isfloating:1,appid:nm-connection-editor
+    ```
 - 蓝牙
 
     1. 安装
@@ -502,6 +528,10 @@ hyprdile &
     新增：
     ```
     blueman-applet &
+    ```
+    4. 浮动模式打开
+    ```
+    windowrule=isfloating:1,appid:blueman-manager
     ```
 
 - 性能模式切换
@@ -683,7 +713,36 @@ sudo pacman -S grim slurp
 4. 使用gui录屏软件
     推荐使用kooha、obs进行录制
 
+## 修改系统语言为中文
+
+利用wm的配置文件设置系统语言。
+
+设置时一定要让`LANG`为英文，否则中文输入法会出现异常，然后通过`LC_MESSAGES`变量设置主要界面的语言为中文。
+
+```
+vim ~/.config/mango/confg.conf
+```
+```
+env=LC_MESSAGES,zh_CN.UTF-8
+```
+重启mango
 ## xwayland缩放
 
-## 异常修复
 
+## 窗口规则
+
+这里是一些窗口/layer的浮动、模糊之类的设置
+
+- mako
+    mako的zoom动画有些异常，要单独设置动画
+
+    ```
+    layerrule=layer_name:notifications,animation_type_open:slide,animation_type_close:fade
+    ```
+- thunar
+
+    ```
+    windowrule=isfloating:1,offsety:35,title:文件操作进度
+    windowrule=isfloating:1,title:确认替换文件
+    windowrule=isfloating:1,title:重命名
+    ```
