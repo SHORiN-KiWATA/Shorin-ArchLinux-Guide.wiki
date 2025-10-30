@@ -45,7 +45,7 @@ mangowc在aur里，所以需要先安装aur助手（点击超链接可以跳转�
 
     1. 创建配置文件目录和配置文件
 
-        alt+空格键打开foot终端
+        alt+回车键打开foot终端
 
         ```
         mkdir ~/.config/mango
