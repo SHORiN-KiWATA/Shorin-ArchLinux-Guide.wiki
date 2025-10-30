@@ -45,7 +45,7 @@ mangowc在aur里，所以需要先安装aur助手（点击超链接可以跳转�
 
     1. 创建配置文件目录和配置文件
 
-        alt+回车键打开foot终端
+        alt+回车键打开foot终端，ctrl+shift+加减号可以放大
 
         ```
         mkdir ~/.config/mango
@@ -68,7 +68,7 @@ mangowc在aur里，所以需要先安装aur助手（点击超链接可以跳转�
     
     3. 退出mangowc
         
-        super+m退出mangowc
+        super+m退出mangowc。ctrl+L可以清屏。
 
     4. 安装fuzzel和kitty
     
@@ -85,11 +85,16 @@ mangowc在aur里，所以需要先安装aur助手（点击超链接可以跳转�
         ```
         左斜杠搜索`kitty`，你会看到`kitty -e fish`，这条命令在开启kitty的时候自动运行`fish`命令打开fish。i键进入编辑模式进行更改。esc退出编辑模式，`:wq`冒号小写wq保存并退出。
 
-    6. 使用方法
+    6. 启动mangowc
+        ```
+        mango
+        ```
+
+    7. 使用方法
 
         super+t打开kitty终端，super+q关闭窗口，super+z打开fuzzel程序启动器，super+f1重新加载配置，ctrl+alt+delete退出mangowc。其他的快捷键可以看配置文件，基本都有中文注释。
 
-- 使用默认配置文件
+- 默认配置文件（不推荐）
 
     1. 移动配置文件到`.config`目录
 
@@ -335,12 +340,12 @@ hyprland的部分使用了hyprlock，这里也可以使用hyprlock，为了新�
     ```
     写入：
     ```
-    screenshots           
-    effect-blur=10x5
-    indicator
+    screenshots
     clock
+    indicator
     indicator-radius=200
     indicator-thickness=15
+    effect-blur=10x5
     ```
     `screenshots`让锁屏显示桌面
     
@@ -377,6 +382,7 @@ sudo pacman -S hypridle brightnessctl
 ```
 2. 配置文件
 ```
+mkdir -p ~/.config/hypr
 vim ~/.config/hypr/hypridle.conf
 ```
 [复制wiki底下的示例配置](https://wiki.hypr.land/Hypr-Ecosystem/hypridle/)
@@ -392,7 +398,12 @@ vim ~/.config/hypr/hypridle.conf
 vim ~/.config/mango/autostart.sh
 ```
 ```
-hyprdile & 
+hypridle & 
+```
+4. 现在启动
+
+```
+hypridle & disown
 ```
 ## 任务栏waybar
 
@@ -495,10 +506,8 @@ hyprdile &
     nm-applet &
     ```
     4. 浮动模式打开
-    获取appid
-    ```
-    mmsg -w
-    ```
+    `nm-connection-editor`打开高级网络配置工具，然后`mmsg -w`获取appid
+
     编辑配置文件新增窗口规则
     ```
     windowrule=isfloating:1,appid:nm-connection-editor
@@ -521,6 +530,7 @@ hyprdile &
     blueman-applet & disown
     ```
     可以看到waybar的托盘里出现蓝牙组件
+
     3. 自动启动
     ```
     vim ~/.config/mango/autostart.sh
@@ -624,26 +634,37 @@ sudo systemctl enable --now power-profiles-daemon
     ```
     保存后重新加载一次mango的配置
 
-## 截图
+## 截图和录屏
 
-1. 安装依赖
+### 依赖
 
-```
-sudo pacman -S grim slurp
-```
-`grim`提供截图功能
+    ```
+    sudo pacman -S --needed xdg-desktop-portal xdg-desktop-portal-wlr grim slurp wl-clipboard
+    ```
+    ```
+    vim ~/.config/mango/autostart.sh
+    ```
+    ```
+    dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=wlroots
 
-`slurp`提供选取区域功能
+    /usr/lib/xdg-desktop-portal-wlr &
+    ```
+    ```
+    reboot
+    ```
+### 截图
 
-2. 图形化截图/编辑工具
-推荐使用gradia
+1. 安装
+
+    推荐使用gradia
     ```
     yay -S gradia
     ```
     ```
     gradia --screenshot
     ```
-3. 禁用slurp的blur效果
+2. 禁用slurp的blur效果
+
     获取layer名称
     ```
     mmsg -e
@@ -656,7 +677,9 @@ sudo pacman -S grim slurp
     layerrule=layer_name:selection,noblur:1
     ```
     保存后重载mango。
-4. 以浮动模式打开gradia
+
+3. 以浮动模式打开gradia
+
     获取窗口信息
     ```
     mmsg -w
@@ -665,13 +688,17 @@ sudo pacman -S grim slurp
     windowrule=isfloating:1,appid:be.alexandervanhee.gradia
     ```
     保存后重载mango
+
 4. 设置快捷键
+
     我的配置里是super+shift+S
     ```
     bind=SUPER+SHIFT,s,spawn,gradia --screenshot
     ```
 5. 拓展内容
+
     很多时候我们只是想快速截个图保存到剪贴板，所以每次截图完都会打开编辑工具可能有点不方便。为此，可以直接使用grim+slurp+wl-clipboard做到基本的截图功能
+
     ```
     sudo pacman -S wl-clipboard
     ```
@@ -685,34 +712,13 @@ sudo pacman -S grim slurp
     ```
     bind=SUPER+ALT,a,spawn_shell,grim -g "$(slurp)" - | wl-copy
     ```
-    - 其他用法
 
-        - 保存
-        ```
-        sudo pacman -S swappy
-        ```
-        ```
+### 录屏
 
-        ```
-## 录屏
-1. 安装依赖
-    ```
-    sudo pacman -S xdg-desktop-portal-wlr
-    ```
-2. 编辑自动启动脚本设置环境变量
-    ```
-    vim ~/.config/mango/autostart.sh
-    ```
-    ```
-    dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=wlroots
-    ```
-3. 重启
-    ```
-    reboot
-    ```
-4. 使用gui录屏软件
     推荐使用kooha、obs进行录制
-
+    ```
+    yay -S kooha
+    ```
 ## 修改系统语言为中文
 
 利用wm的配置文件设置系统语言。
@@ -720,7 +726,7 @@ sudo pacman -S grim slurp
 设置时一定要让`LANG`为英文，否则中文输入法会出现异常，然后通过`LC_MESSAGES`变量设置主要界面的语言为中文。
 
 ```
-vim ~/.config/mango/confg.conf
+vim ~/.config/mango/config.conf
 ```
 ```
 env=LC_MESSAGES,zh_CN.UTF-8
