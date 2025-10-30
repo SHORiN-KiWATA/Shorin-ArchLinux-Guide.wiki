@@ -377,34 +377,34 @@ hypridle的配置更加简单所以继续用hypridle
 
 1. 安装
 
-```
-sudo pacman -S hypridle brightnessctl
-```
+    ```
+    sudo pacman -S hypridle brightnessctl
+    ```
 2. 配置文件
-```
-mkdir -p ~/.config/hypr
-vim ~/.config/hypr/hypridle.conf
-```
-[复制wiki底下的示例配置](https://wiki.hypr.land/Hypr-Ecosystem/hypridle/)
+    ```
+    mkdir -p ~/.config/hypr
+    vim ~/.config/hypr/hypridle.conf
+    ```
+    [复制wiki底下的示例配置](https://wiki.hypr.land/Hypr-Ecosystem/hypridle/)
 
-把`lock_cmd`里的hyprlock改成swaylock
+    把`lock_cmd`里的hyprlock改成swaylock
 
-再把所有的`hyprctl dispatch dpms off`改成`wlopm --off "*"`
+    再把所有的`hyprctl dispatch dpms off`改成`wlopm --off "*"`
 
-所有的`hyprctl dispatch dpms on`改成`wlopm --on "*"`
+    所有的`hyprctl dispatch dpms on`改成`wlopm --on "*"`
 
 3. 设置自动启动
-```
-vim ~/.config/mango/autostart.sh
-```
-```
-hypridle & 
-```
+    ```
+    vim ~/.config/mango/autostart.sh
+    ```
+    ```
+    hypridle & 
+    ```
 4. 现在启动
 
-```
-hypridle & disown
-```
+    ```
+    hypridle & disown
+    ```
 ## 任务栏waybar
 
 1. 安装
@@ -546,15 +546,15 @@ hypridle & disown
 
 - 性能模式切换
 
-```
-sudo pacman -S power-profiles-daemon
-```
+    ```
+    sudo pacman -S power-profiles-daemon
+    ```
 
-```
-sudo systemctl enable --now power-profiles-daemon 
-```
+    ```
+    sudo systemctl enable --now power-profiles-daemon 
+    ```
 
-以上三个都安装完成后使用快捷键重启waybar，或者终端运行`pkill waybar && waybar`重启waybar。
+    安装完成后使用快捷键重启waybar，或者终端运行`pkill waybar && waybar`重启waybar。
 
 ## 剪贴板
 
@@ -733,8 +733,8 @@ vim ~/.config/mango/config.conf
 env=LC_MESSAGES,zh_CN.UTF-8
 ```
 重启mango
-## xwayland缩放
 
+## xwayland缩放
 
 ## 窗口规则
 
@@ -753,3 +753,9 @@ env=LC_MESSAGES,zh_CN.UTF-8
     windowrule=isfloating:1,title:确认替换文件
     windowrule=isfloating:1,title:重命名
     ```
+
+## 其他通用配置
+
+- [中文输入法](中文输入法)
+
+- [flatpak软件商城](软件安装相关)
