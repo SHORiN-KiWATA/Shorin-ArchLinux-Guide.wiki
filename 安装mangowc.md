@@ -745,7 +745,7 @@ env=LC_MESSAGES,zh_CN.UTF-8
      ```
 
   4. 登出
-  
+
 重启mango
 
 ## xwayland缩放
@@ -763,7 +763,7 @@ env=LC_MESSAGES,zh_CN.UTF-8
 - thunar
 
     ```
-    windowrule=isfloating:1,offsety:35,title:文件操作进度
+    windowrule=isfloating:1,offsety:-35,title:文件操作进度
     windowrule=isfloating:1,title:确认替换文件
     windowrule=isfloating:1,title:重命名
     ```
