@@ -60,7 +60,11 @@ mangowc在aur里，所以需要先安装aur助手（点击超链接可以跳转�
 
         [我的mango配置文件](https://github.com/SHORiN-KiWATA/ShorinArchExperience-ArchlinuxGuide/blob/main/dotfiles/.config/mango/config.conf)
 
-        鼠标点进文件内容，ctrl+a全选，ctrl+c复制，然后鼠标移动到配置文件的窗口，ctrl+shift+v粘贴。然后按两下g键来到文件顶部，按下shift+v键进入整行选中的visual模式，移动光标选中monitorrule和environment的内容，按d键删除，然后:wq保存并退出。
+        鼠标点进文件内容，ctrl+a全选，ctrl+c复制，然后鼠标移动到配置文件的窗口，ctrl+shift+v粘贴;
+        
+        然后按两下g键来到文件顶部，按下shift+v键进入整行选中的visual模式，移动光标选中`#monitorrule`和`#environment`的内容，按d键删除;
+        
+        然后:wq保存并退出。
     
     3. 退出mangowc
         
@@ -68,8 +72,7 @@ mangowc在aur里，所以需要先安装aur助手（点击超链接可以跳转�
 
     4. 安装fuzzel和kitty
     
-        我默认使用的是`fuzzel`和`kitty`，没有安装的话可以安装。`rofi`和`foot`想删除的话可以是用`pacman -Rns`删除。`foot`可以留着，因为可能会用得到。
-
+        我默认使用的是`fuzzel`和`kitty`，没有安装的话可以安装。`rofi`和`foot`想删除的话可以用`pacman -Rns`删除。
         ```
         sudo pacman -S fuzzel kitty
         ```
@@ -130,7 +133,7 @@ mangowc可以在配置里通过`exec-once`设置软件自动启动，也可以�
     ```
     wlr-randr
     ```
-    基础`eDP-1`这样的接口名称，然后在mode里找到自己需要的分辨率和刷新率
+    记住`eDP-1`这样的接口名称，然后在mode里找到自己需要的分辨率和刷新率
 
 2. 编辑配置文件
 
@@ -284,7 +287,7 @@ sudo pacman -S xdg-desktop-portal-gtk thunar tumbler ffmpegthumbnailer poppler-g
 
 [set kitty as default terminal in Thunar  ](https://www.reddit.com/r/xfce/comments/uhii90/set_kitty_as_default_terminal_in_thunar/)
 
-thunar的默认终端为gnome-terminal和xfce4-terminal，可以通过链接把kitty假装为gnome-terminal
+thunar的默认终端为gnome-terminal和xfce4-terminal，可以通过链接把kitty假装为gnome-terminal。这是最简单最有效的方法。
 
 ```
 sudo ln -s /usr/bin/kitty /usr/bin/gnome-terminal
@@ -326,12 +329,19 @@ hyprland的部分使用了hyprlock，这里也可以使用hyprlock，为了新�
     indicator-thickness=15
     ```
     `screenshots`让锁屏显示桌面
+    
     `effect-blur=10x5`设置模糊
+
     `indicator`显示屏幕中间显示一个圆环
+    
     `clock`显示时钟
+
     `indicator-radius=200`圆环大小
+
     `indicator-thickness=15`圆环粗细
-    更详细的配置可以浏览器搜索sway-effects
+    
+    更详细的配置可以看官方文档[sway-effects](https://github.com/mortie/swaylock-effects)
+
 4. 设置快捷键
     ```
     vim ~/.config/mango/config.conf
@@ -344,14 +354,27 @@ hyprland的部分使用了hyprlock，这里也可以使用hyprlock，为了新�
 
 ## 自动锁屏/熄屏/休眠
 
-hypridle的配置更加简单，我这里用hypridle
+hypridle的配置更加简单所以继续用hypridle
 
 1. 安装
 
 ```
 sudo pacman -S hypridle
 ```
-2. 创建配置文件
+2. 配置文件
+```
+vim ~/.config/hypr/hypridle.conf
+```
+[复制wiki底下的示例配置](https://wiki.hypr.land/Hypr-Ecosystem/hypridle/)
+
+把`lock_cmd`里的hyprlock改成swaylock
+3. 设置自动启动
+```
+vim ~/.config/mango/autostart.sh
+```
+```
+hyprdile & 
+```
 ## 任务栏waybar
 
 1. 安装
@@ -573,8 +596,94 @@ sudo systemctl enable --now power-profiles-daemon
 
 ## 截图
 
-## 录屏
+1. 安装依赖
 
- 
+```
+sudo pacman -S grim slurp
+```
+`grim`提供截图功能
+
+`slurp`提供选取区域功能
+
+2. 图形化截图/编辑工具
+推荐使用gradia
+    ```
+    yay -S gradia
+    ```
+    ```
+    gradia --screenshot
+    ```
+3. 禁用slurp的blur效果
+    获取layer名称
+    ```
+    mmsg -e
+    ```
+    编辑配置文件设置layer规则
+    ```
+    vim ~/.config/mango/config.conf
+    ```
+    ```
+    layerrule=layer_name:selection,noblur:1
+    ```
+    保存后重载mango。
+4. 以浮动模式打开gradia
+    获取窗口信息
+    ```
+    mmsg -w
+    ```
+    ```
+    windowrule=isfloating:1,appid:be.alexandervanhee.gradia
+    ```
+    保存后重载mango
+4. 设置快捷键
+    我的配置里是super+shift+S
+    ```
+    bind=SUPER+SHIFT,s,spawn,gradia --screenshot
+    ```
+5. 拓展内容
+    很多时候我们只是想快速截个图保存到剪贴板，所以每次截图完都会打开编辑工具可能有点不方便。为此，可以直接使用grim+slurp+wl-clipboard做到基本的截图功能
+    ```
+    sudo pacman -S wl-clipboard
+    ```
+    运行这段命令截图：
+    ```
+    grim -g "$(slurp)" - | wl-copy
+    ```
+    打开copyq剪贴板就能看到截图保存到了剪贴板。
+    
+    可以设置一个快捷键，我的配置里是super+alt+a
+    ```
+    bind=SUPER+ALT,a,spawn_shell,grim -g "$(slurp)" - | wl-copy
+    ```
+    - 其他用法
+
+        - 保存
+        ```
+        sudo pacman -S swappy
+        ```
+        ```
+
+        ```
+## 录屏
+1. 安装依赖
+    ```
+    sudo pacman -S xdg-desktop-portal-wlr
+    ```
+2. 编辑自动启动脚本设置环境变量
+    ```
+    vim ~/.config/mango/autostart.sh
+    ```
+    ```
+    dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=wlroots
+    ```
+3. 重启
+    ```
+    reboot
+    ```
+4. 使用gui录屏软件
+    推荐使用kooha、obs进行录制
+
+## xwayland缩放
 
 ## 异常修复
+
