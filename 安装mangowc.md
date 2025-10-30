@@ -636,7 +636,7 @@ sudo systemctl enable --now power-profiles-daemon
 
 ## 截图和录屏
 
-### 依赖
+- 依赖
 
     ```
     sudo pacman -S --needed xdg-desktop-portal xdg-desktop-portal-wlr grim slurp wl-clipboard
@@ -652,70 +652,71 @@ sudo systemctl enable --now power-profiles-daemon
     ```
     reboot
     ```
-### 截图
+- 截图
 
-1. 安装
+    1. 安装
 
-    推荐使用gradia
-    ```
-    yay -S gradia
-    ```
-    ```
-    gradia --screenshot
-    ```
-2. 禁用slurp的blur效果
+        推荐使用gradia
+        ```
+        yay -S gradia
+        ```
+        ```
+        gradia --screenshot
+        ```
+    2. 禁用slurp的blur效果
 
-    获取layer名称
-    ```
-    mmsg -e
-    ```
-    编辑配置文件设置layer规则
-    ```
-    vim ~/.config/mango/config.conf
-    ```
-    ```
-    layerrule=layer_name:selection,noblur:1
-    ```
-    保存后重载mango。
+        获取layer名称
+        ```
+        mmsg -e
+        ```
+        编辑配置文件设置layer规则
+        ```
+        vim ~/.config/mango/config.conf
+        ```
+        ```
+        layerrule=layer_name:selection,noblur:1
+        ```
+        保存后重载mango。
 
-3. 以浮动模式打开gradia
+    3. 以浮动模式打开gradia
 
-    获取窗口信息
-    ```
-    mmsg -w
-    ```
-    ```
-    windowrule=isfloating:1,appid:be.alexandervanhee.gradia
-    ```
-    保存后重载mango
+        获取窗口信息
+        ```
+        mmsg -w
+        ```
+        ```
+        windowrule=isfloating:1,appid:be.alexandervanhee.gradia
+        ```
+        保存后重载mango
 
-4. 设置快捷键
+    4. 设置快捷键
 
-    我的配置里是super+shift+S
-    ```
-    bind=SUPER+SHIFT,s,spawn,gradia --screenshot
-    ```
-5. 拓展内容
+        我的配置里是super+shift+S
+        ```
+        bind=SUPER+SHIFT,s,spawn,gradia --screenshot
+        ```
+    5. 拓展内容
 
-    很多时候我们只是想快速截个图保存到剪贴板，所以每次截图完都会打开编辑工具可能有点不方便。为此，可以直接使用grim+slurp+wl-clipboard做到基本的截图功能
+        很多时候我们只是想快速截个图保存到剪贴板，所以每次截图完都会打开编辑工具可能有点不方便。为此，可以直接使用grim+slurp+wl-clipboard做到基本的截图功能
 
-    ```
-    sudo pacman -S wl-clipboard
-    ```
-    运行这段命令截图：
-    ```
-    grim -g "$(slurp)" - | wl-copy
-    ```
-    打开copyq剪贴板就能看到截图保存到了剪贴板。
-    
-    可以设置一个快捷键，我的配置里是super+alt+a
-    ```
-    bind=SUPER+ALT,a,spawn_shell,grim -g "$(slurp)" - | wl-copy
-    ```
+        ```
+        sudo pacman -S wl-clipboard
+        ```
+        运行这段命令截图：
+        ```
+        grim -g "$(slurp)" - | wl-copy
+        ```
+        打开copyq剪贴板就能看到截图保存到了剪贴板。
+        
+        可以设置一个快捷键，我的配置里是super+alt+a
+        ```
+        bind=SUPER+ALT,a,spawn_shell,grim -g "$(slurp)" - | wl-copy
+        ```
 
-### 录屏
+- 录屏    
 
-    推荐使用kooha、obs进行录制
+    推荐使用kooha和obs
+
     ```
     yay -S kooha
     ```
