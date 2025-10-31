@@ -136,6 +136,17 @@ xwayland{
 	force_zero_scaling=true
 }
 ```
+然后可以使用软件自己的缩放功能
+
+或者使用`xrdb`
+
+```
+sudo pacman -S xorg-xrdb
+```
+```
+echo "Xft.dpi: 140" | xrdb -merge
+```
+但是xrdb的效果并不好
 
 ## 音视频固件和服务
 
