@@ -161,7 +161,7 @@ mangowc可以在配置里通过`exec-once`设置软件自动启动，也可以�
 
     设置完成后esc退出编辑模式，:w保存，然后使用快捷键刷新配置。
 
-- 开关显示器
+- 熄屏显示器
 
     使用wlr-dpms
     ```
@@ -178,6 +178,12 @@ mangowc可以在配置里通过`exec-once`设置软件自动启动，也可以�
     wlr-dpms on eDP-1
 
     wlr-dpms off eDP-1
+    ```
+- 禁用显示器
+
+    使用wlr-randr
+    ```
+    wlr-randr --output eDP-1 --off
     ```
 ## 禁用鼠标加速
 
