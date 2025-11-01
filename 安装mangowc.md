@@ -183,7 +183,7 @@ mangowc可以在配置里通过`exec-once`设置软件自动启动，也可以�
 
     使用wlr-randr
     ```
-    wlr-randr --output eDP-1 --off
+    wlr-randr --output eDP-1 --toggle
     ```
 ## 禁用鼠标加速
 
