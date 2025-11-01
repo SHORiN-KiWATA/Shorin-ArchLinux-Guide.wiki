@@ -163,17 +163,21 @@ mangowc可以在配置里通过`exec-once`设置软件自动启动，也可以�
 
 - 开关显示器
 
-    使用wlopm
+    使用wlr-dpms
     ```
-    yay -S wlopm
+    yay -S wlr-dpms
     ```
     获取显示器名字
     ```
-    wlopm
+    wlr-dpms query
     ```    
     切换开关
     ```
-    wlopm --toggle "eDP-1"
+    wlr-dpms eDP-1
+
+    wlr-dpms on eDP-1
+
+    wlr-dpms off eDP-1
     ```
 ## 禁用鼠标加速
 
@@ -389,9 +393,9 @@ hypridle的配置更加简单所以继续用hypridle
 
     把`lock_cmd`里的hyprlock改成swaylock
 
-    再把所有的`hyprctl dispatch dpms off`改成`wlopm --off "*"`
+    再把所有的`hyprctl dispatch dpms off`改成`wlr-dpms off`
 
-    所有的`hyprctl dispatch dpms on`改成`wlopm --on "*"`
+    所有的`hyprctl dispatch dpms on`改成`wlr-dpms on`
 
 3. 设置自动启动
     ```
