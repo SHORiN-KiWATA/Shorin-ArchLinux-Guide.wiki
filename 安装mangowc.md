@@ -754,25 +754,11 @@ env=LC_MESSAGES,zh_CN.UTF-8
 
 ## xwayland缩放
 
-## 窗口规则
+## 窗口规则修复
 
-这里是一些窗口/layer的浮动、模糊之类的设置
+在我的配置文件的底部设置了一些窗口规则，修复了一些不合适的窗口动画和窗口效果。
 
-- mako
-    mako的zoom动画有些异常，要单独设置动画
-
-    ```
-    layerrule=layer_name:notifications,animation_type_open:slide,animation_type_close:fade
-    ```
-- thunar
-
-    ```
-    windowrule=isfloating:1,offsety:-35,title:文件操作进度
-    windowrule=isfloating:1,title:确认替换文件
-    windowrule=isfloating:1,title:重命名
-    ```
-
-## 其他通用配置
+## 其他重要的通用配置
 
 - [中文输入法](中文输入法)
 
