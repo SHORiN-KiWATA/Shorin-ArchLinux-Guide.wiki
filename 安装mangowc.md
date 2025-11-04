@@ -649,8 +649,9 @@ hypridle的配置更加简单所以继续用hypridle
 - 依赖
 
     ```
-    sudo pacman -S --needed xdg-desktop-portal xdg-desktop-portal-wlr grim slurp wl-clipboard
+    sudo pacman -S --needed xdg-desktop-portal-wlr xdg-desktop-portal-hyprland grim slurp wl-clipboard
     ```
+    ps：wiki说只要装wlr的xdp就好了，但是我发现必须装上hyprland的xdp才能解决无法录制高帧率视频的问题。
     ```
     vim ~/.config/mango/autostart.sh
     ```
