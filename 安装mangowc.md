@@ -12,6 +12,10 @@ mangowc基于dwl开发，兼顾了轻量、动画、软件兼容，最大的特�
 
     2. xwayland缩放问题。不能像hyprland那样禁用xwayland缩放，会导致设置全局wayland缩放后xwayland软件显示模糊（不过不会像hyprland那样像素化，只是有些模糊）。
 
+    3. 有时候后台窗口会莫名其妙自己在前台打开
+
+    4. virtmanager虚拟机有时候会抢聚焦
+
 ## 可选：安装fish
 
 需要频繁用到终端，安装个fish会方便很多
