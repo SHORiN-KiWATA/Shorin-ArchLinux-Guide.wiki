@@ -22,6 +22,18 @@ Niri的一切都是围绕scrolling layoutg滚动布局设计的。niri有三大�
 
 这些结合起来组成了极其舒适的桌面体验。
 
+- niri的“致命”问题
+
+    1. fcitx5导致gtk应用无法弹出窗口。比如nautilus的“重命名”、easyeffects的“添加效果”。
+
+    2. 微信右键菜单异常。单屏情况下会显示在左上角，需要按住鼠标移动过去才能使用，多屏情况下压根不显示右键菜单。
+
+    3. 微信弹出窗口异常。搜索、打字时弹出的表情包选择等窗口打开后会闪退。可以通过禁用自动聚焦解决闪退问题，但是位置依旧错误。
+
+    4. steam菜单异常。包括不限于位置错误、无法显示、点击无反应等异常。
+
+    5. xwayland缩放问题。
+
 ##  安装
 
 [Niri-Getting-Started](https://yalter.github.io/niri/Getting-Started.html)

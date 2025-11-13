@@ -6,6 +6,12 @@ https://github.com/DreamMaoMao/mangowc
 
 mangowc基于dwl开发，兼顾了轻量、动画、软件兼容，最大的特点是多布局切换。可以自由切换master、网格、滚动等布局。
 
+- mangowc的“致命”问题
+
+    1. 某些游戏在窗口的大小发生变化后会运行异常，包括不限于掉帧、卡顿、卡死，极其影响游戏体验。
+
+    2. xwayland缩放问题。不能像hyprland那样禁用xwayland缩放，会导致设置全局wayland缩放后xwayland软件显示模糊（不过不会像hyprland那样像素化，只是有些模糊）。
+
 ## 可选：安装fish
 
 需要频繁用到终端，安装个fish会方便很多
@@ -758,8 +764,6 @@ env=LC_MESSAGES,zh_CN.UTF-8
   4. 登出
 
 重启mango
-
-## xwayland缩放
 
 ## 窗口规则修复
 
