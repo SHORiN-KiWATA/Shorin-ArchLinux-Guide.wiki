@@ -148,3 +148,23 @@ vim .config/fuzzel/fuzzel.ini
 ```
 terminal=kitty -e
 ```
+
+## thuanr 的压缩解压缩软件不生效
+
+配置自定义动作
+
+- 解压到此处
+
+   ```
+   file-roller --extract-here %F
+   ```
+   出现条件勾选除了目录之外的，然后文件类型填写：
+   ```
+   *.zip;*.tar;*.tar.gz;*.tgz;*.tar.bz;*.tbz;*.tar.bz2;*.tbz2;*.tar.Z;*.taz;*.tar.xz;*.tar.lz;*.tlz;*.tar.lzo;*.tzo;*.tar.lzma;*.7z;*.rar;*.cbr;*.cab;*.arj;*.cpio;*.deb;*.rpm;*.xar;*.jar;*.war;*.ear;*.iso;*.lha;*.lzh;*.alz;*.ace;*.zoo;*.cbz;*.gz;*.bz;*.bz2;*.xz;*.Z;*.lz;*.lzo;*.lzma;*.zst;*.br;*.lrz;*.rzip
+   ```
+- 创建压缩包
+
+   ```
+   file-roller --add %F
+   ```
+   出现条件勾选所有
