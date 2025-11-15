@@ -263,7 +263,7 @@ mako默认需要点击才能关闭通知，编辑配置解决这个问题。配�
 最适合`xdg-desktop-poratal-gtk`的文档管理器是thunar，内存占用极低，仅50MB。
 
 ```
-sudo pacman -S thunar tumbler ffmpegthumbnailer poppler-glib gvfs-smb file-roller thunar-archive-plugin gnome-keyring
+sudo pacman -S thunar tumbler ffmpegthumbnailer poppler-glib gvfs-smb file-roller thunar-archive-plugin thunar-media-tags-plugin gnome-keyring
 ```
 
 出选项的话选`pipewire-jack`
@@ -279,6 +279,8 @@ sudo pacman -S thunar tumbler ffmpegthumbnailer poppler-glib gvfs-smb file-rolle
  `file-roller` 提供压缩解压缩功能
 
  `thunar-archive-plugin`在thunar的右键菜单添加压缩解压缩选项
+
+ `thunar-media-tags-plugin`预览图片和视频信息
 
  `gnome-keyring`提供密码保存功能。第一次保存密码会让你设置keyring的密码，可以空着。
 
