@@ -139,3 +139,12 @@ VIRSH_DEFAULT_CONNECT_URI=qemu:///system
 ```
 sudo pacman -S vulkan-mesa-layers
 ```
+
+## fuzzel无法打开终端程序
+
+```
+vim .config/fuzzel/fuzzel.ini
+```
+```
+terminal=kitty -e
+```
