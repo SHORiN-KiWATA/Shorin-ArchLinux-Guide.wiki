@@ -770,32 +770,94 @@ niriswitcher官方文档给的快捷键是把命令拆分开的，这样不会�
       blueman-applet & disown
       ```
 
-如果需要精简的蓝牙GUI可以使用blueberry。
+-  可选：网络面板组件
 
-## 可选：网络面板组件
+    如果使用networkmanager的话，可以安装对应的面板组件
 
-如果使用networkmanager的话，可以安装对应的面板组件
+    ```
+    sudo pacman -S network-manager-applet dnsmasq
+    ```
 
-```
-sudo pacman -S network-manager-applet dnsmasq
-```
+    和蓝牙一样设置`spawn-at-starup `自动启动以及在终端用`disown`现在启动即可
 
-和蓝牙一样设置`spawn-at-starup `自动启动以及在终端用`disown`现在启动即可
+    ```
+    spawn-at-startup "nm-applet"
+    ```
+    ```
+    nm-applet & disown
+    ```
 
-```
-spawn-at-startup "nm-applet"
-```
-```
-nm-applet & disown
-```
+    如果追求精简的话可以不安装这个组件，用`nmtui`命令启动TUI进行网络连接就行了。甚至可以不装networkmanager，在这方面有需求的话可以看[archwiki的networkconfiguration页面](https://wiki.archlinux.org/title/Network_configuration)
 
-如果追求精简的话可以不安装这个组件，用`nmtui`命令启动TUI进行网络连接就行了。甚至可以不装networkmanager，在这方面有需求的话可以看[archwiki的networkconfiguration页面](https://wiki.archlinux.org/title/Network_configuration)
+### 使用我的waybar配置
 
-## 笔记本亮度控制
+    我直播的时候配置里一个类似win11布局的waybar，可以基于壁纸自动更改颜色，有兴趣的可以使用。
 
-```
-sudo pacman -S brightnessctl
-```
+1. 安装依赖
+
+    ```
+    yay -S --needed waybar-cava-git cava grim slurp swappy wf-recorder hyprpicker waybar-niri-taskbar-git waybar-module-pacman-updates-git ddcutil-service blueberry wlogout
+    ```
+    - ddcutil安装和使用方法
+         
+         [我的GNOME自定义设置#调节外接屏幕亮度](我的GNOME自定义设置#调节外接屏幕亮度)
+
+2. 下载我的仓库
+
+    ```
+    git clone https://github.com/SHORiN-KiWATA/ShorinArchExperience-ArchlinuxGuide.git
+    ```
+    找到`dotfiles/.config/waybar-niri-LikeWin11`文件夹，复制到`~/.config/`目录下，把文件夹重命名为`waybar`
+
+    重启waybar就可以啦
+
+#### 根据壁纸自动更改颜色
+
+    使用matugen根据壁纸生成颜色
+
+1. 安装matugen
+
+    ```
+    yay -S matugen 
+    ```
+
+2. 创建需要的目录和配置文件
+
+    ```
+    mkdir -p ~/.config/matuge
+    mkdir -p ~/.config/matugen/templates
+    ```
+
+3. 复制颜色模板
+
+    找到我文档里的`dotfiles/.config/matugen/templates/`目录，把`colos.css`文件复制粘贴到`~/.config/matugen/templates`目录里。
+
+4. 编辑matugen配置文件
+
+    ```
+    vim ~/.config/matugen/config.toml
+    ```
+    写入如下内容：
+
+    ```
+    [config.wallpaper]
+    command = "swww"
+
+    [templates.waybar]
+    input_path = '~/.config/matugen/templates/colors.css'
+    output_path = '~/.config/waybar/colors.css'
+    ```
+5. 编辑waypaper的配置文件
+
+    ```
+    vim ~/.config/waypaper/config.ini
+    ```
+    把`post_command`改成：
+
+    ```
+    post_command = matugen image $wallpaper
+    ```
+6. 使用wayppaer切换壁纸
 
 ## 可选：自动登录
 
