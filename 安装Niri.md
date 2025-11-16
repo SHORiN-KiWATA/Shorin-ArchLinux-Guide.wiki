@@ -1,4 +1,3 @@
-# 🏗施工中……
 
 由于Niri很特别，所以简单介绍一下。
 
@@ -211,7 +210,7 @@ mouse {
 
 2. 设置重要程序随着niri启动
 
-    nri会话是作为systemd服务启动的，所以可以用systemd启动那些重要程序，但是为了方便移植配置文件，用修改niri配置文件的方式会更方便。
+    niri会话是作为systemd服务启动的，所以可以用systemd启动那些重要程序，但是为了方便移植配置文件，用修改niri配置文件的方式会更方便。
 
     ```
     vim ~/.config/niri/config.kdl
@@ -233,7 +232,7 @@ mouse {
     mako & disown 
     ```
     `&`代表在终端后台运行，这样就可以运行其他命令了。`disown`命令从终端解绑程序
-    
+
 ## 修改系统语言为中文
 
 利用配置文件提供的环境变量功能设置系统语言。设置时一定要让LANG为英文，否则中文输入法会出现异常，然后通过LC_MESSAGES变量设置界面为中文。
@@ -259,6 +258,8 @@ environment {
 
 ## 安装中文输入法
 
+0. 需要[添加archlinuxcn](yay-AUR助手)
+
 1. 安装
     
     看中文输入法一节：[中文输入法](中文输入法)
@@ -267,8 +268,22 @@ environment {
 
     在environment里面写入`XMODIFIERS "@im=fcitx"`即可
 
+3. 自动启动
+
+    ```
+    spawn-at-startup "fcitx5"
+    ```
+
+4. 可选：输入法导致gtk应用异常
+
+    fcitx5会导致部分gtk应用无法弹出窗口，可以设置一个快捷键开启和关闭输入法。
+    ```
+    Mod+F1 {spawn-sh "pkill fcitx5 || fcitx5";} 
+    ```
 
 ## 配置图形化文档管理器
+
+### nautilus
 
 安装`xdg-desktop-portal-gnome`会默认把`nautilus`装上，这是gnome的文档管理器。使用这条命令补全nautilus的功能。
 
@@ -281,12 +296,21 @@ sudo pacman -S gvfs-smb nautilus-open-any-terminal file-roller gnome-keyring
 
 `gnome-keyring`提供密码保存功能。第一次保存密码会让你设置keyring的密码，可以空着。
 
+### 更改默认终端为kitty
+
+[set kitty as default terminal in Thunar  ](https://www.reddit.com/r/xfce/comments/uhii90/set_kitty_as_default_terminal_in_thunar/)
+
+thunar和nautilus都默认使用gnome-terminal，通过链接把kitty伪装成gnome-terminal。
+
+```
+sudo ln -s /usr/bin/kitty /usr/bin/gnome-terminal
+```
+
 ### thunar
 
 [Xfce4-Projects](https://www.xfce.org/projects)
 
 `xdg-desktop-portal-gnome`默认会安装nautilus，但是兼容性可能有些问题（已知可能出现无法重命名的bug），所以装一个适合`xdg-desktop-poratal-gtk`的thunar备用。thunar功能强大且内存占用仅50MB，推荐。
-
 
 ```
 sudo pacman -S --needed xdg-dekstop-portal-gtk thunar tumbler ffmpegthumbnailer poppler-glib gvfs-smb file-roller thunar-archive-plugin gnome-keyring
@@ -312,6 +336,12 @@ sudo pacman -S --needed xdg-dekstop-portal-gtk thunar tumbler ffmpegthumbnailer 
 
     在侧边栏的空白处右键即可设置显示哪些东西
 
+- 右键从此处打开终端
+
+    thunar提供了强大的自定义右键功能。
+
+    点击左上角编辑 > 配置自定义动作 > 选中open in terminal here > 点击小齿轮 > 命令改成`kitty -e fish`
+
 
 ### 设置快捷键
 
@@ -327,57 +357,201 @@ sudo pacman -S --needed xdg-dekstop-portal-gtk thunar tumbler ffmpegthumbnailer 
     Mod+Alt+E { spawn "nautilus"; }
     ```
 
-### 更改默认终端为kitty
+## 锁屏
 
-[set kitty as default terminal in Thunar  ](https://www.reddit.com/r/xfce/comments/uhii90/set_kitty_as_default_terminal_in_thunar/)
-
-thunar和nautilus都默认使用gnome-terminal，通过链接把kitty伪装成gnome-terminal。
-
-```
-sudo ln -s /usr/bin/kitty /usr/bin/gnome-terminal
-```
-
-### 右键从此处打开终端
-
-- thunar
-
-    thunar提供了强大的自定义右键功能。
-
-    点击左上角编辑 > 配置自定义动作 > 选中open in terminal here > 点击小齿轮 > 命令改成`kitty -e fish`
-
-- nautilus
+    使用swaylock
 
     ```
-    sudo pacman -S nautilus-open-any-terminal
+    sudo pacman -S swaylock-effects
     ```
     ```
-    nautilus -q
+    mkdir -p ~/.config/swaylock
+    vim ~/.config/swaylock/config
+    ```
+    ```
+    screenshots                       
+    clock
+    indicator
+    indicator-radius=200
+    indicator-thickness=15
+    effect-blur=10x5
+    ```
+    niri里设置了一个Mod+Alt+L锁屏的快捷键，可以自行修改
+
+## 自动熄屏锁屏休眠
+
+    使用swayidle
+
+1. 安装
+    ```
+    sudo pacman -S swayidle
     ```
 
-## flatpak
+2. 创建swayidle脚本
+
+    虽然niri的wiki说可以使用systemd，但是为了方便移植，我使用脚本
+
+    ```
+    mkdir -p ~/.config/swayidle
+    vim ~/.config/swayidle/swayidle.sh
+    ```
+    ```
+    #!/usr/bin/env bash
+
+    # 5分钟锁屏，10分钟熄屏，20分钟休眠
+    exec swayidle -w \
+    timeout 300  'swaylock -f' \
+    timeout 600  'niri msg action power-off-monitors' \
+    resume       'niri msg action power-on-monitors' \
+    timeout 1200 'sytstemctl suspend'
+    ```
+    添加可执行权限
+    ```
+    chmod +x ~/.config/swayidle/swayidle.sh
+    ```
+    设置自动启动
+    ```
+    spawn-at-startup "~/.config/swayidle/swayidle.sh"
+    ```
+
+    `swaylock -f`是前台运行swaylock，如果不加`-f`的话后续的timeout命令会不生效
+
+## 蓝牙
+
+[ArchWiki-Bluetooth](https://wiki.archlinux.org/title/Bluetooth)
 
 ```
-sudo pacman -S gnome-software flatpak
+sudo pacman -S --needed bluez blueman
 ```
 
 ```
-reboot 
+sudo systemctl enable --now bluetooth
 ```
 
-- 换源
+`blueman-manager`可以打开图形界面
 
-    - flathub
+## 性能模式切换工具 power-profiles-daemon
+
+性能模式切换，有三个档位，performance性能、balance平衡、powersave节电。一般平衡档位就够用了，也不需要调节风扇什么的。
+
+```
+sudo pacman -S power-profiles-daemon
+```
+
+```
+sudo systemctl enable --now power-profiles-daemon 
+```
+
+这个易用而且足够，不建议使用tlp或者auto-cpufreq，功耗上不会有明显区别。如果想折腾的话可以看[附录-tlp相关](附录#tlp相关)。
+
+
+## 剪贴板
+
+    hyprland的文档里我使用了copyq，这里换clipse玩玩。需要从aur安装。前面添加了archlinuxcn，可以直接从archlinuxcn安装aur助手。
+
+1. 安装
+
+    ```
+    yay -S wl-clipboard clipse-bin clipse-gui
+    ```
+
+2. 开启clipse
+
+    ```
+    clipse --listen
+    ```
+
+3. 配置文件里设置自动启动
+
+    ```
+    spawn-sh-at-startup "clipse --listen"
+    ```
+
+4. 设置一个clipse-gui的快捷键
+
+    ```
+    Mod+Alt+V {spawn "clipse-gui";}
+    ```
+5. 浮动模式打开clipse-gui
+
+    ```
+    niri msg pick-window
+    ```
+    点选clipse-gui的窗口获取窗口信息，主要使用title或者app-id
+
+    然后编辑niri的配置文件搜索`window-rule`，在合适的位置自己写一个窗口规则的代码块
+
+    ```
+    window-rule {
+        //match app-id用appid指定窗口规则生效的窗口，也可以使用title
+        match app-id="clipse-gui"
+        
+        //规则是以浮动模式打开窗口
+        open-floating true
+    }
+    ```
+
+## 截图
+
+niri自带了截图功能，在配置文件搜索screenshot可以找到键位，screenshot-path设置壁纸保存的位置和文件名模板。
+
+### 编辑截图
+
+    satty很好用，想要轻量化可以使用swappy
+
+    ```
+    sudo pacman -S satty
+    ```
+- 使用niri自带截图的话
+
+    niri截图的命令行工具暂时不支持把图片的数据传给别的软件，但截图数据会自动保存到剪贴板，我们可以从剪贴板获取图片数据，需要使用脚本。
+
+    - 简单命令
 
         ```
-        flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+        niri msg action screenshot && sleep 3 && wl-paste | satty -f -
         ```
-    - 国内源
+        用`niri msg`开启截图工具之后`sleep`等待截图完成写入剪贴板，然后`wl-paste`输出截图数据，通过管道符把数据传给`satty`进行编辑。
 
-        这里举例的是上交大的源，要使用其他的可以自行浏览器搜索。
+    - 脚本
+
+        上面那个办法的缺点是必须在sleep的期间完成截图，我们可以在开启niri截图后循环检测剪贴板变化解决这个
 
         ```
-        sudo flatpak remote-modify flathub --url=https://mirror.sjtu.edu.cn/flathub
+        #!/usr/bin/env bash
+
+        # 声明一个变量，值是根据wl-paste输出的当前剪贴版的数据计算出的哈希值
+        CLIPNOW=$(wl-paste | sha1sum)
+
+        # 启动niri截图
+        niri msg action screenshot
+
+        # 循环，不断地打印当前剪贴板数据计算哈希值，和之间声明的变量里的数据进行对比，如果相等则循环继续，不相等则循环结束。
+        while [ "$(wl-paste | sha1sum)" = "$CLIPNOW" ]; do
+        sleep .05
+        done
+
+        # 将新的剪贴板内容的数据传给satty打开
+        wl-paste | satty -f -
         ```
+
+- 使用grim+slurp的话
+
+    slurp在开启的时候会取消所有窗口的聚焦，所以无法截图到那些丢失聚焦就关闭的窗口，但总体是足够满足需求的。
+
+    ```
+    sudo pacman -S grim slurp
+    ```
+
+    ```
+    grim -g "$(slurp)" - | satty -f -
+    ```
+
+把命令保存为脚本，比如`edit-screenshot.sh`，右键属性设置可执行权限，建议存放在`~/.config/niri/scripts`目录。然后在niri的配置里设置快捷键启动脚本。
+
+```
+Mod+Shift+S {spawn "~/.config/niri/scripts/edit-screenshot.sh";}
+```
 
 ## 音视频固件和服务
 
@@ -398,7 +572,6 @@ reboot
    ```
    sudo pacman -S --needed pipewire wireplumber pipewire-pulse pipewire-alsa pipewire-jack 
    ```
-
    `pipewire`是由redhat主导开发的现代音视频服务
 
    `wireplumber`会智能管理pipewire
@@ -417,19 +590,106 @@ reboot
    sudo pacman -S pavucontrol
    ```
 
-## 性能模式切换工具 power-profiles-daemon
+## 屏幕分享
 
-性能模式切换，有三个档位，performance性能、balance平衡、powersave节电。一般平衡档位就够用了，也不需要调节风扇什么的。
+录屏推荐使用obs或者kooha，推荐使用flatpak版本。想要最好的录屏效果可以了解一下wf-recorder。
 
-```
-sudo pacman -S power-profiles-daemon
-```
+niri通过gnome的xdg桌面门户进行屏幕分享，我们已经安装了，为了不和其他桌面门户产生冲突，可以在配置文件里设置自动启动
 
 ```
-sudo systemctl enable --now power-profiles-daemon 
+spawn-sh-at-startup "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=niri & /usr/lib/xdg-desktop-portal-gnome"
+```
+做两件事，通过`WAYLAND_DISPLAY`和`XDG_CURRENT_DESKTOP=niri`这两个变量让dbus和systemd知道我的当前wayland会话是哪个，桌面环境是什么。然后确保启动gnome的桌面门户提供屏幕分享功能。
+
+设置完之后重启电脑。
+
+- PS：如果在某些软件屏幕分享出现异常可以试试hyprland的桌面门户
+
+    编辑`~/.config/xdg-desktop-portal/niri-portals.conf`写入：
+
+    ```
+    org.freedesktop.impl.portal.Screencast=hyprland
+    org.freedesktop.impl.portal.RemoteDesktop=hyprland
+    ```
+    然后把配置文件里启动的gnome桌面门户换成hyprland
+
+## 软件商城
+
+```
+sudo pacman -S flatpak gnome-software
 ```
 
-这个易用而且足够，不建议使用tlp或者auto-cpufreq，功耗上不会有明显区别。如果想折腾的话可以看[附录-tlp相关](附录#tlp相关)。
+- 更换国内源（这里举例的是上交大的源）
+
+```
+sudo flatpak remote-modify flathub --url=https://mirror.sjtu.edu.cn/flathub
+```
+需要重启电脑
+
+## alt+tab切换窗口
+
+用到niriswitcher
+
+```
+yay -S niriswitcher
+```
+现在启动
+```
+niriswitcher & disown
+```
+自动启动
+```
+spawn-at-startup "niriswitcher"
+```
+快捷键
+```
+Alt+Tab repeat=false {spawn "niriswitcherctl" "show" "--window";}
+```
+niriswitcher官方文档给的快捷键是把命令拆分开的，这样不会启动一个shell运行命令，而是直接用niri运行如果像放一起可以用`spawn-sh "niriswitcherctl show --window"`，或者用`spawn "sh" "-c" "niriswitcherctl show --window"`
+
+## 壁纸切换
+
+    使用swww和waypaper。
+
+1. 安装
+
+    ```
+    sudo pacman -S yay
+    ```
+
+    ```
+    yay -S swww waypaper
+    ```
+
+2. 打开waypaper切换壁纸
+
+3. 设置swww-daemon自动启动
+
+    ```
+    spawn-at-startup "swww-daemon"
+    ```
+
+4. 设置快捷键
+
+    ```
+    Mod+Alt+W {spawn "waypaper";}
+    ```
+5. 设置窗口规则
+
+    打开waypaper窗口，运行：
+    ```
+    niri msg pick-window
+    ```
+    选择waypaper窗口获取窗口信息，然后在niri的配置我呢见里面设置窗口规则
+
+    ```
+    window-rule {
+
+        match app-id="waypaper"
+
+        open-floating true
+    }
+    ```
 
 ## 面板（任务栏）
 
@@ -473,7 +733,7 @@ sudo systemctl enable --now power-profiles-daemon
    找到快捷键的部分，新增以下内容
 
    ```
-    Mod+F12 {spawn-sh "pkill waybar || true && waybar & disown";}
+    Mod+F12 {spawn-sh "pkill waybar || true && waybar";}
    ```
 
    `Mod+F12`设置具体的快捷键为Mod+F12
@@ -492,19 +752,6 @@ sudo systemctl enable --now power-profiles-daemon
 
    所以这段命令的意思是：尝试`pkill waybar`杀死waybar进程，成功则运行`waybar`开启waybar，失败（waybar尚未启动的情况下pkill会运行失败）则运行`true`发送成功信号触发`waybar`命令开启waybar。
 
-## 蓝牙
-
-[ArchWiki-Bluetooth](https://wiki.archlinux.org/title/Bluetooth)
-
-```
-sudo pacman -S --needed bluez blueman
-```
-
-```
-sudo systemctl enable --now bluetooth
-```
-
-`blueman-manager`启动gui。
 
 - 可选：面板里的蓝牙组件
 
@@ -549,6 +796,7 @@ nm-applet & disown
 ```
 sudo pacman -S brightnessctl
 ```
+
 ## 可选：自动登录
 
 [ArchWiki-getty](https://wiki.archlinux.org/title/Getty)
