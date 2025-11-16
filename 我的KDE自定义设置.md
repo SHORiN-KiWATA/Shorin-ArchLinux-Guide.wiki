@@ -55,7 +55,7 @@ sudo pacman -S kdeconnect
 
 - 应用程序
 
-  kruner: meta+Z
+  KRuner: meta+Z
 
   浏览器： meta+B
 
