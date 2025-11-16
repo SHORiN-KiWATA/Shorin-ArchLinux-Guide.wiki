@@ -34,6 +34,19 @@ Niri的一切都是围绕scrolling layoutg滚动布局设计的。niri有三大�
 
     5. xwayland缩放问题。
 
+## 可选：更换shell为fish
+
+[FishShell](https://fishshell.com/)
+
+由于会频繁用到命令行，有一个便利的shell会方便很多
+
+```
+sudo pacman -S fish
+```
+
+运行`fish`命令即可打开fish。如果想在打开终端的时候自动进入fish的话可以设置类似`kitty -e fish` `ghostty -e fish`这样的快捷键.
+
+
 ##  安装
 
 [Niri-Getting-Started](https://yalter.github.io/niri/Getting-Started.html)
@@ -41,18 +54,22 @@ Niri的一切都是围绕scrolling layoutg滚动布局设计的。niri有三大�
 1. 安装
 
     ```
-    sudo pacman -S niri fuzzel alacritty（自己喜欢的终端仿真器）  
+    sudo pacman -S niri xwayland-satellite xdg-desktop-portal-gnome fuzzel alacritty（自己喜欢的终端仿真器）firefox   
     ```
 
-    出现选项选择`xdg-desktop-portal-gnome`
+    出现选项选择``
 
     `niri`本体
 
-    `fuzzel`niri默认的程序启动器
+    `xwayland-satellite`提供xwayland功能
 
-    `xdg-desktop-portal-gtk` `xdg-desktop-portal-gnome`niri推荐使用的portal，提供文件选择等功能，gnome的portal提供屏幕分享功能
+    `xdg-desktop-portal-gnome`是niri推荐使用的桌面门户，提供文件选择、屏幕分享等功能
 
-    `alacitty`niri默认的终端仿真器，如果你需要别的可以按需安装
+    `fuzzel`是niri默认的程序启动器
+
+    `alacitty`是niri默认的终端仿真器
+
+    `firefox`是linux上最好的浏览器
 
 2. 第一次运行（此时会生成配置文件）
 
@@ -68,9 +85,15 @@ Niri的一切都是围绕scrolling layoutg滚动布局设计的。niri有三大�
 
     `/`键，搜索``terminal``；
 
-    修改`Mod+T hotkey-overlay-title="Open a Terminal: alacritty" { spawn "alacritty"; }`里的`alacritty`即可。
+    找到：
+    ```
+    Mod+T hotkey-overlay-title="Open a Terminal: alacritty" { spawn "alacritty"; }
+    ```
 
-    `hotkey-overlay-title="Open a Terminal: alacritty"`配置的这一部分是在设置super+shift+/打开的界面里的显示内容。
+    `hotkey-overlay-title="Open a Terminal: alacritty"`是在设置super+shift+/打开的界面里的显示内容。
+
+    把`spawn "alacritty"`改成`spawn "kitty" "-e" "fish"`
+
 
 4. 基础使用方法
 
@@ -84,52 +107,6 @@ Niri的一切都是围绕scrolling layoutg滚动布局设计的。niri有三大�
     
     知道这些就可以开始使用niri啦。
 
-## 可选：更换shell为fish
-
-[FishShell](https://fishshell.com/)
-
-由于会频繁用到命令行，有一个便利的shell会方便很多
-
-```
-sudo pacman -S fish
-```
-
-运行`fish`命令即可打开fish。如果想在打开终端的时候自动进入fish的话可以设置类似`kitty -e fish` `ghostty -e fish`这样的快捷键.
-
-
-## 生成home目录下的目录
-
-[Archwiki-XDG-user-directories](https://wiki.archlinux.org/title/XDG_user_directories)
-
-```
-sudo pacman -S xdg-user-dirs
-```
-```
-xdg-user-dirs-update
-```
-
-## 修改系统语言为中文
-
-利用配置文件提供的环境变量功能设置系统语言。设置时一定要让LANG为英文，否则中文输入法会出现异常，然后通过LC_MESSAGES变量设置界面为中文。
-
-```
-environment {
-    LC_MESSAGES "zh_CN.UTF-8"
-}
-```
-- 如果是archinstall安装，需要进行如下操作：
-
-  1. ```
-     sudo vim /etc/locale.gen 
-     ```
-
-  2. 左斜杠键搜索，取消`zh_CN.UTF-8`的注释
-
-  3. ```
-     sudo locale-gen
-     ```
-
-  4. 登出
 ## 显示器配置
 
 [niri_wiki_outputs](https://github.com/YaLTeR/niri/wiki/Configuration:-Outputs)
@@ -201,7 +178,6 @@ environment {
    	position x=1925 y=0
    }
    ```
-
 ## 关闭鼠标加速
 
 [niri_wiki_input](https://github.com/YaLTeR/niri/wiki/Configuration:-Input)
@@ -227,15 +203,11 @@ mouse {
 
 1. 安装
     ```
-    sudo pacman -S mako xwayland-satellite polkit-gnome gnome-keyring
+    sudo pacman -S mako polkit-gnome 
     ```
     `mako`精简好用的通知服务
 
-    `xwayland-satellite`提供xwayland支持
-
     `polkit-gnome`软件会通过这个软件询问权限，没有的话就无法启动那些需要权限的软件
-
-    `gnome-keyring`保存密码。比如smb分享的密码之类的。第一次保存密码会询问要不要给`gnome-keyring`设置密码，可以空着。
 
 2. 设置重要程序随着niri启动
 
@@ -253,8 +225,6 @@ mouse {
 
 3. 现在启动
    
-    可以使用`disown`命令从终端解绑程序
-
     ```
     /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 & disown 
     ```
@@ -262,57 +232,56 @@ mouse {
     ```
     mako & disown 
     ```
-    `&`代表在终端后台运行，这样就可以运行其他命令了。
+    `&`代表在终端后台运行，这样就可以运行其他命令了。`disown`命令从终端解绑程序
+    
+## 修改系统语言为中文
 
-## 可选：自动登录
+利用配置文件提供的环境变量功能设置系统语言。设置时一定要让LANG为英文，否则中文输入法会出现异常，然后通过LC_MESSAGES变量设置界面为中文。
 
-[ArchWiki-getty](https://wiki.archlinux.org/title/Getty)
+```
+environment {
+    LC_MESSAGES "zh_CN.UTF-8"
+}
+```
+- 如果是archinstall安装，需要进行如下操作：
 
-- 自动登录tty
+  1. ```
+     sudo vim /etc/locale.gen 
+     ```
 
-  ```
-  suod mkdir -p /etc/systemd/system/getty@tty1.service.d/
-  ```
+  2. 左斜杠键搜索，取消`zh_CN.UTF-8`的注释
 
-  ```
-  sudo vim /etc/systemd/system/getty@tty1.service.d/autologin.conf
-  ```
+  3. ```
+     sudo locale-gen
+     ```
 
-  ```
-  [Service]
-  ExecStart= 
-  ExecStart=-/sbin/agetty --noreset --noclear --autologin shorin - ${TERM}
-  ```
+  4. 登出
 
-  `shorin`改成要自动登录的账户的用户名
+## 安装中文输入法
 
-- 自动启动niri
+1. 安装
+    
+    看中文输入法一节：[中文输入法](中文输入法)
 
-  [Autostarting Niri without a DM     ](https://www.reddit.com/r/niri/comments/1kdgc08/autostarting_niri_without_a_dm/)
+2. 设置环境变量
 
-  ```
-  mkdir -p ~/.config/systemd/user
-  ```
+    在environment里面写入`XMODIFIERS "@im=fcitx"`即可
 
-  ```
-  vim ~/.config/systemd/user/niri-autostart.service
-  ```
 
-  ```
-  [Service]
-  ExecStart=/usr/bin/niri-session
-  
-  [Install]
-  WantedBy=default.target
-  ```
+## 配置图形化文档管理器
 
-  ```
-  systemctl --user enable niri-autostart.service
-  ```
+安装`xdg-desktop-portal-gnome`会默认把`nautilus`装上，这是gnome的文档管理器。使用这条命令补全nautilus的功能。
 
-- 重启电脑
+```
+sudo pacman -S gvfs-smb nautilus-open-any-terminal file-roller gnome-keyring
+```
+`gvfs-smb` 检查可挂载的外部设备，访问smb分享等功能
 
-## GUI文档管理器
+`file-roller` 提供压缩解压缩功能
+
+`gnome-keyring`提供密码保存功能。第一次保存密码会让你设置keyring的密码，可以空着。
+
+### thunar
 
 [Xfce4-Projects](https://www.xfce.org/projects)
 
@@ -320,10 +289,10 @@ mouse {
 
 
 ```
-sudo pacman -S thunar tumbler ffmpegthumbnailer poppler-glib gvfs-smb file-roller thunar-archive-plugin gnome-keyring
+sudo pacman -S --needed xdg-dekstop-portal-gtk thunar tumbler ffmpegthumbnailer poppler-glib gvfs-smb file-roller thunar-archive-plugin gnome-keyring
 ```
 
-出选项的话选`pipewire-jack`
+`xdg-dekstop-portal-gtk`是gtk的xdg桌面门户
 
 `tumbler`提供图片预览功能
 
@@ -333,19 +302,23 @@ sudo pacman -S thunar tumbler ffmpegthumbnailer poppler-glib gvfs-smb file-rolle
 
 `gvfs-smb` 检查可挂载的外部设备，访问smb分享等功能
 
- `file-roller` 提供压缩解压缩功能
+`file-roller` 提供压缩解压缩功能
 
- `thunar-archive-plugin`在thunar的右键菜单添加压缩解压缩选项
+`thunar-archive-plugin`在thunar的右键菜单添加压缩解压缩选项
 
- `gnome-keyring`提供密码保存功能。第一次保存密码会让你设置keyring的密码，可以空着。
+`gnome-keyring`提供密码保存功能。第一次保存密码会让你设置keyring的密码，可以空着。
+
+- 清理没什么用的侧边栏书签
+
+    在侧边栏的空白处右键即可设置显示哪些东西
 
 
-- 设置快捷键
+### 设置快捷键
 
     ```
     vim ~/.config/niri/config.kdl
     ```
-    搜索`FilesManager`，把dolphin（如果没记错的话默认是这个）改成nautilus或者thunar，也可以都设置。
+    搜索`bind`，在合适的
 
     ```
     Mod+E hotkey-overlay-title="Open a FilesManager: thunar" { spawn "thunar"; }
@@ -353,10 +326,6 @@ sudo pacman -S thunar tumbler ffmpegthumbnailer poppler-glib gvfs-smb file-rolle
     ```
     Mod+Alt+E { spawn "nautilus"; }
     ```
-
-- 清理没什么用的侧边栏书签
-
-    在侧边栏的空白处右键即可设置显示哪些东西
 
 ### 更改默认终端为kitty
 
@@ -580,6 +549,53 @@ nm-applet & disown
 ```
 sudo pacman -S brightnessctl
 ```
+## 可选：自动登录
+
+[ArchWiki-getty](https://wiki.archlinux.org/title/Getty)
+
+- 自动登录tty
+
+  ```
+  suod mkdir -p /etc/systemd/system/getty@tty1.service.d/
+  ```
+
+  ```
+  sudo vim /etc/systemd/system/getty@tty1.service.d/autologin.conf
+  ```
+
+  ```
+  [Service]
+  ExecStart= 
+  ExecStart=-/sbin/agetty --noreset --noclear --autologin shorin - ${TERM}
+  ```
+
+  `shorin`改成要自动登录的账户的用户名
+
+- 自动启动niri
+
+  [Autostarting Niri without a DM     ](https://www.reddit.com/r/niri/comments/1kdgc08/autostarting_niri_without_a_dm/)
+
+  ```
+  mkdir -p ~/.config/systemd/user
+  ```
+
+  ```
+  vim ~/.config/systemd/user/niri-autostart.service
+  ```
+
+  ```
+  [Service]
+  ExecStart=/usr/bin/niri-session
+  
+  [Install]
+  WantedBy=default.target
+  ```
+
+  ```
+  systemctl --user enable niri-autostart.service
+  ```
+
+- 重启电脑
 
 ### 基础的安装就此结束。接下来你可以按照自己的需求决定安装什么软件。当然，你也可以选择参考我的。为了防止安装出现问题，建议先配置快照
 
