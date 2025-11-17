@@ -292,19 +292,46 @@ sudo pacman -S gvfs-smb nautilus-open-any-terminal file-roller gnome-keyring
 ```
 `gvfs-smb` 检查可挂载的外部设备，访问smb分享等功能
 
+`nautilus-open-any-terminal` 右键从此处打开终端
+
 `file-roller` 提供压缩解压缩功能
 
 `gnome-keyring`提供密码保存功能。第一次保存密码会让你设置keyring的密码，可以空着。
 
-### 更改默认终端为kitty
+-  更改默认终端为kitty
 
-[set kitty as default terminal in Thunar  ](https://www.reddit.com/r/xfce/comments/uhii90/set_kitty_as_default_terminal_in_thunar/)
+    [set kitty as default terminal in Thunar  ](https://www.reddit.com/r/xfce/comments/uhii90/set_kitty_as_default_terminal_in_thunar/)
 
-thunar和nautilus都默认使用gnome-terminal，通过链接把kitty伪装成gnome-terminal。
+    thunar和nautilus都默认使用gnome-terminal，通过链接把kitty伪装成gnome-terminal。
 
-```
-sudo ln -s /usr/bin/kitty /usr/bin/gnome-terminal
-```
+    ```
+    sudo ln -s /usr/bin/kitty /usr/bin/gnome-terminal
+    ```
+
+    从nautilus右键打开kiity是bash，这里介绍另一种打开kitty就是fish的方法:
+
+    可以修改kitty的配置文件设置kitty的shell为fish
+
+    ```
+    vim ~/.config/kitty/kitty.conf
+    ```
+    ```
+    shell /usr/bin/fish
+    ```
+    美化kitty的部分在这里：[kitty美化](终端美化#Kitty美化)
+
+
+- 设置快捷键
+
+    ```
+    vim ~/.config/niri/config.kdl
+    ```
+
+    搜索bind
+
+    ```
+    Mod+E { spawn "nautilus";}
+    ```
 
 ### thunar
 
@@ -342,41 +369,39 @@ sudo pacman -S --needed xdg-dekstop-portal-gtk thunar tumbler ffmpegthumbnailer 
 
     点击左上角编辑 > 配置自定义动作 > 选中open in terminal here > 点击小齿轮 > 命令改成`kitty -e fish`
 
-
-### 设置快捷键
-
-    ```
-    vim ~/.config/niri/config.kdl
-    ```
-    搜索`bind`，在合适的
+- 配置门户
 
     ```
-    Mod+E hotkey-overlay-title="Open a FilesManager: thunar" { spawn "thunar"; }
+    mkdir -p ~/.config/xdg-desktop-portal/
+    vim ~/.config/xdg-desktop-portal/niri-portals.conf
     ```
     ```
-    Mod+Alt+E { spawn "nautilus"; }
+    [preferred]
+    default=gnome;gtk;
+    org.freedesktop.impl.portal.FileChooser=gtk
     ```
 
 ## 锁屏
 
-    使用swaylock
+```
+sudo pacman -S swaylock-effects
+```
 
-    ```
-    sudo pacman -S swaylock-effects
-    ```
-    ```
-    mkdir -p ~/.config/swaylock
-    vim ~/.config/swaylock/config
-    ```
-    ```
-    screenshots                       
-    clock
-    indicator
-    indicator-radius=200
-    indicator-thickness=15
-    effect-blur=10x5
-    ```
-    niri里设置了一个Mod+Alt+L锁屏的快捷键，可以自行修改
+```
+mkdir -p ~/.config/swaylock
+vim ~/.config/swaylock/config
+```
+
+```
+screenshots                       
+clock
+indicator
+indicator-radius=200
+indicator-thickness=15
+effect-blur=10x5
+```
+
+niri里设置了一个Mod+Alt+L锁屏的快捷键，可以自行修改
 
 ## 自动熄屏锁屏休眠
 
@@ -392,8 +417,8 @@ sudo pacman -S --needed xdg-dekstop-portal-gtk thunar tumbler ffmpegthumbnailer 
     虽然niri的wiki说可以使用systemd，但是为了方便移植，我使用脚本
 
     ```
-    mkdir -p ~/.config/swayidle
-    vim ~/.config/swayidle/swayidle.sh
+    mkdir -p ~/.config/niri/scripts
+    vim ~/.config/niri/scripts/swayidle.sh
     ```
     ```
     #!/usr/bin/env bash
@@ -407,7 +432,7 @@ sudo pacman -S --needed xdg-dekstop-portal-gtk thunar tumbler ffmpegthumbnailer 
     ```
     添加可执行权限
     ```
-    chmod +x ~/.config/swayidle/swayidle.sh
+    chmod +x ~/.config/niri/scripts/swayidle.sh
     ```
     设置自动启动
     ```
@@ -452,6 +477,10 @@ sudo systemctl enable --now power-profiles-daemon
 1. 安装
 
     ```
+    sudo pacman -S yay
+    ```
+
+    ```
     yay -S wl-clipboard clipse-bin clipse-gui
     ```
 
@@ -479,7 +508,9 @@ sudo systemctl enable --now power-profiles-daemon
     ```
     点选clipse-gui的窗口获取窗口信息，主要使用title或者app-id
 
-    然后编辑niri的配置文件搜索`window-rule`，在合适的位置自己写一个窗口规则的代码块
+    然后编辑niri的配置文件搜索`window-rule`，在合适的位置自己写一个窗口规则的代码块。
+
+    或者搜`open-floating`，niri的默认配置里有一个window-rule代码块是这个规则。
 
     ```
     window-rule {
@@ -497,14 +528,21 @@ niri自带了截图功能，在配置文件搜索screenshot可以找到键位，
 
 ### 编辑截图
 
-    satty很好用，想要轻量化可以使用swappy
+satty很好用，想要轻量化可以使用swappy
+
+```
+sudo pacman -S satty
+```
+niri截图的命令行工具暂时不支持把图片的数据传给别的软件，但截图数据会自动保存到剪贴板，我们可以从剪贴板获取图片数据，需要使用脚本。
+
+1. 创建一个脚本
+
+    比如`edit-screenshot.sh`
 
     ```
-    sudo pacman -S satty
+    vim ~/.config/niri/scripts/edit-screenshot.sh
     ```
-- 使用niri自带截图的话
-
-    niri截图的命令行工具暂时不支持把图片的数据传给别的软件，但截图数据会自动保存到剪贴板，我们可以从剪贴板获取图片数据，需要使用脚本。
+2. 编辑脚本
 
     - 简单命令
 
@@ -516,7 +554,7 @@ niri自带了截图功能，在配置文件搜索screenshot可以找到键位，
     - 脚本
 
         上面那个办法的缺点是必须在sleep的期间完成截图，我们可以在开启niri截图后循环检测剪贴板变化解决这个
-
+        
         ```
         #!/usr/bin/env bash
 
@@ -535,23 +573,17 @@ niri自带了截图功能，在配置文件搜索screenshot可以找到键位，
         wl-paste | satty -f -
         ```
 
-- 使用grim+slurp的话
-
-    slurp在开启的时候会取消所有窗口的聚焦，所以无法截图到那些丢失聚焦就关闭的窗口，但总体是足够满足需求的。
+3. 设置可执行权限
 
     ```
-    sudo pacman -S grim slurp
+    chmod +x ~/.config/niri/scripts/edit-screenshot.sh
     ```
 
-    ```
-    grim -g "$(slurp)" - | satty -f -
-    ```
+4. 设置快捷键
 
-把命令保存为脚本，比如`edit-screenshot.sh`，右键属性设置可执行权限，建议存放在`~/.config/niri/scripts`目录。然后在niri的配置里设置快捷键启动脚本。
-
-```
-Mod+Shift+S {spawn "~/.config/niri/scripts/edit-screenshot.sh";}
-```
+    ```
+    Mod+Shift+S {spawn "~/.config/niri/scripts/edit-screenshot.sh";}
+    ```
 
 ## 音视频固件和服务
 
@@ -630,32 +662,43 @@ sudo flatpak remote-modify flathub --url=https://mirror.sjtu.edu.cn/flathub
 
 用到niriswitcher
 
-```
-yay -S niriswitcher
-```
-现在启动
-```
-niriswitcher & disown
-```
-自动启动
-```
-spawn-at-startup "niriswitcher"
-```
-快捷键
-```
-Alt+Tab repeat=false {spawn "niriswitcherctl" "show" "--window";}
-```
-niriswitcher官方文档给的快捷键是把命令拆分开的，这样不会启动一个shell运行命令，而是直接用niri运行如果像放一起可以用`spawn-sh "niriswitcherctl show --window"`，或者用`spawn "sh" "-c" "niriswitcherctl show --window"`
+1. 安装
+    ```
+    yay -S niriswitcher
+    ```
+    现在启动
+    ```
+    niriswitcher & disown
+    ```
+2. 自动启动
+    ```
+    spawn-at-startup "niriswitcher"
+    ```
+3. 快捷键
+    ```
+    Alt+Tab repeat=false {spawn "niriswitcherctl" "show" "--window";}
+    ```
+    niriswitcher官方文档给的快捷键是把命令拆分开的，这样不会启动一个shell运行命令，而是直接用niri运行如果像放一起可以用`spawn-sh "niriswitcherctl show --window"`，或者用`spawn "sh" "-c" "niriswitcherctl show --window"`
+4. 编辑niri的配置文件
+    ```
+    mkdir -p ~/.config/niriswitcher
+    vim ~/.config/niriswitcher/config.toml
+    ```
+    设置只显示当前显示器
+    ```
+    current_output_only = true
+    ```
+5. 现在启动
+
+    ```
+    niriswitcher & disown
+    ```
 
 ## 壁纸切换
 
     使用swww和waypaper。
 
 1. 安装
-
-    ```
-    sudo pacman -S yay
-    ```
 
     ```
     yay -S swww waypaper
@@ -674,6 +717,7 @@ niriswitcher官方文档给的快捷键是把命令拆分开的，这样不会�
     ```
     Mod+Alt+W {spawn "waypaper";}
     ```
+
 5. 设置窗口规则
 
     打开waypaper窗口，运行：
@@ -789,9 +833,9 @@ niriswitcher官方文档给的快捷键是把命令拆分开的，这样不会�
 
     如果追求精简的话可以不安装这个组件，用`nmtui`命令启动TUI进行网络连接就行了。甚至可以不装networkmanager，在这方面有需求的话可以看[archwiki的networkconfiguration页面](https://wiki.archlinux.org/title/Network_configuration)
 
-### 使用我的waybar配置
+### 使用我的配置
 
-    我直播的时候配置里一个类似win11布局的waybar，可以基于壁纸自动更改颜色，有兴趣的可以使用。
+我直播的时候配置里一个类似win11布局的waybar，可以基于壁纸自动更改颜色，有兴趣的可以使用。
 
 1. 安装依赖
 
@@ -802,6 +846,12 @@ niriswitcher官方文档给的快捷键是把命令拆分开的，这样不会�
          
          [我的GNOME自定义设置#调节外接屏幕亮度](我的GNOME自定义设置#调节外接屏幕亮度)
 
+        需要添加组然后重启
+
+        ```
+        sudo gpasswd -a $USER i2c
+        reboot
+        ```
 2. 下载我的仓库
 
     ```
@@ -858,6 +908,25 @@ niriswitcher官方文档给的快捷键是把命令拆分开的，这样不会�
     post_command = matugen image $wallpaper
     ```
 6. 使用wayppaer切换壁纸
+
+
+## niri配置文件修改
+
+    搜索`geometry-corner-radius`，会搜到一个被注释掉的window-rule，这是niri默认配置配置文件自带的全局生效的窗口规则。删除前面的`/-`取消注释：
+
+    ```
+    window-rule {
+        //圆角
+        geometry-corner-radius 100
+        //剪掉圆角外的窗口内容
+        clip-to-geometry true
+        //透明度
+        opacity 0.99
+        //禁止边框画到窗口后面
+        draw-border-with-background false
+    }
+    ```
+    设置focus-ring可以调整窗口的边框。
 
 ## 可选：自动登录
 
