@@ -350,7 +350,7 @@ sudo pacman -S ffmpegthumbnailer gvfs-smb nautilus-open-any-terminal file-roller
 
 [Xfce4-Projects](https://www.xfce.org/projects)
 
-`xdg-desktop-portal-gnome`默认会安装nautilus，但是兼容性可能有些问题（已知可能出现无法重命名的bug），所以装一个适合`xdg-desktop-poratal-gtk`的thunar备用。thunar功能强大且内存占用仅50MB，推荐。
+`xdg-desktop-portal-gnome`默认会安装nautilus，但是兼容性可能有些问题（已知可能出现无法重命名的bug），所以装一个适合`xdg-desktop-portal-gtk`的thunar备用。thunar功能强大且内存占用仅50MB，推荐。
 
 ```
 sudo pacman -S --needed xdg-dekstop-portal-gtk thunar tumbler ffmpegthumbnailer poppler-glib gvfs-smb file-roller thunar-archive-plugin gnome-keyring
