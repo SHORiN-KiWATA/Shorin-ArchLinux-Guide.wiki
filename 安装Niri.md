@@ -288,8 +288,11 @@ environment {
 安装`xdg-desktop-portal-gnome`会默认把`nautilus`装上，这是gnome的文档管理器。使用这条命令补全nautilus的功能。
 
 ```
-sudo pacman -S gvfs-smb nautilus-open-any-terminal file-roller gnome-keyring
+sudo pacman -S ffmpegthumbnailer gvfs-smb nautilus-open-any-terminal file-roller gnome-keyring gst-plugins-base gst-plugins-good gst-libav
 ```
+
+`ffmpegthumbnailer`视频预览
+
 `gvfs-smb` 检查可挂载的外部设备，访问smb分享等功能
 
 `nautilus-open-any-terminal` 右键从此处打开终端
@@ -297,6 +300,16 @@ sudo pacman -S gvfs-smb nautilus-open-any-terminal file-roller gnome-keyring
 `file-roller` 提供压缩解压缩功能
 
 `gnome-keyring`提供密码保存功能。第一次保存密码会让你设置keyring的密码，可以空着。
+
+`gst-plugins-base gst-plugins-good gst-libav`这些让你可以预览视频信息
+
+可选：
+
+`nautilus-image-converter`右键方便调整图片大小或者旋转
+
+`libheif webp-pixbuf-loader libopenraw gst-plugins-bad gst-plugins-ugly`提供更多视频、图片格式支持
+
+`gnome-font-viewer`字体缩略图
 
 -  更改默认终端为kitty
 
@@ -358,6 +371,8 @@ sudo pacman -S --needed xdg-dekstop-portal-gtk thunar tumbler ffmpegthumbnailer 
 `thunar-archive-plugin`在thunar的右键菜单添加压缩解压缩选项
 
 `gnome-keyring`提供密码保存功能。第一次保存密码会让你设置keyring的密码，可以空着。
+
+远程服务器上的图片的缩略图预览功能需要在首选项里手动开启。
 
 - 清理没什么用的侧边栏书签
 
