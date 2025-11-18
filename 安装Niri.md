@@ -468,7 +468,7 @@ niri默认使用swaylock
     ```
 
     ```
-    screenshots                       
+    screenshots
     clock
     indicator
     indicator-radius=200
