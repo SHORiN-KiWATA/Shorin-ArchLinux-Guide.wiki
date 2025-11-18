@@ -618,6 +618,23 @@ hyprland的部分使用了gradia，这里玩点别的。试试satty，想要轻�
 ```
 sudo pacman -S satty
 ```
+- 设置截图命令为wl-copy
+
+    需要编辑satty的配置文件
+
+    ```
+    mkdir -p ~/.config/satty
+    vim ~/.config/satty/config.toml
+    ```
+    
+    ```
+    [general]
+    copy-command = "wl-copy"
+    focus-toggles-toobars= true
+    actions-on-right-click = ["save-to-clipboard"]
+    ```
+
+
 niri截图的命令行工具暂时不支持把图片的数据传给别的软件，但截图数据会自动保存到剪贴板，我们可以从剪贴板获取图片数据，需要使用脚本。
 
 1. 创建一个脚本
