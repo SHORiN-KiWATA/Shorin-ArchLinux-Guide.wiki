@@ -5,7 +5,7 @@
 
 Niri官方repo的demo视频用几分钟简单地演示了Niri的特性，绝对值得一看：[Niri演示视频](https://github.com/YaLTeR/niri)
 
-Niri的一切都是围绕scrolling layoutg滚动布局设计的。niri有三大特点：
+Niri的一切都是围绕scrolling layout滚动布局设计的。niri有三大特点：
 
 1. 无限卷轴式平铺
 
@@ -17,21 +17,25 @@ Niri的一切都是围绕scrolling layoutg滚动布局设计的。niri有三大�
 
 3. 动态工作区数量增减
 
-4. 围绕上述三者进行的细节设计
+4. column合并
+
+    可以将窗口合并到同一列，甚至可以开启标签页，这让niri可以同时做到mater布局、网格布局和标签页布局。
+
+5. 其他细节设计
+
+    比如overview、快捷键教程、舒适的默认配置等等。
 
 这些结合起来组成了极其舒适的桌面体验。
 
 - niri的“致命”问题
 
-    1. fcitx5导致gtk应用无法弹出窗口。比如nautilus的“重命名”、easyeffects的“添加效果”。
+    1. fcitx5导致gtk应用无法弹出窗口。比如nautilus的“重命名”、easyeffects的“添加效果”。解决方法是设置一个快捷键开关输入法
 
-    2. 微信右键菜单异常。单屏情况下会显示在左上角，需要按住鼠标移动过去才能使用，多屏情况下压根不显示右键菜单。
+    2. 微信右键菜单异常。单屏情况下会显示在左上角，需要按住鼠标移动过去才能使用，多屏情况下压根不显示右键菜单。解决办法是用虚拟机跑微信。
 
-    3. 微信弹出窗口异常。搜索、打字时弹出的表情包选择等窗口打开后会闪退。可以通过禁用自动聚焦解决闪退问题，但是位置依旧错误。
+    3. 微信弹出窗口异常。搜索、打字时弹出的表情包选择等窗口打开后会闪退。解决办法是禁用自动聚焦，但是位置依旧错误。
 
-    4. steam菜单异常。包括不限于位置错误、无法显示、点击无反应等异常。
-
-    5. xwayland缩放问题。
+    4. steam无法输入中文。这个bug原先是steam菜单错位，他们修复了菜单错位的问题，但是出现了无法输入中文的新问题。解决办法是复制粘贴或者用英文。
 
 ## 可选：更换shell为fish
 
@@ -82,7 +86,9 @@ sudo pacman -S fish
     vim ~/.config/niri/config.kdl
     ```
 
-    `/`键，搜索``terminal``；
+    PS：没有特指的话后文所有“编辑配置文件”指的都是这个文件。
+
+    `/`键，搜索`alacritty`；
 
     找到：
     ```
@@ -93,6 +99,21 @@ sudo pacman -S fish
 
     把`spawn "alacritty"`改成`spawn "kitty" "-e" "fish"`
 
+    - 关于niri设置自定义快捷键
+
+        在niri配置文件里自己新增的快捷键会自动添加进快捷键教程
+
+        当按下快捷键运行的命令有多个部分时，有两种写法，一种是`spawn`，以空格为界，把命令分段写在多个引号里。
+
+        ```
+        spawn "kitty" "-e" "fish"
+        ```
+        另一种是`spawn-sh`，命令不用分段，直接写在一个引号里
+
+        ```
+        spawn-sh "kitty -e fish"
+        ```
+        这种写法会略高一点（但是方便）
 
 4. 基础使用方法
 
@@ -148,7 +169,7 @@ sudo pacman -S fish
 
 2. 配置文件内修改``output{}``
 
-   在``output{}``的示例配置下面自己写一个
+   做斜杠搜索`output`在``output{}``的示例配置下面自己写一个
 
    ```rust
    output "eDP-1"{
@@ -168,15 +189,16 @@ sudo pacman -S fish
    }
    ```
 
-   有多个显示器的话就再写一个``output{}``，需要计算一下位置。我的eDP-1显示器位置是``x=0 y=0``在最左上角，我想把DP-1显示器放在它的右边，那就要更改``x=0``的值。eDP-1是2560x1440分辨率，1.33缩放，那横向就是2560/1.33=1924.81203008，约等于1925。那我DP-1的位置就是``x=1925 y=0``。其他位置也是按照这个方法计算。
+   有多个显示器的话就再写一个``output{}``，需要计算一下位置。我的eDP-1显示器位置是``x=0 y=0``在最左上角，我想把DP-1显示器放在它的右边，那就要更改``x=0``的值。eDP-1是2560x1440分辨率，1.33缩放，那横向就是2560/1.33=1924.81203008，约等于1925。那我DP-1的位置就是``x=1925 y=0``。其他位置也是按照这个方法计算。想放在下面就修改y轴的值。想放在左边就给x轴加负号，想放在上面就给y轴加符号。
 
    ```rust
-   output "DP-2"{
+    output "DP-2"{
    	mode "2560x1440@180"
    	scale 1
    	position x=1925 y=0
    }
    ```
+
 ## 关闭鼠标加速
 
 [niri_wiki_input](https://github.com/YaLTeR/niri/wiki/Configuration:-Input)
@@ -255,6 +277,13 @@ environment {
      ```
 
   4. 登出
+
+  PS：`LC_MESSAGES`可能没法让所有的本地化都变成中文，如果你有需要可以用LANG环境变量单独运行那些你想完全改成中文的软件。比如：
+
+    ```
+    LANG=zh_CN.UTF-8 firefox
+    ```
+
 
 ## 安装中文输入法
 
@@ -346,11 +375,13 @@ sudo pacman -S ffmpegthumbnailer gvfs-smb nautilus-open-any-terminal file-roller
     Mod+E { spawn "nautilus";}
     ```
 
+
+
 ### thunar
 
 [Xfce4-Projects](https://www.xfce.org/projects)
 
-`xdg-desktop-portal-gnome`默认会安装nautilus，但是兼容性可能有些问题（已知可能出现无法重命名的bug），所以装一个适合`xdg-desktop-portal-gtk`的thunar备用。thunar功能强大且内存占用仅50MB，推荐。
+如果你不想用nautilus，我推荐使用`xdg-desktop-portal-gtk`的thunar。thunar功能强大且内存占用仅50MB，推荐。
 
 ```
 sudo pacman -S --needed xdg-dekstop-portal-gtk thunar tumbler ffmpegthumbnailer poppler-glib gvfs-smb file-roller thunar-archive-plugin gnome-keyring
@@ -396,27 +427,50 @@ sudo pacman -S --needed xdg-dekstop-portal-gtk thunar tumbler ffmpegthumbnailer 
     org.freedesktop.impl.portal.FileChooser=gtk
     ```
 
+    `default=gnome;gtk;`设置默认portal是gnome，如果gnome不行就fallback到gtk。
+    
+    `org.freedesktop.impl.portal.FileChooser=gtk`设置文件选择器用gtk
+
+    如果你使用的是kde的dolphin，可以把gtk改成kde。
+
 ## 锁屏
 
-```
-sudo pacman -S swaylock-effects
-```
+niri默认使用swaylock
 
-```
-mkdir -p ~/.config/swaylock
-vim ~/.config/swaylock/config
-```
+1. 安装
 
-```
-screenshots                       
-clock
-indicator
-indicator-radius=200
-indicator-thickness=15
-effect-blur=10x5
-```
+    ```
+    sudo pacman -S swaylock-effects
+    ```
 
-niri里设置了一个Mod+Alt+L锁屏的快捷键，可以自行修改
+2. 创建目录并编辑配置文件
+
+    ```
+    mkdir -p ~/.config/swaylock
+    vim ~/.config/swaylock/config
+    ```
+
+    ```
+    screenshots                       
+    clock
+    indicator
+    indicator-radius=200
+    indicator-thickness=15
+    effect-blur=10x5
+    ```
+
+    从上到下分别是：
+
+    ```
+    用桌面当背景
+    显示时钟
+    显示圆环
+    圆环大小
+    圆环粗细
+    背景模糊
+    ```
+
+niri配置文件默认设置了一个Mod+Alt+L锁屏的快捷键，可以搜索swaylock自行修改
 
 ## 自动熄屏锁屏休眠
 
@@ -460,19 +514,21 @@ niri里设置了一个Mod+Alt+L锁屏的快捷键，可以自行修改
 
 [ArchWiki-Bluetooth](https://wiki.archlinux.org/title/Bluetooth)
 
+hyprland的文档我使用了blueman，这里玩点不一样的，使用blueberry
+
 ```
-sudo pacman -S --needed bluez blueman
+sudo pacman -S --needed bluez blueberry
 ```
 
 ```
 sudo systemctl enable --now bluetooth
 ```
 
-`blueman-manager`可以打开图形界面
+`blueberry`可以打开图形界面
 
 ## 性能模式切换工具 power-profiles-daemon
 
-性能模式切换，有三个档位，performance性能、balance平衡、powersave节电。一般平衡档位就够用了，也不需要调节风扇什么的。
+性能模式切换，有三个档位，一般平衡档位就够用了，也不需要调节风扇什么的。后面安装的waybar会提供一个切换性能模式的模块。
 
 ```
 sudo pacman -S power-profiles-daemon
@@ -487,7 +543,7 @@ sudo systemctl enable --now power-profiles-daemon
 
 ## 剪贴板
 
-    hyprland的文档里我使用了copyq，这里换clipse玩玩。需要从aur安装。前面添加了archlinuxcn，可以直接从archlinuxcn安装aur助手。
+hyprland的文档我使用了copyq。这里玩玩clipse。需要从aur下载，前面安装了archlinuxcn，可以从archlinuxcn安装aur助手。
 
 1. 安装
 
@@ -498,6 +554,12 @@ sudo systemctl enable --now power-profiles-daemon
     ```
     yay -S wl-clipboard clipse-bin clipse-gui
     ```
+
+    `wl-clipboard`提供`wl-copy`和`wl-paste`工具
+
+    `clipse-bin`是已经编译好的clipse，-bin是binary代表二进制，如果-git就是源码编译，如果没有后缀就是最新的发行版本
+
+    `clipse-gui`是gui
 
 2. 开启clipse
 
@@ -541,9 +603,11 @@ sudo systemctl enable --now power-profiles-daemon
 
 niri自带了截图功能，在配置文件搜索screenshot可以找到键位，screenshot-path设置壁纸保存的位置和文件名模板。
 
+不仅可以截区域，还可以截取窗口或者全屏，很好用。
+
 ### 编辑截图
 
-satty很好用，想要轻量化可以使用swappy
+hyprland的部分使用了gradia，这里玩点别的。试试satty，想要轻量化可以使用swappy
 
 ```
 sudo pacman -S satty
@@ -648,7 +712,7 @@ spawn-sh-at-startup "dbus-update-activation-environment --systemd WAYLAND_DISPLA
 ```
 做两件事，通过`WAYLAND_DISPLAY`和`XDG_CURRENT_DESKTOP=niri`这两个变量让dbus和systemd知道我的当前wayland会话是哪个，桌面环境是什么。然后确保启动gnome的桌面门户提供屏幕分享功能。
 
-设置完之后重启电脑。
+设置完之后重启电脑。下一段的软件商城也需要重启，可以安装完一起重启。
 
 - PS：如果在某些软件屏幕分享出现异常可以试试hyprland的桌面门户
 
@@ -658,7 +722,7 @@ spawn-sh-at-startup "dbus-update-activation-environment --systemd WAYLAND_DISPLA
     org.freedesktop.impl.portal.Screencast=hyprland
     org.freedesktop.impl.portal.RemoteDesktop=hyprland
     ```
-    然后把配置文件里启动的gnome桌面门户换成hyprland
+    
 
 ## 软件商城
 
@@ -671,6 +735,7 @@ sudo pacman -S flatpak gnome-software
 ```
 sudo flatpak remote-modify flathub --url=https://mirror.sjtu.edu.cn/flathub
 ```
+
 需要重启电脑
 
 ## alt+tab切换窗口
@@ -693,7 +758,6 @@ sudo flatpak remote-modify flathub --url=https://mirror.sjtu.edu.cn/flathub
     ```
     Alt+Tab repeat=false {spawn "niriswitcherctl" "show" "--window";}
     ```
-    niriswitcher官方文档给的快捷键是把命令拆分开的，这样不会启动一个shell运行命令，而是直接用niri运行如果像放一起可以用`spawn-sh "niriswitcherctl show --window"`，或者用`spawn "sh" "-c" "niriswitcherctl show --window"`
 4. 编辑niri的配置文件
     ```
     mkdir -p ~/.config/niriswitcher
@@ -711,7 +775,7 @@ sudo flatpak remote-modify flathub --url=https://mirror.sjtu.edu.cn/flathub
 
 ## 壁纸切换
 
-    使用swww和waypaper。
+    使用swww和waypaper。swww已经更名为awww，所以下个release版本应该会叫awww，但目前任然使用swww。
 
 1. 安装
 
@@ -813,50 +877,83 @@ sudo flatpak remote-modify flathub --url=https://mirror.sjtu.edu.cn/flathub
 
 
 - 可选：面板里的蓝牙组件
+    
+    1. 安装blueman
 
-   1. 设置`blueman-applet`自动启动
+        ```
+        sudo pacman -S blueman
+        ```
 
-      ```
-      vim ~/.config/niri/config.kdl
-      ```
-      ```
-      spawn-at-startup "blueman-applet"
-      ```
+    2. 设置自动启动`blueman-applet`
 
-   2. 现在启动
+        ```
+        vim ~/.config/niri/config.kdl
+        ```
 
-      ```
-      blueman-applet & disown
-      ```
+        ```
+        spawn-at-startup "blueman-applet"
+        ```
+    
+    3. 现在启动
+
+        ```
+        blueman-applet & disown
+        ```
 
 -  可选：网络面板组件
 
     如果使用networkmanager的话，可以安装对应的面板组件
 
-    ```
-    sudo pacman -S network-manager-applet dnsmasq
-    ```
+    1. 安装
+        ```
+        sudo pacman -S network-manager-applet dnsmasq
+        ```
 
-    和蓝牙一样设置`spawn-at-starup `自动启动以及在终端用`disown`现在启动即可
+    2. 自动启动
+        和蓝牙一样设置`spawn-at-starup `自动启动以及在终端用`disown`现在启动即可
 
-    ```
-    spawn-at-startup "nm-applet"
-    ```
-    ```
-    nm-applet & disown
-    ```
+        ```
+        spawn-at-startup "nm-applet"
+        ```
+    3. 现在启动
+        ```
+        nm-applet & disown
+        ```
 
     如果追求精简的话可以不安装这个组件，用`nmtui`命令启动TUI进行网络连接就行了。甚至可以不装networkmanager，在这方面有需求的话可以看[archwiki的networkconfiguration页面](https://wiki.archlinux.org/title/Network_configuration)
 
 ### 使用我的配置
 
-我直播的时候配置里一个类似win11布局的waybar，可以基于壁纸自动更改颜色，有兴趣的可以使用。
+我之前直播重装niri的时候新配置了一个类似win11布局的waybar，可以基于壁纸自动更改颜色，有兴趣的可以使用。
 
 1. 安装依赖
 
     ```
     yay -S --needed waybar-cava-git cava grim slurp swappy wf-recorder hyprpicker waybar-niri-taskbar-git waybar-module-pacman-updates-git ddcutil-service blueberry wlogout
     ```
+
+    `waybar-cava-git cava`前者是cava音频可视化模块，cava是本体
+
+    `grim` 截图工具
+
+    `slurp`选取区域工具
+
+    `swappy`截图编辑工具
+
+    `wf-recorder`录屏工具
+
+    `hyprpicker`提取屏幕颜色
+
+    `waybar-niri-taskbar-git`waybar的niri任务栏模块
+
+    `waybar-module-pacman-updates-git`archlinux更新相关模块
+
+    `ddcutil-service`ddc调节外接屏幕亮度
+
+    `blueberry`蓝牙的gui
+    
+    `wlogout`电源菜单
+
     - ddcutil安装和使用方法
          
          [我的GNOME自定义设置#调节外接屏幕亮度](我的GNOME自定义设置#调节外接屏幕亮度)
@@ -867,6 +964,7 @@ sudo flatpak remote-modify flathub --url=https://mirror.sjtu.edu.cn/flathub
         sudo gpasswd -a $USER i2c
         reboot
         ```
+
 2. 下载我的仓库
 
     ```
@@ -878,7 +976,7 @@ sudo flatpak remote-modify flathub --url=https://mirror.sjtu.edu.cn/flathub
 
 #### 根据壁纸自动更改颜色
 
-    使用matugen根据壁纸生成颜色
+    使用matugen根据壁纸生成颜色，让waybar自动变更颜色。
 
 1. 安装matugen
 
@@ -927,6 +1025,9 @@ sudo flatpak remote-modify flathub --url=https://mirror.sjtu.edu.cn/flathub
 
 ## niri配置文件修改
 
+    
+1. 全局窗口规则
+
     搜索`geometry-corner-radius`，会搜到一个被注释掉的window-rule，这是niri默认配置配置文件自带的全局生效的窗口规则。删除前面的`/-`取消注释：
 
     ```
@@ -941,9 +1042,22 @@ sudo flatpak remote-modify flathub --url=https://mirror.sjtu.edu.cn/flathub
         draw-border-with-background false
     }
     ```
+
+2. 边框
+
     设置focus-ring可以调整窗口的边框。
 
+3. 隐藏窗口的标题栏
+
+    ```
+    prefer-no-csd
+    ```
+
+以上就是全部的配置了，其他配置可以空闲的时候自己阅读niri的文档。niri已经很久没有发布新的发行版本了，所以下一次应该会是一个大更新，可以关注一下niri的gitrepo的动态。
+
 ## 可选：自动登录
+
+配置完的效果是进入tty1自动登录，然后自动打开niri会话
 
 [ArchWiki-getty](https://wiki.archlinux.org/title/Getty)
 
@@ -991,6 +1105,6 @@ sudo flatpak remote-modify flathub --url=https://mirror.sjtu.edu.cn/flathub
 
 - 重启电脑
 
-### 基础的安装就此结束。接下来你可以按照自己的需求决定安装什么软件。当然，你也可以选择参考我的。为了防止安装出现问题，建议先配置快照
+### 接下来你可以按照自己的需求决定安装什么软件。当然，你也可以选择参考我的。为了防止安装出现问题，建议先配置快照
 
 ## 下一节：[快照](快照)
