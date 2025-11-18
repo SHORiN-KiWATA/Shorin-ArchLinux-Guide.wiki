@@ -224,7 +224,7 @@ mouse {
 
 1. 安装
     ```
-    sudo pacman -S mako polkit-gnome 
+    sudo pacman -S libnotify mako polkit-gnome 
     ```
     `mako`精简好用的通知服务
 
@@ -297,13 +297,19 @@ environment {
 
     在environment里面写入`XMODIFIERS "@im=fcitx"`即可
 
-3. 自动启动
+3. 现在启动
 
     ```
-    spawn-at-startup "fcitx5"
+    fcitx5 -d
     ```
 
-4. 可选：输入法导致gtk应用异常
+4. 自动启动
+
+    ```
+    spawn-at-startup "fcitx5 -d"
+    ```
+
+5. 可选：输入法导致gtk应用异常
 
     fcitx5会导致部分gtk应用无法弹出窗口，可以设置一个快捷键开启和关闭输入法。
     ```
@@ -738,7 +744,7 @@ sudo flatpak remote-modify flathub --url=https://mirror.sjtu.edu.cn/flathub
 
 需要重启电脑
 
-## alt+tab切换窗口
+## alt+tab切换窗口(niriswitcher)
 
 用到niriswitcher
 
@@ -772,6 +778,13 @@ sudo flatpak remote-modify flathub --url=https://mirror.sjtu.edu.cn/flathub
     ```
     niriswitcher & disown
     ```
+## 笔记本屏幕亮度调节
+
+笔记本用户装这个包之后可以用笔记本键盘的快捷键调节屏幕亮度
+
+```
+sudo pacman -S brightnessctl
+```
 
 ## 壁纸切换
 
@@ -929,7 +942,7 @@ sudo flatpak remote-modify flathub --url=https://mirror.sjtu.edu.cn/flathub
 1. 安装依赖
 
     ```
-    yay -S --needed waybar-cava-git cava grim slurp swappy wf-recorder hyprpicker waybar-niri-taskbar-git waybar-module-pacman-updates-git ddcutil-service blueberry wlogout
+    yay -S --needed waybar-cava-git cava grim slurp swappy wf-recorder hyprpicker waybar-niri-taskbar-git waybar-module-pacman-updates-git ddcutil-service blueberry wlogout 
     ```
 
     `waybar-cava-git cava`前者是cava音频可视化模块，cava是本体
@@ -1022,10 +1035,8 @@ sudo flatpak remote-modify flathub --url=https://mirror.sjtu.edu.cn/flathub
     ```
 6. 使用wayppaer切换壁纸
 
-
 ## niri配置文件修改
 
-    
 1. 全局窗口规则
 
     搜索`geometry-corner-radius`，会搜到一个被注释掉的window-rule，这是niri默认配置配置文件自带的全局生效的窗口规则。删除前面的`/-`取消注释：
