@@ -1099,6 +1099,23 @@ sudo pacman -S brightnessctl
 
     搜索`warp-mouse-to-focus`
     
+6. 切换光标主题
+
+    在合适的位置（我放在了文件顶部）写入：
+
+    ```
+    cursor {
+        //鼠标的光标主题
+        scursor-theme "breeze_cursors"
+
+        //大小
+        xcursor-size 27
+
+        //闲置15s自动隐藏光标
+        hide-after-inactive-ms 15000
+
+    }
+    ```
 以上就是本文全部的配置了，其他配置可以空闲的时候自己阅读niri的文档。niri已经很久没有发布新的发行版本了，所以下一次应该会是一个大更新，可以关注一下niri的gitrepo的动态。
 
 ## 可选：自动登录
