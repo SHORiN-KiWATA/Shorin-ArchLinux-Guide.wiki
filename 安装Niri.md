@@ -255,6 +255,17 @@ mouse {
     ```
     `&`代表在终端后台运行，这样就可以运行其他命令了。`disown`命令从终端解绑程序
 
+- 编辑mako的配置文件设置通知的显示时长
+
+    ```
+    mkdir -p ~/.config/mako
+    vim ~/.config/mako/config
+    ```
+
+    ```
+    default-timeout=8000
+    border-radius=8
+    ```
 ## 修改系统语言为中文
 
 利用配置文件提供的环境变量功能设置系统语言。设置时一定要让LANG为英文，否则中文输入法会出现异常，然后通过LC_MESSAGES变量设置界面为中文。
