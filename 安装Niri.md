@@ -1091,8 +1091,15 @@ sudo pacman -S brightnessctl
     ```
     prefer-no-csd
     ```
+4. 聚焦跟随鼠标
 
-以上就是全部的配置了，其他配置可以空闲的时候自己阅读niri的文档。niri已经很久没有发布新的发行版本了，所以下一次应该会是一个大更新，可以关注一下niri的gitrepo的动态。
+    搜索`focus-follows-mouse`
+
+5. 切换聚焦自动移动鼠标到聚焦窗口上
+
+    搜索`warp-mouse-to-focus`
+    
+以上就是本文全部的配置了，其他配置可以空闲的时候自己阅读niri的文档。niri已经很久没有发布新的发行版本了，所以下一次应该会是一个大更新，可以关注一下niri的gitrepo的动态。
 
 ## 可选：自动登录
 
@@ -1103,7 +1110,7 @@ sudo pacman -S brightnessctl
 - 自动登录tty
 
   ```
-  suod mkdir -p /etc/systemd/system/getty@tty1.service.d/
+  sudo mkdir -p /etc/systemd/system/getty@tty1.service.d/
   ```
 
   ```
