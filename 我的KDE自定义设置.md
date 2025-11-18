@@ -1,3 +1,8 @@
+
+## 这是我的kde
+
+![](pictures/KDE-preview.png)
+
 ## 桌面编辑
 
 ### 桌面鼠标功能

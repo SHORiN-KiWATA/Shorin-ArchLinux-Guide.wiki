@@ -1,4 +1,8 @@
 
+## 这是你在这篇文章之后能够获得的niri环境
+
+![](pictures/waybar-bottom-niri.png)
+
 由于Niri很特别，所以简单介绍一下。
 
 ## 什么是Niri？
