@@ -3,6 +3,9 @@
 
 ![](pictures/waybar-bottom-niri.png)
 
+视频教程：[「Niri入门指南」颠覆传统桌面体验，最适合新手的窗口管理器](https://www.bilibili.com/video/BV1fgUEBMEMZ/?share_source=copy_web&vd_source=1c6a132d86487c8c4a29c7ff5cd8ac50) 
+
+
 由于Niri很特别，所以简单介绍一下。
 
 ## 什么是Niri？
@@ -514,11 +517,11 @@ niri配置文件默认设置了一个Mod+Alt+L锁屏的快捷键，可以搜索s
     #!/usr/bin/env bash
 
     # 5分钟锁屏，10分钟熄屏，20分钟休眠
-    exec swayidle -w \
-    timeout 300  'swaylock -f' \
-    timeout 600  'niri msg action power-off-monitors' \
-    resume       'niri msg action power-on-monitors' \
-    timeout 1200 'sytstemctl suspend'
+    swayidle -w \
+        timeout 300  'swaylock -f' \
+        timeout 600  'niri msg action power-off-monitors' \
+        resume       'niri msg action power-on-monitors' \
+        timeout 1200 'sytstemctl suspend'
     ```
     添加可执行权限
     ```
@@ -645,7 +648,7 @@ sudo pacman -S satty
     ```
     [general]
     copy-command = "wl-copy"
-    focus-toggles-toobars= true
+    focus-toggles-toolbars= true
     actions-on-right-click = ["save-to-clipboard"]
     ```
 
@@ -796,7 +799,7 @@ sudo flatpak remote-modify flathub --url=https://mirror.sjtu.edu.cn/flathub
     ```
     Alt+Tab repeat=false {spawn "niriswitcherctl" "show" "--window";}
     ```
-4. 编辑niri的配置文件
+4. 编辑niriswitcher的配置文件
     ```
     mkdir -p ~/.config/niriswitcher
     vim ~/.config/niriswitcher/config.toml
@@ -820,7 +823,7 @@ sudo pacman -S brightnessctl
 
 ## 壁纸切换
 
-    使用swww和waypaper。swww已经更名为awww，所以下个release版本应该会叫awww，但目前任然使用swww。
+使用swww和waypaper。swww已经更名为awww，所以下个release版本应该会叫awww，但目前任然使用swww。
 
 1. 安装
 
@@ -1110,7 +1113,7 @@ sudo pacman -S brightnessctl
     ```
     cursor {
         //鼠标的光标主题
-        scursor-theme "breeze_cursors"
+        xcursor-theme "breeze_cursors"
 
         //大小
         xcursor-size 27
