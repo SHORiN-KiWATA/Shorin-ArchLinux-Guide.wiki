@@ -218,7 +218,7 @@ mouse {
     //accel-speed -0.2
     //鼠标加速是默认开启的，设置这一行可以关闭鼠标加速度
     accel-profile "flat"
-    //滚轮滚动速度
+    //滚轮滚动速度，如果是负号的话会变更方向
     //scroll-factor horizontal=2.0 vertical=-1.0 
 }
 ```
