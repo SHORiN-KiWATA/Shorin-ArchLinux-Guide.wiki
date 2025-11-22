@@ -521,7 +521,7 @@ niri配置文件默认设置了一个Mod+Alt+L锁屏的快捷键，可以搜索s
         timeout 300  'swaylock -f' \
         timeout 600  'niri msg action power-off-monitors' \
         resume       'niri msg action power-on-monitors' \
-        timeout 1200 'sytstemctl suspend'
+        timeout 1200 'systemctl suspend'
     ```
     添加可执行权限
     ```
