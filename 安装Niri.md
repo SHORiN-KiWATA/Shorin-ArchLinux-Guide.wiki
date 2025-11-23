@@ -457,6 +457,8 @@ sudo pacman -S --needed xdg-dekstop-portal-gtk thunar tumbler ffmpegthumbnailer 
 
     如果你使用的是kde的dolphin，可以把gtk改成kde。
 
+ps: 如果使用dolphin没有默认应用菜单可以看：[这个网站](https://www.lorenzobettini.it/2024/05/fixing-the-empty-open-with-in-dolphin-in-hyprland/)
+
 ## 锁屏
 
 niri默认使用swaylock
