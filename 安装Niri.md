@@ -1037,7 +1037,7 @@ sudo pacman -S brightnessctl
 2. 创建需要的目录和配置文件
 
     ```
-    mkdir -p ~/.config/matuge
+    mkdir -p ~/.config/matugen
     mkdir -p ~/.config/matugen/templates
     ```
 
