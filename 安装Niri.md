@@ -457,7 +457,17 @@ sudo pacman -S --needed xdg-desktop-portal-gtk thunar tumbler ffmpegthumbnailer 
 
     如果你使用的是kde的dolphin，可以把gtk改成kde。
 
-ps: 如果使用dolphin没有默认应用菜单可以看：[这个网站](https://www.lorenzobettini.it/2024/05/fixing-the-empty-open-with-in-dolphin-in-hyprland/)
+- 如果使用dolphin没有默认应用菜单可以看
+
+    ```
+    sudo pacman -S archlinux-xdg-menu
+    ```
+
+    编辑niri的环境变量
+
+    ```
+    XDG_MENU_PREFIX "arch-"
+    ```
 
 ## 锁屏
 
