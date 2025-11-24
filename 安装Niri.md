@@ -1127,6 +1127,22 @@ sudo pacman -S brightnessctl
     ```
 以上就是本文全部的配置了，其他配置可以空闲的时候自己阅读niri的文档。niri已经很久没有发布新的发行版本了，所以下一次应该会是一个大更新，可以关注一下niri的gitrepo的动态。
 
+
+## 可选：大写锁定的osd显示
+
+我还没试过，你可以试试
+
+```
+sudo pacman -S swayosd
+```
+开启监控输入的后端
+```
+sudo systemctl enable --now swayosd-libinput-backend.service
+```
+设置自动启动
+```
+spawn-at-startup "swayosd-server"
+```
 ## 可选：自动登录
 
 配置完的效果是进入tty1自动登录，然后自动打开niri会话
