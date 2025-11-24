@@ -289,7 +289,7 @@ sudo pacman -S xdg-desktop-portal-gtk thunar tumbler ffmpegthumbnailer poppler-g
 
 出选项的话选`pipewire-jack`
 
-`xdg-dekstop-portal-gtk`提供文件选取等功能
+`xdg-desktop-portal-gtk`提供文件选取等功能
 
 `tumbler`提供图片预览功能
 

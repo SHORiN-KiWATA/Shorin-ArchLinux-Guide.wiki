@@ -408,7 +408,7 @@ sudo pacman -S ffmpegthumbnailer gvfs-smb nautilus-open-any-terminal file-roller
 如果你不想用nautilus，我推荐使用`xdg-desktop-portal-gtk`的thunar。thunar功能强大且内存占用仅50MB，推荐。
 
 ```
-sudo pacman -S --needed xdg-dekstop-portal-gtk thunar tumbler ffmpegthumbnailer poppler-glib gvfs-smb file-roller thunar-archive-plugin gnome-keyring
+sudo pacman -S --needed xdg-desktop-portal-gtk thunar tumbler ffmpegthumbnailer poppler-glib gvfs-smb file-roller thunar-archive-plugin gnome-keyring
 ```
 
 `xdg-dekstop-portal-gtk`是gtk的xdg桌面门户
