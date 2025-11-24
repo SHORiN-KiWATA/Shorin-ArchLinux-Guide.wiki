@@ -531,7 +531,7 @@ niri配置文件默认设置了一个Mod+Alt+L锁屏的快捷键，可以搜索s
     ```
     设置自动启动
     ```
-    spawn-at-startup "~/.config/swayidle/swayidle.sh"
+    spawn-at-startup "~/.config/niri/scripts/swayidle.sh"
     ```
 
     `swaylock -f`是前台运行swaylock，如果不加`-f`的话后续的timeout命令会不生效
