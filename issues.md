@@ -191,6 +191,14 @@ env GSK_RENDERER=gl nautilus
 
 窗口管理器可以在配置文件里修改环境变量。
 
+- niri 
+
+   ```
+   environment {
+      GSK_RENDERER "gl"
+   }
+   ```
+
 ## gnome的设置中心无法在窗口管理器打开
 
 因为gnome-control-center只能在gnome桌面环境打开
