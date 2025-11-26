@@ -399,8 +399,13 @@ sudo pacman -S ffmpegthumbnailer gvfs-smb nautilus-open-any-terminal file-roller
     Mod+E { spawn "nautilus";}
     ```
 
+- 如果nautilus启动慢
 
+    是因为gtk4使用的新的渲染器和n卡驱动工具之间有一些兼容性问题，即这个包：'nvidia-utils'，解决办法是编辑nautilus的环境变量，使用旧的渲染器。
 
+    ```
+    env GSK_RENDERER=gl nautilus
+    ```
 ### thunar
 
 [Xfce4-Projects](https://www.xfce.org/projects)

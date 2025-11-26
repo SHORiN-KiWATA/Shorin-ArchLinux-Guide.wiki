@@ -20,6 +20,10 @@
 
 10. [GNOME混合模式独显占用异常](#GNOME混合模式独显占用异常)
 
+11. [fuzzel无法打开终端程序](#fuzzel无法打开终端程序)
+
+12. [thuanr 的压缩解压缩软件不生效](#thuanr-的压缩解压缩软件不生效)
+
 ## 星火商店在fish下的问题
 
 （2025.9.15记：重启电脑之后桌面快捷方式还是会消失。就算自己创建.desktop新安装的软件也没法自动创建.desktop，每次手动创建太麻烦了，如果要用星火商店的话还是用[zsh](#zsh)吧 T_T）
@@ -168,3 +172,15 @@ terminal=kitty -e
    file-roller --add %F
    ```
    出现条件勾选所有
+
+
+## nautilus等gtk4应用启动慢
+
+因为gtk4使用了新的渲染器，而新的渲染器和n卡的'nvidia-utils'产生了兼容性问题，设置环境变量使用旧的gl渲染器可以解决。
+
+```
+env GSK_RENDERER=gl nautilus
+```
+也可以在`/etc/environment`设置全局环境变量或者在`~/.config/environment.d/myenv.conf`设置用户空间的环境变量（需要重新登录）。
+
+窗口管理器可以在配置文件里修改环境变量。
