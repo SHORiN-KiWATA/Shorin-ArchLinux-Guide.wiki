@@ -24,6 +24,12 @@
 
 12. [thuanr 的压缩解压缩软件不生效](#thuanr-的压缩解压缩软件不生效)
 
+13. [nautilus等gtk4应用启动慢](#nautilus等gtk4应用启动慢)
+
+14. [gnome的设置中心无法在窗口管理器打开](#gnome的设置中心无法在窗口管理器打开)
+
+15. [软件缩放问题](#软件缩放问题)
+
 ## 星火商店在fish下的问题
 
 （2025.9.15记：重启电脑之后桌面快捷方式还是会消失。就算自己创建.desktop新安装的软件也没法自动创建.desktop，每次手动创建太麻烦了，如果要用星火商店的话还是用[zsh](#zsh)吧 T_T）
@@ -184,3 +190,15 @@ env GSK_RENDERER=gl nautilus
 也可以在`/etc/environment`设置全局环境变量或者在`~/.config/environment.d/myenv.conf`设置用户空间的环境变量（需要重新登录）。
 
 窗口管理器可以在配置文件里修改环境变量。
+
+## gnome的设置中心无法在窗口管理器打开
+
+因为gnome-control-center只能在gnome桌面环境打开
+
+```
+env XDG_CURRENT_DESKTOP=gnome gnome-control-center
+```
+
+## 软件缩放问题
+
+详情看这个网址：https://wiki.archlinuxcn.org/wiki/HiDPI#GTK+_2
