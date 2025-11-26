@@ -583,6 +583,7 @@ reboot
 
 此时会自动取消所有的挂载。
 
+
 ### 拔掉系统u盘
 
 如果u盘没拔掉的话记得拔掉
@@ -590,6 +591,8 @@ reboot
 ### 选择BIOS启动项
 
 通常默认就是刚刚安装的arch，如果不是的话选择一下启动项。
+
+如果没有出现archlinux的启动项，看这个页面：https://wiki.archlinux.org/title/GRUB
 
 ### 登录root账户
 
@@ -950,5 +953,7 @@ tab键选择。要续航选linux，要性能选linux-zen，其他选项有兴趣
    ```
 
 8. 选择bios启动项
+
+如果没有出现archlinux的启动项，看这个页面：https://wiki.archlinux.org/title/GRUB
 
 ## 下一节：[安装桌面环境前的准备](安装桌面环境前的准备)
