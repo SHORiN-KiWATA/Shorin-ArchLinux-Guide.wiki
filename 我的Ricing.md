@@ -54,3 +54,24 @@ Ricing，源自汽车领域的术语，在Linux下指对系统进行超过正常
     修改waypaper的配置文件可以开启zen模式（简洁模式）
     
 ## waybar
+
+
+
+## flatpak安装的gtk应用的主题
+
+```
+# 1. 允许读取用户图标目录 (关键！否则你刚做好的 Adwaita-Matugen 图标在 Flatpak 里看不到)
+flatpak override --user --filesystem=~/.local/share/icons:ro
+
+# 2. 允许读取用户主题目录
+flatpak override --user --filesystem=~/.local/share/themes:ro
+
+# 3. 允许读取 GTK3/4 的配置文件 (Matugen 生成的 colors.css 通常在这里)
+flatpak override --user --filesystem=xdg-config/gtk-3.0:ro
+flatpak override --user --filesystem=xdg-config/gtk-4.0:ro
+
+# 4. 强制设定环境变量 GTK_THEME (让 Flatpak 知道用哪个主题)
+# 如果你的 Matugen 主题名固定叫 "Adwaita-Matugen"，直接写死：
+flatpak override --user --env=GTK_THEME=Adwaita-Matugen
+
+```
