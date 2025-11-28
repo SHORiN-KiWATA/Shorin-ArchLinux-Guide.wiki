@@ -640,6 +640,14 @@ hyprland的文档我使用了copyq。这里玩玩clipse。需要从aur下载，�
     }
     ```
 
+6. 禁用选取后自动粘贴
+
+    clipse-gui的配置文件里`enter_to_paste = False`可以禁用复制即粘贴，但是似乎没有生效。解决办法是把`paste_simulation_cmd_wayland=`里的命令改成true。
+    
+    ```
+    paste_simulation_cmd_wayland = true
+    ```
+
 ## 截图
 
 niri自带了截图功能，在配置文件搜索screenshot可以找到键位，screenshot-path设置壁纸保存的位置和文件名模板。
@@ -668,7 +676,6 @@ sudo pacman -S satty
     focus-toggles-toolbars= true
     actions-on-right-click = ["save-to-clipboard"]
     ```
-
 
 niri截图的命令行工具暂时不支持把图片的数据传给别的软件，但截图数据会自动保存到剪贴板，我们可以从剪贴板获取图片数据，需要使用脚本。
 
@@ -721,6 +728,14 @@ niri截图的命令行工具暂时不支持把图片的数据传给别的软件�
     ```
     Mod+Shift+S {spawn "~/.config/niri/scripts/edit-screenshot.sh";}
     ```
+
+更好的方式是不用脚本，而是仅设置一个satty读取剪贴板的快捷键，像是这样：
+
+```
+wl-paste | satty -f -
+```
+
+这个方法使用时先用niri的截图工具截图（不论全屏、选择区域、聚焦窗口截图都可以），然后按下这个快捷键手动让satty读取剪贴板里的那张截图。最可控，最简单，无性能开销。
 
 ## 音视频固件和服务
 
