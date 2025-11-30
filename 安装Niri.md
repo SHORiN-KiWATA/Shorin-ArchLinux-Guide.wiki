@@ -405,6 +405,13 @@ sudo pacman -S ffmpegthumbnailer gvfs-smb nautilus-open-any-terminal file-roller
     ```
     env GSK_RENDERER=gl nautilus
     ```
+
+- 如果无法打开重命名窗口
+
+    加上`GTK_IM_MODULE`环境变量
+    ```
+    env GSK_RENDERER=gl GTK_IM_MODULE=fcitx nautilus
+    ```
 ### thunar
 
 [Xfce4-Projects](https://www.xfce.org/projects)
