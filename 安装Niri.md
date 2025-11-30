@@ -5,7 +5,6 @@
 
 视频教程：[「Niri入门指南」颠覆传统桌面体验，最适合新手的窗口管理器](https://www.bilibili.com/video/BV1fgUEBMEMZ/?share_source=copy_web&vd_source=1c6a132d86487c8c4a29c7ff5cd8ac50) 
 
-
 由于Niri很特别，所以简单介绍一下。
 
 ## 什么是Niri？
