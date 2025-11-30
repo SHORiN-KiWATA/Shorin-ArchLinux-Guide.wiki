@@ -9,7 +9,7 @@
 ```
 sudo pacman -S git && git clone https://github.com/SHORiN-KiWATA/shorin-arch-setup.git && cd shorin-arch-setup && sudo bash install.sh
 ```
-注意，如果你网络不好连不上git的话这个脚本大概率会运行失败。第一次切换壁纸会生成壁纸文件夹下所有的壁纸的blur版本，可能会略有一些卡顿。
+注意，如果你网络不好连不上git的话这个脚本大概率会运行失败。第一次切换壁纸会生成壁纸文件夹下所有的壁纸的blur版本，可能会略有一些卡顿。安装过程比较长，请内心等待。安装完成后会自动重新登入niri，super+shift+/可以打开基础的按键教程。
 
 由于Niri很特别，所以简单介绍一下。
 
