@@ -5,6 +5,12 @@
 
 视频教程：[「Niri入门指南」颠覆传统桌面体验，最适合新手的窗口管理器](https://www.bilibili.com/video/BV1fgUEBMEMZ/?share_source=copy_web&vd_source=1c6a132d86487c8c4a29c7ff5cd8ac50) 
 
+我很喜欢niri，为制作了一个脚本，功能是使用我的配置文件从tty开始进行基础配置和niri的安装，如果你想完全使用我的配置：
+```
+sudo pacman -S git && git clone https://github.com/SHORiN-KiWATA/shorin-arch-setup.git && cd shorin-arch-setup && sudo bash install.sh
+```
+注意，如果你网络不好连不上git的话这个脚本大概率会运行失败。第一次切换壁纸会生成壁纸文件夹下所有的壁纸的blur版本，可能会略有一些卡顿。
+
 由于Niri很特别，所以简单介绍一下。
 
 ## 什么是Niri？
