@@ -812,38 +812,46 @@ sudo flatpak remote-modify flathub --url=https://mirror.sjtu.edu.cn/flathub
 
 ## alt+tab切换窗口(niriswitcher)
 
-用到niriswitcher
+- niri自带
 
-1. 安装
-    ```
-    yay -S niriswitcher
-    ```
-    现在启动
-    ```
-    niriswitcher & disown
-    ```
-2. 自动启动
-    ```
-    spawn-at-startup "niriswitcher"
-    ```
-3. 快捷键
-    ```
-    Alt+Tab repeat=false {spawn "niriswitcherctl" "show" "--window";}
-    ```
-4. 编辑niriswitcher的配置文件
-    ```
-    mkdir -p ~/.config/niriswitcher
-    vim ~/.config/niriswitcher/config.toml
-    ```
-    设置只显示当前显示器
-    ```
-    current_output_only = true
-    ```
-5. 现在启动
+    y
 
-    ```
-    niriswitcher & disown
-    ```
+
+
+- 可选：niriswitcher
+
+    （niri从25.11版本开始自带有缩略图预览的alt+tab切换功能，此配置不再必须）
+
+    1. 安装
+        ```
+        yay -S niriswitcher
+        ```
+        现在启动
+        ```
+        niriswitcher & disown
+        ```
+    2. 自动启动
+        ```
+        spawn-at-startup "niriswitcher"
+        ```
+    3. 快捷键
+        ```
+        Alt+Tab repeat=false {spawn "niriswitcherctl" "show" "--window";}
+        ```
+    4. 编辑niriswitcher的配置文件
+        ```
+        mkdir -p ~/.config/niriswitcher
+        vim ~/.config/niriswitcher/config.toml
+        ```
+        设置只显示当前显示器
+        ```
+        current_output_only = true
+        ```
+    5. 现在启动
+
+        ```
+        niriswitcher & disown
+        ```
 ## 笔记本屏幕亮度调节
 
 笔记本用户装这个包之后可以用笔记本键盘的快捷键调节屏幕亮度
