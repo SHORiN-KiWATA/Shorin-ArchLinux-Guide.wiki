@@ -66,7 +66,7 @@ sudo pacman -S fish
     sudo pacman -S niri xwayland-satellite xdg-desktop-portal-gnome fuzzel alacritty（自己喜欢的终端仿真器）firefox   
     ```
 
-    出现选项选择``
+    出现选项选择`pipewire-jack`
 
     `niri`本体
 
