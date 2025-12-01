@@ -668,7 +668,7 @@ niri自带了截图功能，在配置文件搜索screenshot可以找到键位，
 
 ### 编辑截图
 
-hyprland的部分使用了gradia，这里玩点别的。试试satty，想要轻量化可以使用swappy
+hyprland的部分使用了gradia，这里玩点别的。试试satty，想要轻量化可以使用swappy。还有一个新出的，在自定义动作这方面比较便利的截图编辑软件，有兴趣的可以试一下：[markpix](https://github.com/jswysnemc/markpix)。
 
 ```
 sudo pacman -S satty
