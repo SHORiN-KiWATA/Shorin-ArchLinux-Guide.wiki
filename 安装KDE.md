@@ -3,7 +3,7 @@
 1. 安装
 
    ```
-   pacman -S plasma-meta konsole dolphin flatpak flatpak-kcm kate firefox
+   pacman -S plasma-meta konsole dolphin flatpak flatpak-kcm kate firefox qt6-multimedia-ffmpeg pipewire-jack
    ```
 
    出现选项的话选有pipewire和ffmpeg的，字体选noto-fonts
