@@ -11,7 +11,7 @@ Welcome to the ShorinLinuxExperience wiki!
 
 如果你是新手，想要安装简单、开箱即用的archlinux，以下有一些选择：
 
-PS：这些发行版有的将iniramfs生成工具从archlinux默认的`mkinicpio`换成了`dracut`。本文与`mkinicpio`相关的操作不适用于`dracut`。
+PS：有些arch衍生发行版将iniramfs生成工具从archlinux默认的`mkinitcpio`换成了`dracut`。本文与`mkinicpio`相关的操作不适用于`dracut`（如果我没有标注说明用的是`mkinitcpio`）
 
 - [CachyOS](https://cachyos.org/)
 
@@ -20,10 +20,6 @@ PS：这些发行版有的将iniramfs生成工具从archlinux默认的`mkinicpio
 - [Garuda Linux](https://garudalinux.org/)
 
     我个人最喜欢的Arch衍生发行版。外观漂亮，提供了很多便利工具，缺点是资源占用略高。
-
-- [EndeavourOS](https://endeavouros.com/)
-
-    以“安装简单的Archlinux”闻名的发行版。仅提供图形化安装和便利工具，没有其他调整。使用`dracut`。
 
 - [Nyarch Linux](https://nyarchlinux.moe/)
 
