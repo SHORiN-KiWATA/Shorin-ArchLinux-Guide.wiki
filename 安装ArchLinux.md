@@ -395,28 +395,6 @@ genfstab（生成文件系统表）
  如果是>>两个大于号则代表追加写入
 ```
 
-### 为双系统做准备
-
-win和linux分别处在不同的efi分区里，所以为了检测到windows，需要挂载windows的efi分区。在genfstab之后才进行是因为没有必要自动挂载win的efi分区。
-
-```shell
-lsblk -pf 
-```
-
-找到有ntfs字样的那块盘，win的efi分区通常是那块盘的p1。如果想谨慎一点可以用`fdisk -l`查看详细信息。
-
-```shell
-fdisk -l /dev/nvme1n1
-```
-
-找到后挂载到/mnt下的任意目录即可，为了可读性我挂载到/mn/winboot
-
-```shell
-mount --mkdir /dev/nvme1n1p1 /mnt/winboot 
-```
-
-记得/dev/nvme1n1p1替换为自己windows efi分区对应的设备名。
-
 ### 更换根目录（change root）
 
 进入刚刚安装的系统
@@ -496,10 +474,13 @@ passwd
 1. 安装必要的软件包
 
    ```shell
-   pacman -S grub efibootmgr os-prober
+   pacman -S grub efibootmgr os-prober exfat-utils
    ```
 
-   `efibootmgr` 管理uefi启动项；`os-prober` 用来搜索win11。
+   `efibootmgr` 管理uefi启动项；
+   
+   `os-prober`和`exfat-utils` 用来搜索win11。
+
 
 2. 安装grub
 
