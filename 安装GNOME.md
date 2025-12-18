@@ -214,33 +214,37 @@ xdg-user-dirs-update
 
 如果需要睡眠到硬盘功能，且之前设置了硬盘swap的话。
 
-1. 添加hook
+- 如果是`HOOKS(base systemd....)`的话无须手动配置
 
-   ```
-   sudo vim /etc/mkinitcpio.conf
-   ```
+- 如果是`HOOKS(base udev.....)`的话
 
-   ```
-   在HOOKS()内添加resume,注意需要添加在udev的后面
-   ```
+   1. 添加hook
 
-2. 重新生成initramfs
+      ```
+      sudo vim /etc/mkinitcpio.conf
+      ```
 
-   ```
-   sudo mkinitcpio -P
-   ```
+      ```
+      在HOOKS()内添加resume,注意需要添加在udev的后面
+      ```
 
-3. 重启电脑
+   2. 重新生成initramfs
 
-   ```
-   reboot
-   ```
+      ```
+      sudo mkinitcpio -P
+      ```
 
-4. 使用命令进行睡眠
+   3. 重启电脑
 
-   ```
-   systemctl hibernate
-   ```
+      ```
+      reboot
+      ```
+
+   4. 使用命令进行睡眠
+
+      ```
+      systemctl hibernate
+      ```
 
 ### 接下来你自己根据需求决定安装什么软件，进行什么配置。当然，你也可以选择参考我的。
 
