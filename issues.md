@@ -210,3 +210,30 @@ sudo ln -sf $HOME/.config/qt5ct /root/.config/qt5ct
 sudo ln -sf $HOME/.config/qt6ct /root/.config/qt6ct
 sudo ln -sf $HOME/.config/kdeglobals /root/.config/kdeglobals
 ```
+
+## xwayland缩放问题
+
+[archwiki_hdpi](https://wiki.archlinux.org/title/HiDPI)
+
+1. 安装xorg-xrdb
+
+   ```
+   sudo pacman -S xorg-xrdb
+   ```
+
+2. 计算dpi
+
+   用标准dpi乘屏幕缩放，标准dpi通常是96。1.5倍缩放就是：96x1.5=144
+
+3. xrdb调整缩放
+
+   - 命令
+
+      ```
+      echo "Xft.dpi: 144" | xrdb -merge
+      ```
+      运行这个只是临时生效，想永久生效的话可以设置此命令自动启动。
+
+   - 配置文件
+
+      `~/.Xresources`里写入：Xft.dpi: 144。
