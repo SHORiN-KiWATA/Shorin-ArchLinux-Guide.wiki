@@ -85,6 +85,20 @@ sudo efibootmgr -b 0001 -B
 
 此处的0001是编号
 
+## KDE开机会卡住，必须重启sddm才好
+
+显卡驱动没加载完sddm就加载导致的卡死。让sddm晚点加载就可以解决。
+```
+sudo systemctl edit sddm.service
+```
+```
+[Service]
+ExecStartPre=/bin/sleep 2
+```
+```
+sudo systemctl daemon-reload
+```
+或者试试参考这个issue：[24#issue](https://github.com/SHORiN-KiWATA/ShorinArchExperience-ArchlinuxGuide/issues/24#issue-3745629323)
 
 ## 磁盘占用异常
 
