@@ -116,7 +116,7 @@ sudo flatpak remote-modify flathub --url=https://mirror.sjtu.edu.cn/flathub
 ```
 xdg-user-dirs-update
 ```
-
+w
 ### 睡眠到硬盘
 
 如果需要睡眠到硬盘功能，且之前设置了硬盘swap的话。

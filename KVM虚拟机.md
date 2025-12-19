@@ -549,7 +549,7 @@ reboot
        <vcpupin vcpu="10" cpuset="7"/>
        <vcpupin vcpu="11" cpuset="15"/>
        <emulatorpin cpuset="0,8,1,9"/>
-       <iothreadpin iothread="1" cpuset="0.8,1,9"/>
+       <iothreadpin iothread="1" cpuset="0,8,1,9"/>
        <iothreadpin iothread="2" cpuset="0,8,1,9"/>
      </cputune>
    ```
