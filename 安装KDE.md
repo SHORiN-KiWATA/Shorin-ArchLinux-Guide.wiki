@@ -155,20 +155,8 @@ xdg-user-dirs-update
 
 ## issue--KDE开机会卡住，必须重启sddm才好
 
-显卡驱动没加载完sddm就加载导致的卡死。让sddm晚点加载就可以解决。
+[看wiki的这个issue条目](https://github.com/SHORiN-KiWATA/ShorinArchExperience-ArchlinuxGuide/wiki/issues#kde%E5%BC%80%E6%9C%BA%E4%BC%9A%E5%8D%A1%E4%BD%8F%E5%BF%85%E9%A1%BB%E9%87%8D%E5%90%AFsddm%E6%89%8D%E5%A5%BD)
 
-```
-sudo systemctl edit sddm.service
-```
-
-```
-[Service]
-ExecStartPre=/bin/sleep 2
-```
-
-```
-sudo systemctl daemon-reload
-```
 ### 接下来你自己根据需求决定安装什么软件，进行什么配置。当然，你也可以选择参考我的。
 
 ## 下一节：[快照](快照)
