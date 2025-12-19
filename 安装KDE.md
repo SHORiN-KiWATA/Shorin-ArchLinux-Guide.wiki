@@ -121,6 +121,8 @@ xdg-user-dirs-update
 
 如果需要睡眠到硬盘功能，且之前设置了硬盘swap的话。
 
+查看`/etc/mkinitcpio.conf`这个文件的`HOOKS`部分
+
 - 如果是`HOOKS(base systemd....)`的话无须手动配置
 
 - 如果是`HOOKS(base udev.....)`的话
