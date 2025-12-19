@@ -200,19 +200,6 @@ env XDG_CURRENT_DESKTOP=gnome gnome-control-center
 
 详情看这个网址：https://wiki.archlinuxcn.org/wiki/HiDPI#GTK+_2
 
-
-## btrfs-assistant没有同步matugen主题
-
-因为是以root运行的，root用户有自己的配置文件夹。
-
-```
-sudo ln -sf $HOME/.config/qt5ct /root/.config/qt5ct
-sudo ln -sf $HOME/.config/qt6ct /root/.config/qt6ct
-sudo ln -sf $HOME/.config/kdeglobals /root/.config/kdeglobals
-```
-
-## xwayland缩放问题
-
 [archwiki_hdpi](https://wiki.archlinux.org/title/HiDPI)
 
 1. 安装xorg-xrdb
@@ -237,3 +224,14 @@ sudo ln -sf $HOME/.config/kdeglobals /root/.config/kdeglobals
    - 配置文件
 
       `~/.Xresources`里写入：Xft.dpi: 144。
+
+## btrfs-assistant没有同步matugen主题
+
+因为是以root运行的，root用户有自己的配置文件夹。
+
+```
+sudo ln -sf $HOME/.config/qt5ct /root/.config/qt5ct
+sudo ln -sf $HOME/.config/qt6ct /root/.config/qt6ct
+sudo ln -sf $HOME/.config/kdeglobals /root/.config/kdeglobals
+```
+
