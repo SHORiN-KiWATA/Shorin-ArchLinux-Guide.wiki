@@ -32,7 +32,7 @@
 
 ## 星火商店在fish下的问题
 
-（2025.9.15记：重启电脑之后桌面快捷方式还是会消失。就算自己创建.desktop新安装的软件也没法自动创建.desktop，每次手动创建太麻烦了，如果要用星火商店的话还是用[zsh](#zsh)吧 T_T）
+登录shell不要使用fish
 
 1. 把本机shell从fish改成bash
 
@@ -40,32 +40,7 @@
    chsh -s /usr/bin/bash
    ```
 
-2. 在ace容器里安装fish
-
-   ```
-   sudo apt install fish
-   ```
-
-3. 安装starship
-
-   ```
-   curl -sS https://starship.rs/install.sh | sh
-   ```
-
-   如果这条命令安装失败的话，点击[下载starship安装脚本](https://starship.rs/install.sh)，右键属性设置可执行权限，然后在ace里面
-
-   ```
-   sudo 把安装脚本文件拖拽进来
-   ```
-
-4. starship安装完成后登出
-
-5. 把主机shell切换回fish
-
-   ```
-   chsh -s /usr/bin/fish
-   ```
-
+2. 使用终端程序自己的配置设置打开时shell为fish
 
 ## efibootmgr里面有超级多启动项
 
