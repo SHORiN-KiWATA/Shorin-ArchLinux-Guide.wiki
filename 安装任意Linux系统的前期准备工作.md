@@ -2,7 +2,7 @@
 
 [双系统时间同步-CSDN博客](https://blog.csdn.net/zhouchen1998/article/details/108893660)
 
-Linux会把硬件时间改成标准UTC时间，然后根据系统设置的时区对UTC时间进行加减后显示出来。Windows默认读取主板硬件时间作为本地时间，所以此时你Windows显示的时间就变成了标准UTC时间而不是中国 UTC+8。表面上看就像是windows时间错乱。
+Linux会把硬件时间改成标准UTC时间，然后根据系统设置的时区对UTC时间进行加减后显示出来。Windows默认读取硬件时间作为本地时间，所以此时你Windows显示的时间就变成了标准UTC，表面上看就像是windows时间错乱了。
 
 Windows下管理员身份打开powershell 运行
 
