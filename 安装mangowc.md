@@ -10,13 +10,9 @@ mangowc基于dwl开发，兼顾了轻量、动画、软件兼容，最大的特�
 
     1. 某些游戏在窗口的大小发生变化后会运行异常，包括不限于掉帧、卡顿、卡死，极其影响游戏体验。
 
-    2. xwayland缩放问题。只能不能像hyprland那样单独禁用xwayland缩放，会导致设置全局wayland缩放后xwayland软件显示模糊（不过不会像hyprland那样像素化，只是有些模糊）。
+    2. xwayland缩放问题。不能像hyprland那样单独禁用xwayland缩放，会导致设置全局wayland缩放后xwayland软件显示模糊（不过不会像hyprland那样像素化，只是有些模糊）。
 
-    3. 有时候后台窗口会莫名其妙自己在前台打开
-
-    4. virtmanager虚拟机有时候会抢聚焦
-
-    5. 不支持触屏和数位板
+    3. 不支持触屏和数位板
 
 ## 可选：安装fish
 
