@@ -120,9 +120,9 @@ timedatectl set-ntp true
 用reflector配置最快最新的国内镜像源，大幅提高下载速度。
 
 ```
-reflector -a 24 -c cn -f 10 --sort score --save /etc/pacman.d/mirrorlist --v
+reflector -a 12 -c cn -f 10 --sort score --save /etc/pacman.d/mirrorlist --v
 
--a（age） 24 指定最近24小时更新过的源
+-a（age） 12 指定最近24小时更新过的源
 -c（country） cn 指定国家为中国（可以增加邻国）
 -f（fastest） 10 筛选出下载速度最快的10个
 --sort score 按照下载速度和同步时间综合评分并排序，比单纯按照下载速度排序更可靠
@@ -215,19 +215,15 @@ cfdisk /dev/nvme0n1 #选择自己要使用的硬盘进行分区
 - 挂载
 
   ```shell
-  mount -t btrfs -o compress=zstd /dev/nvme0n1p2（根分区名） /mnt
+  mount -t btrfs /dev/nvme0n1p2（根分区名） /mnt
   ```
 
   ```
   mount 挂载命令
   -t 指定文件系统
-  -o 指定额外的挂载参数
-  compress=zstd 指定透明压缩，zstd是压缩算法
   ```
 
   /mnt是根目录下的子目录，用于手动临时挂载外部设备。我们之前从u盘加载的其实也是一个的archlinux系统，称为live环境。这里的/mnt就是u盘系统（live环境）的/mnt目录。这条命令把/dev/nvme0n1p2分区挂载到了/mnt目录，而/dev/nvme0n1p2是我们将要安装的系统的根分区，这意味着/mnt成为了我们将要安装的系统的根目录。
-
-  compress是btrfs的另一个特性，透明压缩。可以通过算法在数据写入磁盘前先对数据进行压缩，用以节省磁盘空间，延长磁盘寿命，代价是一点点cpu占用，但极小，对现代硬件来说几乎可以忽略不计。zstd是最平衡的压缩算法，可以像这样zstd:3指定压缩等级，最高15，通常3就可以了。
 
 - 创建子卷
 
@@ -255,9 +251,14 @@ cfdisk /dev/nvme0n1 #选择自己要使用的硬盘进行分区
 
    ```
    mount -t btrfs -o subvol=/@,compress=zstd /dev/nvme0n1p2 /mnt
+   
+   -o 指定额外的挂载参数
+   compress=zstd 指定透明压缩，zstd是压缩算法
    ```
 
    和刚刚的挂载是一样的操作，不过这次是把/dev/nvme0n1p2上的@子卷挂载到了/mnt，而不是把/dev/nvme0n1p2挂载到/mnt。
+
+   compress是btrfs的另一个特性，透明压缩。可以通过算法在数据写入磁盘前先对数据进行压缩，用以节省磁盘空间，延长磁盘寿命，代价是一点点cpu占用，但极小，对现代硬件来说几乎可以忽略不计。zstd是最平衡的压缩算法，可以像这样zstd:3指定压缩等级，最高15，通常3就可以了。
 
 2. 挂载home子卷
 
@@ -373,7 +374,7 @@ swap大小参考：
 
    ```
    btrfs filesystem mkswapfile --size 64g --uuid clear /mnt/swap/swapfile
-
+   
 2. 启动swap
 
    ```
