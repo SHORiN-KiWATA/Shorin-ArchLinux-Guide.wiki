@@ -216,7 +216,7 @@ sudo pacman -S kdeconnect
 ​		breeze 微风深色，大小30
 - sddm主题
                 
-                breeze
+  breeze
 
 - 登录屏幕
 
