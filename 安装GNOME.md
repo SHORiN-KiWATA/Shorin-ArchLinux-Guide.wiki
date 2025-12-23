@@ -210,9 +210,9 @@ gsettings get org.gnome.desktop.default-applications.terminal exec-arg
 xdg-user-dirs-update
 ```
 
-### 睡眠到硬盘
+### 休眠到硬盘
 
-如果需要睡眠到硬盘功能，且之前设置了硬盘swap的话。
+如果需要休眠到硬盘功能，且之前设置了硬盘swap的话。
 
 查看`/etc/mkinitcpio.conf`这个文件的`HOOKS`部分
 
@@ -242,7 +242,7 @@ xdg-user-dirs-update
       reboot
       ```
 
-   4. 使用命令进行睡眠
+   4. 使用命令进行休眠
 
       ```
       systemctl hibernate

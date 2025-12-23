@@ -117,9 +117,9 @@ sudo flatpak remote-modify flathub --url=https://mirror.sjtu.edu.cn/flathub
 xdg-user-dirs-update
 ```
 w
-### 睡眠到硬盘
+### 休眠到硬盘
 
-如果需要睡眠到硬盘功能，且之前设置了硬盘swap的话。
+如果需要休眠到硬盘功能，且之前设置了硬盘swap的话。
 
 查看`/etc/mkinitcpio.conf`这个文件的`HOOKS`部分
 
@@ -149,7 +149,7 @@ w
       reboot
       ```
 
-   4. 使用命令进行睡眠
+   4. 使用命令进行休眠
 
       ```
       systemctl hibernate
