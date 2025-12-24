@@ -96,7 +96,7 @@ hyprctl monitors all
 vim ~/.config/hypr/hyprland.conf
 ```
 ```
-monitor=eDP-1,2560x144@165,0x0,1.6
+monitor=eDP-1,2560x1440@165,0x0,1.6
 ```
 从左到右分别是 "显示器，分辨率@刷新率，位置，缩放“。位置从左上角第一个像素开始。
 
