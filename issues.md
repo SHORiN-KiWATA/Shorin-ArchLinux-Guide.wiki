@@ -235,3 +235,11 @@ sudo ln -sf $HOME/.config/qt6ct /root/.config/qt6ct
 sudo ln -sf $HOME/.config/kdeglobals /root/.config/kdeglobals
 ```
 
+## gtk4软件无法即时切换主题
+
+可以通过切换暗色浅色的方式做到即时切换
+
+```
+gsettings set org.gnome.desktop.interface color-scheme "prefer-light" && gsettings set org.gnome.desktop.interface color-scheme "prefer-dark"
+```
+
