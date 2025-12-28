@@ -76,7 +76,7 @@ sudo pacman -S fish
 
     `fuzzel`是niri默认的程序启动器
 
-    `alacitty`是niri默认的终端仿真器
+    `alacritty`是niri默认的终端仿真器
 
     `firefox`是linux上最好的浏览器
 
