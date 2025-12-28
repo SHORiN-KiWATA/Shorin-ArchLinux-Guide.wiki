@@ -655,46 +655,7 @@ cmatrix | lolcat
  
 ### 连接网络
 
-有线网自动连接，wifi要自己用命令行工具连接。使用如下命令确认网络连接：
-
-```
-ip a #查看网络连接信息
-ping bilibili.com #确认网络正常
-```
-
-Ctrl+C可以中止正在运行的命令。
-
-- 使用iwctl命令行工具连接wifi（此工具由`iwd`提供）
-
-  1. 启动
-
-     ```
-     iwctl
-     ```
-
-     此时会进入iwctl，提示符会产生变化。
-
-  2. 连接
-
-     ```
-     station wlan0 connect 【此处是你的wifi名字（不能是中文）】
-     ```
-
-  3. 退出iwctl
-
-     ```
-     exit
-     ```
-
-  4. 其他命令
-
-     ```
-     device list #列出设备
-     station wlan0 scan #扫描网络
-     station wlan0 get-networks #列出所有扫描的的wifi
-     station wlan0 show #查看连接状态
-     station wlan0 disconnect #断开连接
-     ```
+新版本archinstall脚本提供了连接网络的功能，可以进iso之后直接运行`archinstall`命令，失败的话重试一下。
 
 ### 可选：更新archinstall
 
@@ -720,7 +681,7 @@ Ctrl+C可以中止正在运行的命令。
    pacman -S archinstall
    ```
 
-### 开启archinstall
+### archinstall安装
 
 ```
 archinstall
@@ -731,7 +692,7 @@ archinstall
 ### Mirrors and repositories 设置镜像源
 
 1. 选择第一项Select regions设置自己的所在地。加载会比较慢，耐心等一等。
-2. 选择第三项optional repositories回车激活multilib。这是32位程序的源。
+2. 选择第三项optional repositories回车激活`multilib`。这是32位程序的源。
 
 ### Disk configuration 磁盘分区 
 
@@ -747,7 +708,7 @@ archinstall
 
    选中刚刚创建的分区，回车设置bootable和esp。
 
-2. 创建swap分区
+2. 可选：创建swap分区
 
    **如果你不需要休眠功能的话跳过这一步**。休眠指的是把系统当前状态写入硬盘，然后电脑完全断电，下一次开机恢复到休眠前的状态。
 
@@ -791,6 +752,8 @@ archinstall
 ### Bootloader引导系统
 
 最常用的是Grub，选Grub就行。有其他需求可以看[archwiki_boot_process](https://wiki.archlinux.org/title/Arch_boot_process)。
+
+如果你要装进移动存储设备的话激活Install to removable location
 
 ### Hostname主机名
 
@@ -860,33 +823,15 @@ tab键选择。要续航选linux，要性能选linux-zen，其他选项有兴趣
 
 安装完成后配置windows和linux的双系统。
 
-1. 选择exit archinstall，退出archinstall
+1. archinstall安装完成后选择chroot
 
-2. 挂载windwos的启动分区
-
-   ```
-   lsblk -pf 列出当前分区情况
-   ```
-
-   找到有ntfs字样的那块盘，win的efi分区通常是那块盘的p1。如果想谨慎一点可以用`fdisk -l`查看详细信息。
-
-   ```shell
-   fdisk -l 
-   ```
-
-   找到后挂载到/mnt下的任意目录即可，为了可读性我挂载到/mn/winboot
-
-   ```shell
-   mount --mkdir /dev/nvme1n1p1 /mnt/winboot 
-   ```
-
-3. arch-chroot 
+2. 安装需要的组件
 
    ```
-   arch-chroot /mnt 进入刚刚安装的系统
+   pacman -S os-prober exfat-utils
    ```
-
-4. 编辑grub的源文件
+   
+3. 编辑grub的源文件
 
    ```
    vim /etc/default/grub
