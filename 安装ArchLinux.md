@@ -4,13 +4,15 @@
 
 3. [脚本安装](#脚本安装)
 
-两种安装方式，按需选择。值得一提的是脚本安装可能会出现意想不到的报错。本文的手动安装部分的讲解要比脚本安装详细，建议阅读。
+手动安装的视频教程：[【从「Linuxmint入门」到「ArchLinux安装详解」桌面端Linux入门的最佳路径】](https://www.bilibili.com/video/BV19DBqB4EY4/?share_source=copy_web&vd_source=1c6a132d86487c8c4a29c7ff5cd8ac50)
+
+两种安装方式，按需选择。脚本安装可能会出现意想不到的报错。新手建议先手动安装，把脚本安装当作重装系统的便利工具，否则日后出现问题自己不会解决。如果手动安装太难，就先使用开箱即用的Arch，比如CachyOS。
 
 我假设你会最基本的电脑操作。如果你不懂的话我简单说一下：方向键可以移动光标进行选择，enter键确认选择、换行、执行命令，esc键退出，backspace删除文本。记住这些就足够了。
 
 ## 重要概念讲解
 
-太长不看的总结：esp的挂载点通常是`/boot`，但是本文为了方便使用btrfs快照功能，挂载到了`/efi`。grub安装路径从默认的`/boot/grub`移动到了`/efi/grub`。
+太长不看的总结：esp（启动分区）的挂载点通常是`/boot`，但是本文为了使用btrfs快照功能将其挂载到了`/efi`。grub安装路径从默认的`/boot/grub`移动到了`/efi/grub`。
 
 ### Linux目录结构
 
@@ -107,13 +109,18 @@ Ctrl+C可以中止正在运行的命令。
      station wlan0 disconnect #断开连接
      ```
 
-### 同步时间
+### 确认开启了NTP（网络时间协议）
 
+运行`timedatectl`，应该会在输出看到NTP已经开启：
+
+```
+NTP service: active
+```
+
+手动开启使用：
 ```shell
 timedatectl set-ntp true 
 ```
-
-这条命令让arch连接到互联网上的公共时间服务器
 
 ### reflector自动设置镜像源
 
@@ -179,13 +186,16 @@ cfdisk /dev/nvme0n1 #选择自己要使用的硬盘进行分区
 
    创建512MB的分区，类型（type）选择efi system。
 
-   PS：也可以直接使用windows的efi，如果使用win的efi分区的话跳过下面格式化efi分区的步骤（windows更新会搞坏linux的引导，建议给linux单独创建efi分区）。
+   PS：也可以直接使用windows的efi，如果使用win的efi分区的话跳过下面格式化efi分区的步骤（windows更新会搞坏linux的引导，建议给linux单独创建efi分区）。如果你的类型里没有efi system说明你的硬盘不是gpt分区表，可以使用`fdisk 设备名`后，（⚠️会删除所有已经存在的分区⚠️）输入`g`回车创建gpt，输入`w`回车保存更改。
 
 3. 根分区
 
    其余空间全部分到一个分区里，类型linux filesystem。
 
+
 #### 格式化分区
+
+通过格式化创建需要的文件系统
 
 1. 再次查看分区情况
 
@@ -210,7 +220,7 @@ cfdisk /dev/nvme0n1 #选择自己要使用的硬盘进行分区
 
 #### 创建btrfs子卷
 
-子卷是btrfs的一个特性，跟快照（相当于存档和回档）有关。通常至少要创建root子卷（存放系统文件）和home子卷（存放用户文件），也就是@和@home。由于这两者是平级关系，所以创建@快照时不会包含@home。这样就可以只恢复系统文件，不影响用户数据。
+子卷是btrfs的一个特性，跟快照（相当于存档和回档）有关。通常至少要创建root子卷（存放系统文件）和home子卷（存放用户文件），根据命名规范取名为@和@home。由于这两者是平级关系，所以创建@快照时不会包含@home。这样就可以只恢复系统文件，不影响用户数据。
 
 - 挂载
 
@@ -302,7 +312,7 @@ btrfs-progs是btrfs文件系统的管理工具
 
 pacstrap命令是把软件安装到指定的根目录下。
 
-注意：如果你使用的是marvell的无线网卡，这里要额外安装linux-firmware-marvell，否则进系统找不到网卡。
+注意：如果你使用的是marvell的无线网卡，这里要额外安装`linux-firmware-marvell`，否则进系统找不到网卡。
 
 ### 安装必要的功能性软件
 
@@ -347,9 +357,9 @@ vim是以键盘操作为核心理念的文本编辑器
 
 [Swap - Manjaro](https://wiki.manjaro.org/index.php/Swap)
 
-swap与虚拟内存有关。如果设置了硬盘swap的话还可以使用休眠功能能。休眠指的是把系统当前状态写入硬盘，然后电脑完全断电，下一次开机恢复到休眠前的状态。硬盘swap有swap分区或者swap文件两种方式，前者配置更简单，后者配置稍复杂，但是更加灵活。这里采用交换文件的方式。
+swap用来存放内存中的冷数据，提高电脑的运行速度。还能把硬盘当作虚拟内存使用。设置了硬盘swap还可以使用休眠功能。休眠指的是把系统当前状态写入硬盘，然后电脑完全断电，下一次开机恢复到休眠前的状态。硬盘swap有swap分区或者swap文件两种方式，前者配置更简单，后者配置稍复杂，但是更加灵活。这里采用交换文件的方式。
 
-如果你不需要休眠功能的话别设置硬盘swap，后续会有将内存用作swap的设置。
+内存swap比硬盘swap更合适现代设备，如果你不需要休眠功能的话跳过这一步，后续会有将内存用作swap的设置（zram）。
 
 swap大小参考：
 
@@ -470,7 +480,9 @@ passwd
 
 ### 安装引导程序
 
-就像前面[重要概念讲解](#重要概念讲解)部分说的那样，根据esp挂载点和个人需求的不同，bootloader的选择也会不同。这里安装最常用的grub，采用的是esp挂载点为`/efi`，grub装进esp的方案。
+这是uefi引导的安装方式，如果你是bios设备请看archwiki的grub页面。
+
+就像前面[重要概念讲解](#重要概念讲解)部分说的那样，根据esp挂载点和个人需求的不同，bootloader的选择也会不同。这里安装最常用的grub，采用的是esp挂载点为`/efi`且grub装进esp的方案。
 
 1. 安装必要的软件包
 
@@ -480,7 +492,7 @@ passwd
 
    `efibootmgr` 管理uefi启动项；
    
-   `os-prober`和`exfat-utils` 用来搜索win11。
+   `os-prober`和`exfat-utils` 用来搜索win11（不配置双系统的话可以不装）。
 
 
 2. 安装grub
@@ -550,6 +562,53 @@ passwd
    ```
 
    大多数程序会默认检测`/boot/grub`作为grub的安装位置，所以创建一个链接方便使用。
+
+
+### zram
+
+zram将内存的一部分空间用作交换空间，如果你没有配置swap，请一定配置zram。如果配置了swap的话可以不配置zram。
+
+1. 安装zram-generator
+
+   ```
+   sudo pacman -S zram-generator
+   ```
+
+2. 编辑配置文件
+
+   ```
+   sudo vim  /etc/systemd/zram-generator.conf
+   ```
+
+   ```
+   [zram0]
+   zram-size = ram
+   compression-algorithm = zstd 
+   ```
+   `zram-size`设置最多存储多少数据，注意这里设置的是压缩之前的大小。
+
+   `compression-algorithm`这一行设置使用zstd算法。
+
+3. 禁用zswap
+
+   zswap是swap的缓存。需要交换的数据在存入交换空间之前会先被zswap压缩后暂时放进内存里。和zram功能重复且引入了复杂性，故禁用。
+
+   ```
+   sudo vim /etc/default/grub
+   ```
+
+   在GRUB_CMDLINE_LINUX_DEFAULT=""里写入zswap.enabled=0
+
+   ```
+   GRUB_CMDLINE_LINUX_DEFAULT="... zswap.enabled=0 ... "
+   ```
+
+4. 重新生成grub的配置文件
+
+   ```
+   sudo grub-mkconfig -o /efi/grub/grub.cfg
+   ```
+
 
 ### 退出chroot
 
