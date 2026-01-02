@@ -1172,6 +1172,45 @@ sudo pacman -S brightnessctl
 以上就是本文全部的配置了，其他配置可以空闲的时候自己阅读niri的文档。niri已经很久没有发布新的发行版本了，所以下一次应该会是一个大更新，可以关注一下niri的gitrepo的动态。
 
 
+## 设置overview背景壁纸
+
+安装任意壁纸程序，这里以swww为例。
+
+1. 启用壁纸程序
+
+    swww可以同时运行多个不同namespace的守护进程，所以我们可以创建一个专门用于overview壁纸的swww守护进程。
+
+    ```
+    swww-daemon -n overview
+    ```
+
+2. 获取layer的namespace
+
+    ```
+    niri msg layers
+    ```
+    会找到swww-daemonoverview这个layer
+
+3. niri配置文件里设置layer规则
+
+    通过`place-within-backdrop true`这个规则把刚刚运行的壁纸程序放进overview
+
+    ```
+    layer-rule{
+    match namespace="swww-daemonoverview"
+    place-within-backdrop true
+    }
+    ```
+4. 设置一个喜欢的壁纸
+    
+    需要用`-n`选项指定overview的swww守护进程
+
+    ```
+    swww img 你喜欢的壁纸.png -n overview
+    ```
+
+然后你就可以发挥想象力了。比如利用`imagemagick`提供的`magick`命令自动把当前壁纸处理成模糊、暗色版本放进overview之类的。
+
 ## 可选：大写锁定显示
 
 - swayosd
