@@ -561,32 +561,17 @@ niri配置文件默认设置了一个Mod+Alt+L锁屏的快捷键，可以搜索s
 
 [ArchWiki-Bluetooth](https://wiki.archlinux.org/title/Bluetooth)
 
-hyprland的文档我使用了blueman，这里玩点不一样的，使用blueberry
+hyprland的文档我使用了blueman，这里玩点不一样的，使用bluetui。（blueberry已经过时）
 
 ```
-sudo pacman -S --needed bluez blueberry
+sudo pacman -S --needed bluez bluetui
 ```
 
 ```
 sudo systemctl enable --now bluetooth
 ```
 
-`blueberry`可以打开图形界面
-
-## 性能模式切换工具 power-profiles-daemon
-
-性能模式切换，有三个档位，一般平衡档位就够用了，也不需要调节风扇什么的。后面安装的waybar会提供一个切换性能模式的模块。
-
-```
-sudo pacman -S power-profiles-daemon
-```
-
-```
-sudo systemctl enable --now power-profiles-daemon 
-```
-
-这个易用而且足够，不建议使用tlp或者auto-cpufreq，功耗上不会有明显区别。如果想折腾的话可以看[附录-tlp相关](附录#tlp相关)。
-
+`bluetui`可以打开终端交互界面
 
 ## 剪贴板
 
@@ -743,42 +728,6 @@ wl-paste | satty -f -
 
 这个方法使用时先用niri的截图工具截图（不论全屏、选择区域、聚焦窗口截图都可以），然后按下这个快捷键手动让satty读取剪贴板里的那张截图。最可控，最简单，无性能开销。
 
-## 音视频固件和服务
-
-1. 可选：安装音视频固件
-
-   ```
-   sudo pacman -S --needed sof-firmware alsa-ucm-conf alsa-firmware 
-   ```
-
-   `sof-firmware`为现代音视频设备提供固件，通常装这个就可以了
-
-   `alsa-ucm-conf`提供必要的配置文件
-
-   `alsa-firmware`为不常见或者较旧的设备提供固件
-
-2. 安装音视频服务
-
-   ```
-   sudo pacman -S --needed pipewire wireplumber pipewire-pulse pipewire-alsa pipewire-jack 
-   ```
-   `pipewire`是由redhat主导开发的现代音视频服务
-
-   `wireplumber`会智能管理pipewire
-
-   `pipewire-pulse pipewire-alsa pipewire-jack`分别为pulseAudio、ALSA、JACK提供兼容
-
-3. 启用服务
-
-   ```
-   systemctl --user enable --now pipewire pipewire-pulse wireplumber
-   ```
-
-4. 安装gui
-
-   ```
-   sudo pacman -S pavucontrol
-   ```
 
 ## 屏幕分享
 
@@ -809,21 +758,11 @@ spawn-sh-at-startup "dbus-update-activation-environment --systemd WAYLAND_DISPLA
 sudo pacman -S flatpak gnome-software
 ```
 
-- 更换国内源（这里举例的是上交大的源）
-
-```
-sudo flatpak remote-modify flathub --url=https://mirror.sjtu.edu.cn/flathub
-```
-
-需要重启电脑
-
-## alt+tab切换窗口(niriswitcher)
+## alt+tab切换窗口
 
 - niri自带
 
-    y
-
-
+    https://github.com/YaLTeR/niri/wiki/Configuration:-Recent-Windows
 
 - 可选：niriswitcher
 
@@ -1283,6 +1222,6 @@ sudo pacman -S brightnessctl
 
 - 重启电脑
 
-### 接下来你可以按照自己的需求决定安装什么软件。当然，你也可以选择参考我的。为了防止安装出现问题，建议先配置快照
+### 接下来你可以按照自己的需求决定安装什么软件。当然，你也可以选择参考我的。
 
-## 下一节：[快照](快照)
+## 下一节：[软件安装相关](软件安装相关)

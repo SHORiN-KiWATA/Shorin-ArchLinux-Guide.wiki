@@ -89,80 +89,10 @@
 4. 重新登录即可激活
 
 
-### 音视频固件和服务
-
-1. 可选：安装音视频固件
-
-   ```
-   sudo pacman -S --needed sof-firmware alsa-ucm-conf alsa-firmware 
-   ```
-
-   `sof-firmware`为现代音视频设备提供固件，通常装这个就可以了
-
-   `alsa-ucm-conf`提供必要的配置文件
-
-   `alsa-firmware`为不常见或者较旧的设备提供固件
-
-2. 安装音视频服务
-
-   ```
-   sudo pacman -S --needed pipewire wireplumber pipewire-pulse pipewire-alsa pipewire-jack 
-   ```
-
-   `pipewire`是由redhat主导开发的现代音视频服务
-
-   `wireplumber`会智能管理pipewire
-
-   `pipewire-pulse pipewire-alsa pipewire-jack`分别为pulseAudio、ALSA、JACK提供兼容
-
-3. 启用服务
-
-   ```
-   systemctl --user enable --now pipewire pipewire-pulse wireplumber
-   ```
-
-4. 可选：安装gui
-
-   ```
-   sudo pacman -S pavucontrol
-   ```
-
-### 性能模式切换工具 power-profiles-daemon
-
-性能模式切换，有三个档位，performance性能、balance平衡、powersave节电。一般平衡档位就够用了，也不需要调节风扇什么的。
-
-```
-sudo pacman -S power-profiles-daemon
-```
-
-```
-sudo systemctl enable --now power-profiles-daemon 
-```
-
-这个易用而且足够，不建议使用tlp或者auto-cpufreq，功耗上不会有明显区别。如果想折腾的话可以看[附录-tlp相关](附录#tlp相关)。
-
-### 启用蓝牙
-
-```
-sudo pacman -S --needed bluez
-```
-
-```
-sudo systemctl enable --now bluetooth
-```
-
 ### 安装高级网络配置工具nm-connection-editor
 
 ```
 sudo pacman -S --needed nm-connection-editor dnsmasq
-```
-
-### 更换flatpak国内源
-
-这里举例的是上交大的源，要使用其他的可以自行浏览器搜索。
-
-```
-sudo flatpak remote-modify flathub --url=https://mirror.sjtu.edu.cn/flathub
 ```
 
 ### 可变刷新率和分数缩放
@@ -250,4 +180,4 @@ xdg-user-dirs-update
 
 ### 接下来你自己根据需求决定安装什么软件，进行什么配置。当然，你也可以选择参考我的。
 
-## 下一节：[快照](快照)
+## 下一节：[软件安装相关](软件安装相关)

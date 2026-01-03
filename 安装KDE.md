@@ -56,104 +56,12 @@
 
   4. 登出
 
-### 音视频固件和服务
-
-1. 可选：安装音视频固件
-
-   ```
-   sudo pacman -S --needed sof-firmware alsa-ucm-conf alsa-firmware 
-   ```
-
-   `sof-firmware`为现代音视频设备提供固件，通常装这个就可以了
-
-   `alsa-ucm-conf`提供必要的配置文件
-
-   `alsa-firmware`为不常见或者较旧的设备提供固件
-
-2. 安装音视频服务
-
-   ```
-   sudo pacman -S --needed pipewire wireplumber pipewire-pulse pipewire-alsa pipewire-jack 
-   ```
-
-   `pipewire`是由redhat主导开发的现代音视频服务
-
-   `wireplumber`会智能管理pipewire
-
-   `pipewire-pulse pipewire-alsa pipewire-jack`分别为pulseAudio、ALSA、JACK提供兼容
-
-3. 启用服务
-
-   ```
-   systemctl --user enable --now pipewire pipewire-pulse wireplumber
-   ```
-
-### 启用蓝牙 
-
-kde的蓝牙前端由`bluedevil`提供，`plamsa-meta`已经包含，开启服务即可。
-
-```
-sudo systemctl enable --now bluetooth
-```
-
-### 性能模式切换
-
-```
-sudo pacman -S power-profiles-daemon
-sudo systemctl enable --now power-profiles-daemon
-```
-
-### 更换flatpak国内源
-
-这里举例的是上交大的源，要使用其他的可以自行浏览器搜索。
-
-```
-sudo flatpak remote-modify flathub --url=https://mirror.sjtu.edu.cn/flathub
-```
-
 ### 生成home下目录（如果没有的话）
 
 ```
 xdg-user-dirs-update
 ```
-w
-### 休眠到硬盘
 
-如果需要休眠到硬盘功能，且之前设置了硬盘swap的话。
-
-查看`/etc/mkinitcpio.conf`这个文件的`HOOKS`部分
-
-- 如果是`HOOKS(base systemd....)`的话无须手动配置
-
-- 如果是`HOOKS(base udev.....)`的话
-
-   1. 添加hook
-
-      ```
-      sudo vim /etc/mkinitcpio.conf
-      ```
-
-      ```
-      在HOOKS()内添加resume,注意需要添加在udev的后面
-      ```
-
-   2. 重新生成initramfs
-
-      ```
-      sudo mkinitcpio -P
-      ```
-
-   3. 重启电脑
-
-      ```
-      reboot
-      ```
-
-   4. 使用命令进行休眠
-
-      ```
-      systemctl hibernate
-      ```
 
 ## issue--KDE开机会卡住，必须重启sddm才好
 
@@ -161,4 +69,4 @@ w
 
 ### 接下来你自己根据需求决定安装什么软件，进行什么配置。当然，你也可以选择参考我的。
 
-## 下一节：[快照](快照)
+## 下一节：[软件安装相关](软件安装相关)

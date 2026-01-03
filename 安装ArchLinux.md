@@ -36,7 +36,7 @@ Linux的目录是由`/`左斜杠开头的树状结构，所以`/`被称为根目
 
 [archwiki_arch_boot_process](https://wiki.archlinux.org/title/Arch_boot_process#Boot_loader)
 
-引导程序，用来引导系统启动。grub最为常用。arch用户也有很多使用systemd-boot，这个引导程序非常精简。其他也有很多，有兴趣的可以看archwiki的介绍。
+引导程序，用来引导系统启动。grub最为常用。其他也有很多，有兴趣的可以看archwiki的介绍。
 
 ### EFI系统分区（ESP） 
 
@@ -149,7 +149,7 @@ pacman是包管理器，管理软件的安装、卸载之类的
 
 ### 可选：探索Linux文件
 
-如果你有兴趣，可以安装一个终端管理器查看当前Live环境的目录。
+我们从u盘加载的其实也是一个archlinux系统，称为live环境。如果你有兴趣，可以安装一个终端管理器查看当前Live环境的目录。（btw，我把live环境称作icu）
 
 ```
 pacman -S yazi
@@ -165,7 +165,25 @@ yazi
 
 此时应该会处在一个空的/root目录，按左方向键切换到上级目录。
 
-左中右三块区域，左边是上级目录，中间是当前目录，右边是下级目录。上下左右键切换（或者使用vim key，jkhl对应上下左右）。想看什么自己决定吧。
+左中右三块区域，左边是上级目录，中间是当前目录，右边是下级目录。上下左右键切换（或者使用vim key，jkhl对应上下左右）。
+
+我重点提几个。
+
+- `/bin` 存放二进制可执行文件，可以找到我们之前运行过的`pacman` `timedatectl` `reflector`之类的命令
+
+- `/dev` 存放硬件设备对应的文件。（是的，硬件在linux上也以文件的形式存在）
+
+- `/etc` 系统级配置文件。比如pacman包管理器的配置、grub引导程序的配置等等。
+
+- `/home` 普通用户的家目录，存放用户数据。如果新建了一个名叫shorin的用户，那么他的所有文件都会存放在`/home/shorin`
+
+- `/boot` 存放内核、initramfs（系统初始化相关）等文件。这个目录下的文件和系统的启动息息相关。
+
+- `/mnt` 用来手动临时挂在外部存储设备，比如我们接下来安装系统要使用的系统分区。
+
+- `/tmp` 这里面的数据存储在内存中，重启后会消失。
+
+其他的目录有兴趣的可以自己了解一下。
 
 q键退出yazi。ctrl+L清屏。
 
@@ -186,7 +204,9 @@ cfdisk /dev/nvme0n1 #选择自己要使用的硬盘进行分区
 
    创建512MB的分区，类型（type）选择efi system。
 
-   PS：也可以直接使用windows的efi，如果使用win的efi分区的话跳过下面格式化efi分区的步骤（windows更新会搞坏linux的引导，建议给linux单独创建efi分区）。如果你的类型里没有efi system说明你的硬盘不是gpt分区表，可以使用`fdisk 设备名`后，（⚠️会删除所有已经存在的分区⚠️）输入`g`回车创建gpt，输入`w`回车保存更改。
+   如果你的类型里没有efi system说明你的硬盘不是gpt分区表，可以使用`fdisk 设备名`后，（⚠️会删除所有已经存在的分区⚠️）输入`g`回车创建gpt，输入`w`回车保存更改。
+
+   PS：也可以直接使用windows的efi，如果使用win的efi分区的话跳过下面格式化efi分区的步骤（windows更新会搞坏linux的引导，建议给linux单独创建efi分区）。
 
 3. 根分区
 
@@ -220,7 +240,7 @@ cfdisk /dev/nvme0n1 #选择自己要使用的硬盘进行分区
 
 #### 创建btrfs子卷
 
-子卷是btrfs的一个特性，跟快照（相当于存档和回档）有关。通常至少要创建root子卷（存放系统文件）和home子卷（存放用户文件），根据命名规范取名为@和@home。由于这两者是平级关系，所以创建@快照时不会包含@home。这样就可以只恢复系统文件，不影响用户数据。
+子卷是btrfs的一个特性，跟快照有关。通常至少要创建root子卷（存放系统文件）和home子卷（存放用户文件），根据命名规范取名为@和@home。由于这两者是平级关系，所以创建@快照时不会包含@home。这样就可以只恢复系统文件，不影响用户数据。
 
 - 挂载
 
@@ -228,12 +248,9 @@ cfdisk /dev/nvme0n1 #选择自己要使用的硬盘进行分区
   mount -t btrfs /dev/nvme0n1p2（根分区名） /mnt
   ```
 
-  ```
-  mount 挂载命令
-  -t 指定文件系统
-  ```
-
-  /mnt是根目录下的子目录，用于手动临时挂载外部设备。我们之前从u盘加载的其实也是一个的archlinux系统，称为live环境。这里的/mnt就是u盘系统（live环境）的/mnt目录。这条命令把/dev/nvme0n1p2分区挂载到了/mnt目录，而/dev/nvme0n1p2是我们将要安装的系统的根分区，这意味着/mnt成为了我们将要安装的系统的根目录。
+  mount 挂载命令；-t 指定文件系统
+  
+  这条命令把/dev/nvme0n1p2分区挂载到了/mnt目录，而/dev/nvme0n1p2是我们将要安装的系统的根分区，这意味着/mnt成为了我们将要安装的系统的根目录。
 
 - 创建子卷
 
@@ -329,13 +346,14 @@ amd-ucode 是微码，用来修复和优化cpu，intel用户安装intel-ucode
 
 #### vim文本编辑器基础操作
 
-vim是以键盘操作为核心理念的文本编辑器
+vim是以键盘操作为核心理念的文本编辑器，很陌生，但是绝对值得一学。
 
-`/`左斜杠进如搜索模式，回车跳转到搜索到的第一个，`n`n键跳转到搜索到的下一个，`Shift+n`跳转到搜索到的上一个；
 
 `i `键进入编辑模式；
 
-`esc` 退出编辑模式；
+`esc` 回到普通模式；
+
+`/`左斜杠进入搜索模式，回车跳转到搜索到的第一个，`n`n键跳转到搜索到的下一个，`Shift+n`跳转到搜索到的上一个；
 
 `:w` 冒号小写w写入；
 
@@ -380,6 +398,7 @@ swap大小参考：
 | 128      | 11             | 139            | 256              |
 | 256      | 16             | 272            | 512              |
 
+
 1. 创建swap文件
 
    ```
@@ -397,13 +416,12 @@ swap大小参考：
 
 ```shell
 genfstab -U /mnt > /mnt/etc/fstab
-```
 
-```
-genfstab（生成文件系统表）
--U 用uuid指定分区
- > 大于号代表输出结果覆盖写入到有右边的文件里
- 如果是>>两个大于号则代表追加写入
+
+# genfstab（生成文件系统表）
+# -U 用uuid指定分区
+# > 大于号代表输出结果覆盖写入到有右边的文件里
+# 如果是>>两个大于号则代表追加写入
 ```
 
 ### 更换根目录（change root）
@@ -422,11 +440,14 @@ arch-chroot /mnt
 ln -sf /usr/share/zoneinfo/Asia/Shanghai /etc/localtime
 ```
 
+```
+hwclock --systohc 
+```
+
 ln 是link的缩写，-s代表跨文件系统的软链接，-f代表强制执行，所以这条命令的意思是在/etc/目录下创建/usr/.../Shanghai这个文件的链接，取名为localtime。zoneinfo里面包含了所有可用时区的文件，localtime是系统确认时间的依据。（顺便一提，`timedatectl set-timezone "Aisa/Shanghai"`是一样的效果，不知道为什么archwiki没有用）
 
-```
-hwclock --systohc #系统时钟写入主板硬件时钟
-```
+`hwclock --systohc `生成调节时间误差的文件。
+
 
 ### 本地化设置
 
@@ -458,7 +479,7 @@ hwclock --systohc #系统时钟写入主板硬件时钟
 
    `esc`退出编辑模式；`:wq`保存并退出。
 
-   `/etc/locale.conf`这个文件是系统级的语言设置，`zh_CN.UTF-8`是中文，但是会导致tty的文件变成豆腐块，所以不建议这么做。后续安装完桌面环境后通过桌面环境提供的选项在用户空格修改系统语言即可。例如通过AccountService的偏好储存功能，你上次登录的会话、系统语言等内容都会存在`/var/lib/AccountService/users/你的用户名`这个文件里面。没有显示管理器的话可以在`~/.config/locale.conf`写入中文设置，覆盖掉`/etc/locale.conf`的设置。
+   `/etc/locale.conf`这个文件是系统级的语言设置，`zh_CN.UTF-8`是中文，但是会导致tty的文件变成豆腐块，所以不建议这么做。后续安装完桌面环境后通过桌面环境提供的选项在用户空间修改系统语言即可。例如通过AccountService的偏好储存功能，你上次登录的会话、系统语言等内容都会存在`/var/lib/AccountService/users/你的用户名`这个文件里面。没有显示管理器的话可以在`~/.config/locale.conf`写入中文设置，覆盖掉`/etc/locale.conf`的设置。
 
 ### 设置主机名
 
@@ -708,15 +729,18 @@ cmatrix | lolcat
 
 
 
-## 脚本安装
+## 脚本安装（这节内容待更新）
 
- 这部分是arch自带的archinstall脚本使用教程。这里有一个国人做的安装脚本，有兴趣的可以尝试：[Arch Installer For Chinese 脚本](https://github.com/SZ-XY/AIFC)
+
+这部分是arch自带的archinstall脚本使用教程。
  
 ### 连接网络
 
 新版本archinstall脚本提供了连接网络的功能，可以进iso之后直接运行`archinstall`命令，失败的话重试一下。
 
 ### 可选：更新archinstall
+
+如果你的archinstall提示有更新，可以用这个方法更新
 
 1. 更新数据库
 

@@ -4,7 +4,7 @@
 
 [系统时间 - Arch Linux 中文维基](https://wiki.archlinuxcn.org/wiki/%E7%B3%BB%E7%BB%9F%E6%97%B6%E9%97%B4)
 
-Linux会把硬件时间改成标准UTC时间，然后根据系统设置的时区对UTC时间进行加减后显示出来。Windows默认读取硬件时间作为本地时间，所以此时你Windows显示的时间就变成了标准UTC，表面上看就像是windows时间错乱了。
+Linux把主板时间改成标准UTC时间，然后根据系统设置的时区对UTC时间进行加减后显示出来。Windows直接读取主板时间显示出来，所以此时你Windows显示的时间就变成了UTC时间，表面上看就像是windows时间错乱了。
 
 Windows下管理员身份打开powershell 运行
 
@@ -22,7 +22,7 @@ Reg add HKLM\SYSTEM\CurrentControlSet\Control\TimeZoneInformation /v RealTimeIsU
 
 `/d 1` /d指定具体的值，1代表启用
 
-上面这条命令修改注册表，让Windows采用和Linux相同的策略，默认硬件时间为UTC，根据系统设置的时区进行相应的加减后再显示。
+上面这条命令修改注册表，让Windows采用和Linux相同的策略，默认主板时间为UTC，根据系统设置的时区进行相应的加减后再显示。
 
 另一种方法是让Linux使用本地时间`timedatectl set-local-rtc 1`，我没试过，说不定会在日志、定时任务之类的地方出问题。由于我主要使用Linux，所以使用上面的方法。
 
@@ -40,24 +40,32 @@ Reg add HKLM\SYSTEM\CurrentControlSet\Control\TimeZoneInformation /v RealTimeIsU
 ### 方法一 ：压缩卷（没有u盘使用这个方法）
 
 1. windows系统内win+x键，选择磁盘管理。找到想安装archlinux的位置，右键选择压缩卷，空出磁盘空间。
+
 2. 右击空出的空间选择新增简单卷，大小设置为4096MB（足够装下iso里面的文件就行），盘符随意，格式化选择FAT32。
+
 3. 双击打开iso，把里面的内容粘贴进刚刚新建的盘符里。
 
 ### 方法二：ventoy
 
-[ventoy/Ventoy: A new bootable USB solution.](https://github.com/ventoy/Ventoy)
+[ventoy/Ventoy: A new bootable USB solution.](https://www.ventoy.net/cn/index.html)
 
 ventoy制作的系统盘可以存放多个系统镜像，推荐。
 
-不知道怎么下载的话下载[图吧工具箱](https://www.tbtool.cn/)，在“其他工具”页面里有ventoy
+不知道怎么下载的话下载[图吧工具箱](https://www.tbtool.cn/)，在“其他工具”页面里有ventoy。
+
+制作系统盘会格式化u盘，记得备份数据。
 
 ## 关闭windows快速启动
 
 搜索电源 --> 选择电源计划 --> 选择电源按钮的功能 → 更改当前不可用的设置 → 确认关闭了快速启动
 
+## 关闭windows的Bitlocker
+
+设置里搜索到后关闭。
+
 ## 进BIOS关闭安全启动
 
-进入BIOS关闭安全启动（security boot）。不同的机器进bios方法不同，现代电脑通常是esc、f2、delete，如果不行的查找一下自己主板进bios的方法。
+重启电脑进入BIOS关闭安全启动（security boot）。不同的机器进bios方法不同，现代电脑通常是esc、f2、delete，如果不行的查找一下自己主板进bios的方法。
 
 ## 选择启动项
 
@@ -65,6 +73,6 @@ ventoy制作的系统盘可以存放多个系统镜像，推荐。
 
 ### BIOS和UEFI
 
-本文[安装Archlinux](安装ArchLinux)一节只包含UEFI+GPT环境下的安装，不涉及BIOS+MBR下安装。如果你的设备不支持UEFI，在安装引导程序的部分会有不同。
+本文[安装Archlinux](安装ArchLinux)一节只包含UEFI固件下的安装，不涉及BIOS下的安装。如果你的设备不支持UEFI，在安装引导程序的部分会有不同。
 
 ## 下一节：[Archlinux安装教程](安装ArchLinux)

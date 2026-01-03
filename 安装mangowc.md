@@ -237,44 +237,6 @@ mangowc可以在配置里通过`exec-once`设置软件自动启动，也可以�
 
 3. 重启mangowc
 
-## 音视频固件和服务
-
-1. 可选：安装音视频固件
-
-   ```
-   sudo pacman -S --needed sof-firmware alsa-ucm-conf alsa-firmware 
-   ```
-
-   `sof-firmware`为现代音视频设备提供固件，通常装这个就可以了
-
-   `alsa-ucm-conf`提供必要的配置文件
-
-   `alsa-firmware`为不常见或者较旧的设备提供固件
-
-2. 安装音视频服务
-
-   ```
-   sudo pacman -S --needed pipewire wireplumber pipewire-pulse pipewire-alsa pipewire-jack 
-   ```
-
-   `pipewire`是由redhat主导开发的现代音视频服务
-
-   `wireplumber`会智能管理pipewire
-
-   `pipewire-pulse pipewire-alsa pipewire-jack`分别为pulseAudio、ALSA、JACK提供兼容
-
-3. 启用服务
-
-   ```
-   systemctl --user enable --now pipewire pipewire-pulse wireplumber
-   ```
-
-4. 安装gui
-
-   ```
-   sudo pacman -S pavucontrol
-   ```
-
 ## GUI文档管理器
 
 [Xfce4-Projects](https://www.xfce.org/projects)
@@ -775,4 +737,4 @@ env=LC_MESSAGES,zh_CN.UTF-8
 
 - [中文输入法](中文输入法)
 
-- [flatpak软件商城](软件安装相关)
+## 下一节：[软件安装相关](软件安装相关)
