@@ -35,11 +35,11 @@ sudo pacman -S hyprland kitty wofi firefox
 
 - 基础使用方法
 
-   tty运行`hyprland`命令打开会话，或者在显示管理器切换为hyprland会话。super+Q打开kitty；super+R打开wofi；super+C关闭窗口。
+   tty运行`start-hyprland`命令打开会话，或者在显示管理器切换为hyprland会话。super+Q打开kitty；super+R打开wofi；super+C关闭窗口。
 
 - 修改默认终端
 
-   1. 运行一次`hyprland`生成默认配置文件
+   1. 运行一次`start-hyprland`生成默认配置文件
 
    2. super+M退出hyprland
 
