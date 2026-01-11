@@ -12,51 +12,56 @@
 
 ## 重要概念讲解
 
-太长不看的总结：esp（启动分区）的挂载点通常是`/boot`，但是本文为了使用btrfs快照功能将其挂载到了`/efi`。grub安装路径从默认的`/boot/grub`移动到了`/efi/grub`。
+太长不看的总结：ESP（启动分区）的挂载点通常是`/boot`，但是本文为了使用btrfs快照功能将其挂载到了`/efi`。grub安装路径从默认的`/boot/grub`移动到了`/efi/grub`。
 
-### Linux目录结构
+- Linux目录结构
 
-Linux的目录是由`/`左斜杠开头的树状结构，所以`/`被称为根目录（root目录）。例如`/home`就是根目录下的home目录，`/home/shorin`就是根目录下的home目录里面的shorin目录。
+   Linux的目录是由`/`左斜杠开头的树状结构，所以`/`被称为根目录（root目录）。例如`/home`就是根目录下的home目录，`/home/shorin`就是根目录下的home目录里面的shorin目录。
 
-### 挂载
+- 挂载
 
-意思是把硬盘分区对应到某个目录。
+   意思是把硬盘分区对应到某个目录。
 
-#### 挂载点（mount point）
+- 挂载点（mount point）
 
-假设把/dev/nvme0n1这个设备挂载到/home目录，那就称/dev/nvme0n1的挂载点为/home。
+   假设把/dev/nvme0n1这个设备挂载到/home目录，那就称/dev/nvme0n1的挂载点为/home。
 
-### 文件系统
+- 文件系统
 
-[archwiki file system](https://wiki.archlinux.org/title/File_systems)
+   [archwiki file system](https://wiki.archlinux.org/title/File_systems)
 
-文件系统决定了文件的存放和检索方式，不同的文件系统有不同的功能和特性。本文使用btrfs文件系统，最大的特点是快照（相当于存档和回档）。
+   文件系统决定了文件的存放和检索方式，不同的文件系统有不同的功能和特性。本文使用btrfs文件系统，最大的特点是快照（相当于存档和回档）。
 
-### Bootloader引导程序
+- Bootloader引导程序
 
-[archwiki_arch_boot_process](https://wiki.archlinux.org/title/Arch_boot_process#Boot_loader)
+   [archwiki_arch_boot_process](https://wiki.archlinux.org/title/Arch_boot_process#Boot_loader)
 
-引导程序，用来引导系统启动。grub最为常用。其他也有很多，有兴趣的可以看archwiki的介绍。
+   引导程序，用来引导系统启动。Grub最为常用。
 
-### EFI系统分区（ESP） 
+- EFI系统分区（ESP） 
 
-[efi system partition](https://wiki.archlinux.org/title/EFI_system_partition)
+   [efi system partition](https://wiki.archlinux.org/title/EFI_system_partition)
 
-用于存放.efi文件，这是启动系统的“第一把钥匙”。esp的文件系统必须是FAT。
+   一个特殊的分区，用于存放.efi文件，这是启动系统的“第一把钥匙”，系统必须是FAT。
 
 ### ESP挂载点
 
- 常用挂载点为/boot、/boot/efi和/efi。
+常用挂载点为`/boot`、`/boot/efi`和`/efi`。具体挂载到哪里要看情况。
 
-/boot是最典型的挂载点，很多bootloader程序只有esp挂载点为/boot时才能正常工作。由于/boot还存放着内核文件，所以/boot做挂载点需要分配较大空间。
+- 因素一：硬盘空间
 
-使用Grub和rEFind时，esp挂载点可以是任意位置，但通常是/boot/efi或者/efi。因为/boot/efi会复杂化挂载过程，所以此时的推荐挂载点为/efi。注意，这种情况下无法使用systemd-boot，
+   `/boot`是最典型的挂载点，很多Bootloader程序只有ESP挂载点为`/boot`时才能正常工作，但是`/boot`存放着系统启动和初始化相关的文件，需要分配较大空间。`/boot/efi`和`/efi`没有这个问题。
 
-影响esp挂载点选择的另一大因素是btrfs的快照功能。esp必须使用FAT文件系统，挂载点为/boot，则无法使用btrfs快照记录和恢复/boot。假设创建快照时的内核版本是6.16，然后更新到了6.17，然后用快照进行回档。此时你的系统文件会被恢复到6.16，但是/boot里的内核文件仍然是6.17，版本不一致导致系统无法正常启动。所以如果要使用btrfs快照，/boot必须是btrfs文件系统。虽然也有完全备份/boot的用法，但是都很繁琐，不如直接把/boot包含进btrfs。
+- 因素二：文件系统
 
-另外，这种情况下grub也会产生问题。grub处于btrf文件系统时无法在引导阶段无法在写入grubenv，导致无法使用启动项记忆等功能。最简单的解决办法是把grub装进esp。注意，grub在esp内意味着无法被快照，假设你创建快照时的内核只有linux，然后你安装了linux-zen内核并更新了grub的配置文件使grub多出了linux-zen的启动项。接着你使用快照回滚到了没有安装linux-zen的状态，但grub的配置文件并没有更新，grub中的linux-zen因此成为“幽灵启动项”。手动更新一次grub的配置文件即可解决这个问题。如果不在意记忆启动项之类的功能，可以保持默认安装位置（`/boot/grub`）达成全盘快照。我需要记忆启动项功能，所以本文采用grub装进esp的方案。
+   ESP必须使用FAT文件系统，无法被btrfs快照记录和恢复，所以使用btrfs文件系统时ESP不能挂载到`/boot`。
+   
+   假设创建快照时的内核版本是6.16，然后更新到了6.17，然后用快照回档。此时你的系统文件会被恢复到6.16，但是`/boot`里的内核文件和initramfs因为存储在FAT文件系统导致没能回档，版本仍然是6.17。两者版本不一致导致系统无法正常启动。为了避免这种情况，使用btrfs时ESP的挂载点应该是`/boot/efi`或者`/efi`。因为`/efi`是扁平布局更加简洁，所以此时的推荐挂载点为`/efi`。
 
-顺便一提，esp挂载点为/efi，grub装进esp，这个方案的esp内只存放.efi文件和grub的文件，文件大小加起来只有17MB左右，所以分配给esp的空间可以非常非常小，但是我依旧选择给esp分512MB，奢侈！
+   
+   另外，Grub无法在系统启动初期写入Btrfs上的文件，导致启动项记忆等功能失效，所以Grub不能存储在Btrfs上。最简单的解决办法是把grub装进ESP。但这又会产生新的问题，grub在ESP内意味着无法被快照，假设你创建快照时的内核只有linux，然后你安装了linux-zen内核并更新了grub的配置文件使grub多出了linux-zen的启动项。接着你使用快照回滚到了没有安装linux-zen的状态，但是此时grub的配置文件没有更新，grub中的linux-zen就成了无效启动项。手动更新一次grub的配置文件即可解决这个问题。我觉得这问题不大，所以选择把Grub装进ESP。如果你比起启动项记忆之类的功能更重视快照回档，可以保持默认安装位置（`/boot/grub`）达成全盘快照。
+
+   PS：这个方案的ESP内只存放.efi文件和grub的文件，文件大小加起来只有20MB左右，所以分配给ESP的空间可以非常非常小。
 
 ## 手动安装
 
@@ -301,7 +306,7 @@ cfdisk /dev/nvme0n1 #选择自己要使用的硬盘进行分区
    mount --mkdir -t btrfs -o subvol=/@swap,compress=zstd /dev/nvme0n1p2 /mnt/swap
    ```
 
-4. 挂载efi分区（esp）
+4. 挂载efi分区（ESP）
 
    ```
    mount --mkdir /dev/nvme0n1p1 /mnt/efi
@@ -370,6 +375,8 @@ vim是以键盘操作为核心理念的文本编辑器，很陌生，但是绝�
 ### 可选：swap交换空间
 
 参考链接：
+
+[电源管理/挂起与睡眠 - Arch Linux 中文维基](https://wiki.archlinuxcn.org/wiki/%E7%94%B5%E6%BA%90%E7%AE%A1%E7%90%86/%E6%8C%82%E8%B5%B7%E4%B8%8E%E4%BC%91%E7%9C%A0#%E7%A6%81%E7%94%A8_zswap_%E5%86%99%E5%9B%9E%E4%BB%A5%E4%BB%85%E5%B0%86%E4%BA%A4%E6%8D%A2%E7%A9%BA%E9%97%B4%E7%94%A8%E4%BA%8E%E4%BC%91%E7%9C%A0)
 
 [Swap - ArchWiki](https://wiki.archlinux.org/title/Swap)
 
@@ -503,7 +510,7 @@ passwd
 
 这是uefi引导的安装方式，如果你是bios设备请看archwiki的grub页面。
 
-就像前面[重要概念讲解](#重要概念讲解)部分说的那样，根据esp挂载点和个人需求的不同，bootloader的选择也会不同。这里安装最常用的grub，采用的是esp挂载点为`/efi`且grub装进esp的方案。
+就像前面[重要概念讲解](#重要概念讲解)部分说的那样，根据ESP挂载点和个人需求的不同，bootloader的选择也会不同。这里安装最常用的grub，采用的是ESP挂载点为`/efi`且grub装进ESP的方案。
 
 1. 安装必要的软件包
 
@@ -526,7 +533,7 @@ passwd
 
    `--target` 指定架构；
 
-   `--efi-directory` 指定efi文件的目录（esp）；
+   `--efi-directory` 指定efi文件的目录（ESP）；
 
    `--boot-directory` 指定grub文件的目录；
 
@@ -586,6 +593,10 @@ passwd
 
 
 ### zram
+
+[zswap - ArchWiki](https://wiki.archlinux.org/title/Zswap)
+
+[zram - ArchWiki](https://wiki.archlinux.org/title/Zram)
 
 zram将内存的一部分空间用作交换空间，如果你没有配置swap，请一定配置zram。如果配置了swap的话可以不配置zram。
 
@@ -781,7 +792,7 @@ archinstall
 
 选择partitioning进入磁盘分区
 
-第一项是自动分区，默认格式化整块硬盘，esp挂载到/boot。我要把esp挂载到/efi，所以只使用手动分区，具体原因[重要概念讲解](#重要概念讲解)部分已经说过了。
+第一项是自动分区，默认格式化整块硬盘，ESP挂载到/boot。我要把ESP挂载到/efi，所以只使用手动分区，具体原因[重要概念讲解](#重要概念讲解)部分已经说过了。
 
 选择第二项手动分区 > 要使用的硬盘 
 
@@ -789,7 +800,7 @@ archinstall
 
    选中要使用的空闲空间 > Size（分区大小）512MB > Filesystem（文件系统）FAT32 > Mountpoint（挂载点）/efi
 
-   选中刚刚创建的分区，回车设置bootable和esp。
+   选中刚刚创建的分区，回车设置bootable和ESP。
 
 2. 可选：创建swap分区
 
