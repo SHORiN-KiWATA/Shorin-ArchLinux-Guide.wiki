@@ -17,8 +17,7 @@
 * 导航
 
 ```
-super+shift+数字键 #将窗口移到工作区
-super+shift+A/D #将窗口左右移动工作区
+super+ctrl+Q/E #将窗口左右移动工作区
 super+shift+Q/E #移动到左/右工作区
 ps：gnome默认super+滚轮上下可以左右切换工作区
 alt+tap #切换窗口
@@ -30,13 +29,16 @@ super+H #隐藏所有窗口
 * 截图
 
 ```
-ctrl+alt+A #交互式截图
+super+alt+A #交互式截图
+super+ctrl+A #对窗口进行截图
+super+ctrl+shitf+a #截图（全屏截图）
 ```
 
  * 无障碍
 
 ```
 屏幕阅读 禁用
+alt+super+0 #开关屏幕缩放 
 ```
 
 * 窗口
@@ -369,3 +371,8 @@ https://www.gnome-look.org/browse?cat=134&ord=latest
 主题主要分gtk-3、gtk-4和gnome-shell。user themes扩展和gnome-tweaks之类的软件修改gnome-shell比较方便。修改gkt-3主题的话建议用nwg-look，gtk-4的文件自己复制粘贴到`~/.config/gtk-4.0/`
 
 ## 下一节：[终端美化](终端美化)
+
+
+## 导出gnome快捷键
+
+用`dconf dump 路径` 命令导出dconf配置到文件。用`dconf load 路径`命令导入。快捷键的配置可以使用`dconf-editor`查找
