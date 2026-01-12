@@ -46,49 +46,6 @@
 
    `sudo` 全称substitute user and do something，功能是以管理员身份运行命令。
 
-## 修改系统语言
-
-[Archwiki-Locale](https://wiki.archlinux.org/title/Locale)
-
-1. 编辑配置文件
-
-   - 系统级
-
-      ```
-      vim /etc/locale.conf
-      ```
-      ```
-      LANG=zh_CN.UTF-8
-      ```
-   - 用户空间
-
-         ```
-         vim ~/.config/locale.conf
-         ```
-         写入
-
-         ```
-         LANG=zh_CN.UTF-8
-         ```
-
-   - 如果是archinstall安装，需要额外进行如下操作：
-
-      1. ```
-         sudo vim /etc/locale.gen 
-         ```
-
-      2. 左斜杠键搜索，取消`zh_CN.UTF-8`的注释
-
-      3. ```
-         sudo locale-gen
-         ```
-2. super+M退出hyprland会话（用显示管理器的话可以直接`reboot`重启）
-
-3. `exit`退出登录
-
-4. 重新登录即可激活
-
-
 ### 安装高级网络配置工具nm-connection-editor
 
 ```

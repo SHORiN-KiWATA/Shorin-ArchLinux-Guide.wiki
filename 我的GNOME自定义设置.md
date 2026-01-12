@@ -24,7 +24,7 @@ ps：gnome默认super+滚轮上下可以左右切换工作区
 alt+tap #切换窗口
 super+tab #切换应用程序
 alt+` #在应用程序的窗口之间切换窗口
-super+M #隐藏所有窗口
+super+H #隐藏所有窗口
 ```
 
 * 截图
