@@ -6,7 +6,7 @@
 
 - [软件安装](Linuxmint入门#软件安装)
 
-</details>
+# </details>
 
 # ArchLinux
  <details open><summary><strong>展开/收起</strong></summary>
