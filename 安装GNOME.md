@@ -1,3 +1,15 @@
+目录
+
+- [安装基础组件](安装GNOME#1-安装)
+- [配置GDM服务](安装GNOME#2-临时开启gdm)
+- [网络工具(nm-connection-editor)](安装GNOME#安装高级网络配置工具nm-connection-editor)
+- [分数缩放与VRR](安装GNOME#可变刷新率和分数缩放)
+- [修改默认终端](安装GNOME#修改gnome默认终端)
+- [生成Home目录](安装GNOME#生成home下目录如果没有的话)
+- [配置休眠到硬盘](安装GNOME#休眠到硬盘)
+
+---
+
 [Archwiki_GNOME](https://wiki.archlinux.org/title/GNOME)
 
 这个部分是安装GNOME，以及一些最基本的配置。

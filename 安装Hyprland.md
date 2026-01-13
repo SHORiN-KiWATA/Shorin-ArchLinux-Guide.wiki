@@ -1,3 +1,23 @@
+目录
+
+- [安装Fish Shell](安装Hyprland#可选更换shell为fish)
+- [安装Hyprland](安装Hyprland#安装hyprland)
+- [设置系统语言](安装Hyprland#修改系统语言)
+- [去除配置警告](安装Hyprland#去掉警告)
+- [显示器配置](安装Hyprland#显示器设置)
+- [输入设备设置](安装Hyprland#禁用鼠标加速)
+- [XWayland缩放](安装Hyprland#xwayland缩放问题)
+- [安装基础组件](安装Hyprland#安装必要软件)
+- [通知(Mako)](安装Hyprland#mako配置)
+- [文件管理器(Thunar)](安装Hyprland#gui文档管理器)
+- [生成Home目录](安装Hyprland#生成home目录下的目录)
+- [面板(Waybar)](安装Hyprland#面板任务栏)
+- [蓝牙与网络](安装Hyprland#蓝牙)
+- [锁屏与休眠](安装Hyprland#锁屏)
+- [壁纸/剪贴板/截图](安装Hyprland#壁纸)
+- [软件商店(Flatpak)](安装Hyprland#flatpak)
+---
+
 
 这部分是在tty从零开始安装一个**功能完备**的hyprland，以方便为主而不是以符合wm的理念为主，如果已经安装了其他桌面环境的话有些流程会略有不同。符合wm理念的软件选择、美化、自定义相关内容会在我的Ricing（🚧施工中……）一节中，不包含在此处。
 

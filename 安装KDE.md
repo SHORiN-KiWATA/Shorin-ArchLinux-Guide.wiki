@@ -1,3 +1,14 @@
+目录
+
+- [安装KDE组件](安装KDE#1-安装)
+- [开启SDDM服务](安装KDE#2-开启显示管理器sddm)
+- [设置SDDM自启](安装KDE#4-设置sddm开机自启)
+- [设置系统语言](安装KDE#设置系统语言)
+- [生成Home目录](安装KDE#生成home下目录如果没有的话)
+- [故障排除:SDDM卡顿](安装KDE#issue--kde开机会卡住必须重启sddm才好)
+
+---
+
 [KED-Archwiki](https://wiki.archlinux.org/title/KDE)
 
 1. 安装
