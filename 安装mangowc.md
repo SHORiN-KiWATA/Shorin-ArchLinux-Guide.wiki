@@ -1,3 +1,30 @@
+目录
+
+- [Mangowc简介](安装Mangowc#什么是mangowc)
+- [安装Fish](安装Mangowc#可选安装fish)
+- [AUR助手](安装Mangowc#安装aur助手)
+- [安装Mangowc](安装Mangowc#安装mangowc)
+- [配置文件](安装Mangowc#移动配置文件)
+- [自启动脚本](安装Mangowc#创建程序自动启动脚本)
+- [显示器配置](安装Mangowc#显示器配置)
+- [鼠标设置](安装Mangowc#禁用鼠标加速)
+- [触摸板设置](安装Mangowc#触摸板自然滚动)
+- [基础组件](安装Mangowc#重要程序)
+- [文件管理器](安装Mangowc#gui文档管理器)
+- [锁屏设置](安装Mangowc#锁屏)
+- [电源管理](安装Mangowc#自动锁屏熄屏休眠)
+- [Waybar面板](安装Mangowc#任务栏waybar)
+- [面板组件](安装Mangowc#任务栏组件)
+- [剪贴板](安装Mangowc#剪贴板)
+- [壁纸管理](安装Mangowc#壁纸切换)
+- [截图录屏](安装Mangowc#截图和录屏)
+- [系统语言](安装Mangowc#修改系统语言为中文)
+- [窗口规则](安装Mangowc#窗口规则修复)
+---
+
+
+这篇文章可能过时，很久不用mangowc了
+
 本文从tty开始安装mangowc
 
 ## 什么是mangowc？
