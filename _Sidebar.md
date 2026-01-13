@@ -1,15 +1,17 @@
-# [安装任意Linux系统前的准备工作](安装任意Linux系统的前期准备工作)
 
-<details close>
-<summary><b><font size="6">LinuxMint</font></b></summary>
+- [安装任意Linux系统前的准备工作](安装任意Linux系统的前期准备工作)
+
+<details close><summary><h1>LinuxMint</h1></summary>
 
 - [安装后的必要配置](Linuxmint入门)
+
 - [软件安装](Linuxmint入门#软件安装)
 
 </details>
 
+# ArchLinux
 <details close>
-<summary><b><font size="6">ArchLinux</font></b></summary>
+<summary><strong>展开/收起</strong></summary>
 
 ## [安装教程](安装ArchLinux)
 
