@@ -42,7 +42,7 @@
 
    [efi system partition](https://wiki.archlinux.org/title/EFI_system_partition)
 
-   一个特殊的分区，用于存放.efi文件，这是启动系统的“第一把钥匙”，系统必须是FAT。
+   一个特殊的分区，用于存放.efi文件，这是启动系统的“第一把钥匙”，文件系统必须是FAT。
 
 ### ESP挂载点
 
