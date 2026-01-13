@@ -14,10 +14,16 @@
 
 ## [安装教程](安装ArchLinux)
 
+<details>
+<summary><h2><a href="安装ArchLinux">安装教程</a></h2></summary>
+
 - [重要概念讲解](安装ArchLinux#重要概念讲解)
 
 - [手动安装](安装ArchLinux#手动安装)
+
 - [脚本安装](安装ArchLinux#脚本安装)
+
+</details>
 
 ## [安装桌面环境前的准备](安装桌面环境前的准备)
 
