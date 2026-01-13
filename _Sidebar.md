@@ -5,7 +5,6 @@
 <summary><h1>LinuxMint</h1></summary>
 
 - [安装后的必要配置](Linuxmint入门)
-
 - [软件安装](Linuxmint入门#软件安装)
 
 </details>
