@@ -1,5 +1,5 @@
 
-- [安装任意Linux系统前的准备工作](安装任意Linux系统的前期准备工作)
+## [安装任意Linux系统前的准备工作](安装任意Linux系统的前期准备工作)
 
 <details open>
 <summary><h1>LinuxMint</h1></summary>
