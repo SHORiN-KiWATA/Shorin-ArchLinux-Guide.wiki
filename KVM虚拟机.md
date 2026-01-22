@@ -593,6 +593,8 @@ reboot
 
 ### 伪装虚拟机
 
+这部分内容也许过时了
+
 [How to play PUBG (with BattleEye) on a Windows VM : r/VFIO](https://www.reddit.com/r/VFIO/comments/18p8hkf/how_to_play_pubg_with_battleeye_on_a_windows_vm/)
 
 为了避免被反作弊程序检测到虚拟机，需要修改xml伪装虚拟机。
