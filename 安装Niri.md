@@ -350,7 +350,7 @@ environment {
 4. 自动启动
 
     ```
-    spawn-at-startup "fcitx5 -d"
+    spawn-at-startup "fcitx5" "-d"
     ```
 
 5. 可选：输入法导致gtk应用异常
