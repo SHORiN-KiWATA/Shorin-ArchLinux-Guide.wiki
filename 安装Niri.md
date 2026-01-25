@@ -66,10 +66,6 @@ Niri的一切都是围绕scrolling layout滚动布局设计的。niri有三大�
 
     1. fcitx5导致gtk应用无法弹出窗口。比如nautilus的“重命名”、easyeffects的“添加效果”。解决方法是设置一个快捷键开关输入法。（后记：设置GTK_IM_MODULE=fcitx环境变量可以解决nautilus重命名的问题，其他异常的程序也可以尝试这个设置，但不一定有效，这个bug仍在排查中）
 
-    2. 微信右键菜单异常。（后记：已经解决，目前使用aur上的`swayland-satellite-git`包）
-
-    3. steam无法输入中文。这个bug原先是steam菜单错位，他们修复了菜单错位的问题，但是出现了无法输入中文的新问题。(后记：使用LANG=zh_CN.UTF-8运行steam就可以使用输入法了)
-
 ## 可选：更换shell为fish
 
 [FishShell](https://fishshell.com/)
@@ -146,7 +142,7 @@ sudo pacman -S fish
         ```
         spawn-sh "kitty -e fish"
         ```
-        这种写法会略高一点（但是方便）
+        `-sh`的写法性能消耗会略高一点（但是方便）
 
 4. 基础使用方法
 
@@ -198,11 +194,11 @@ sudo pacman -S fish
    ………………
    ```
 
-   类似这样的东西，记住``eDP-1``和``DP-2``这部分，然后在``avaliable modes``里找到自己需要的模式，``@``前面是分辨率后面是刷新率。
+   类似这样的东西，记住``eDP-1``和``DP-2``这部分，然后在``avaliable modes``里找到自己需要的模式，格式为``分辨率@刷新率``。
 
 2. 配置文件内修改``output{}``
 
-   做斜杠搜索`output`在``output{}``的示例配置下面自己写一个
+   做斜杠搜索`output`在示例配置下面自己写一个
 
    ```rust
    output "eDP-1"{
@@ -222,7 +218,9 @@ sudo pacman -S fish
    }
    ```
 
-   有多个显示器的话就再写一个``output{}``，把最左上角的显示器的位置设置为0,8，然后需要计算一下位置。我的eDP-1显示器位置是``x=0 y=0``在最左上角，我想把DP-1显示器放在它的右边，那就要更改``x=0``的值。eDP-1是2560x1440分辨率，1.33缩放，那横向就是2560/1.33=1924.81203008，约等于1925。那我DP-1的位置就是``x=1925 y=0``。其他位置也是按照这个方法计算。想放在下面就修改y轴的值。设置了旋转的话计算的时候横竖的值也要对应旋转。
+   有多个显示器的话就再写一个``output{}``，把最左上角的显示器的位置设置为`position x=0 y=0`，然后计算其他显示器的位置。
+   
+   我的eDP-1显示器位置是``x=0 y=0``在最左上角，我想把DP-2显示器放在它的右边，那就要更改``x=0``的值。eDP-1是2560x1440分辨率，1.33缩放，那横向就是2560/1.33=1924.81203008，约等于1925。那我DP-2的位置就是``x=1925 y=0``。其他位置也是按照这个方法计算。想放在下面就修改y轴的值。设置了旋转的话计算的时候横竖的值也要对应旋转。
 
    ```rust
     output "DP-2"{
@@ -305,9 +303,13 @@ mouse {
 
 ```
 environment {
-    LC_MESSAGES "zh_CN.UTF-8"
+    LANG "zh_CN.UTF-8"
+    LC_CTYPE "en_US.UTF-8"
 }
 ```
+用`LANG`变量设置本地化使用中文。再把`LC_CTYPE`设置为英文解决输入法漏字的异常
+
+
 - 如果是archinstall安装，需要进行如下操作：
 
   1. ```
@@ -321,12 +323,6 @@ environment {
      ```
 
   4. 登出
-
-  PS：`LC_MESSAGES`可能没法让所有的本地化都变成中文，如果你有需要可以用LANG环境变量单独运行那些你想完全改成中文的软件。比如：
-
-    ```
-    LANG=zh_CN.UTF-8 firefox
-    ```
 
 
 ## 安装中文输入法
@@ -400,13 +396,16 @@ sudo pacman -S ffmpegthumbnailer gvfs-smb nautilus-open-any-terminal file-roller
     sudo ln -s /usr/bin/kitty /usr/bin/gnome-terminal
     ```
 
-    从nautilus右键打开kiity是bash，这里介绍另一种打开kitty就是fish的方法:
+- 设置右键从此处打开终端的shell为fish
+
+    从nautilus右键打开kiity默认是bash，这里介绍另一种打开kitty就是fish的方法:
 
     可以修改kitty的配置文件设置kitty的shell为fish
 
     ```
     vim ~/.config/kitty/kitty.conf
     ```
+    写入
     ```
     shell /usr/bin/fish
     ```
@@ -439,6 +438,7 @@ sudo pacman -S ffmpegthumbnailer gvfs-smb nautilus-open-any-terminal file-roller
     ```
     env GSK_RENDERER=gl GTK_IM_MODULE=fcitx nautilus
     ```
+    
 ### thunar
 
 [Xfce4-Projects](https://www.xfce.org/projects)
