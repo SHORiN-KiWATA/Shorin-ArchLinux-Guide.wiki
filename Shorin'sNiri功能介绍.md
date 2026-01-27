@@ -76,3 +76,27 @@
 - fuzzel菜单
 
   `super+z`打开窗口跳转菜单，可以搜索窗口跳转效率极高，按下`ctrl`之后支持vimkey
+
+## 实用命令
+
+文件：`~/.local/bin`
+
+- `clean`
+
+  自动清理孤立软件包、清理软件包缓存、清理过于老旧的系统日志、清空回收站和缩略图、清理flatpak残留
+
+- `pac`
+
+  基于fzf的软件安装tui
+
+- `pacr`
+
+  对应`pac`，是基于fzf的软件卸载tui
+
+- `shorin-update`
+
+  更新Shorin Niri的配置文件
+
+- `sysup`
+
+  系统更新命令。更新前先获取最新的archlinux新闻
