@@ -100,3 +100,7 @@
 - `sysup`
 
   系统更新命令。更新前先获取最新的archlinux新闻
+
+- `mirror-update`
+
+  使用reflector更新镜像源
