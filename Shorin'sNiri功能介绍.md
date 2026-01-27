@@ -77,6 +77,38 @@
 
   `super+z`打开窗口跳转菜单，可以搜索窗口跳转效率极高，按下`ctrl`之后支持vimkey
 
+## 系统信息显示 + 二次元老婆生成器
+
+用`fastfetch`显示系统信息
+
+脚本文件：`~/.config/scripts/fastfetch-random-wife.sh `
+
+缓存：`~/.cache/fastfetch_waifu`
+
+我的终端打开就是fish，fish的配置文件在`~/.config/fish/`，自定义了两个命令
+
+- `f`
+
+  随机下载二次元美少女图片，显示系统信息的同时打印图片。
+
+- `fnsfw`
+
+  你知道nsfw是什么。
+
+## 文档管理器
+
+主要使用thuanr，但同时安装了nautilus作为xdg-desktop-portal-gnome的依赖。
+
+- 右键视频用kitty显示视频详细信息
+
+- 右键视频转gif
+
+- 右键图片转png
+
+- `ctrl+shift+v`粘贴为链接
+
+- `ctrl+alt+v`粘贴剪贴板图片为png文件
+
 ## 实用命令
 
 文件：`~/.local/bin`
@@ -104,3 +136,4 @@
 - `mirror-update`
 
   使用reflector更新镜像源
+
