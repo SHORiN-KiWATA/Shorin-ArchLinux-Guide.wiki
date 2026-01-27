@@ -619,7 +619,7 @@ hyprland的文档我使用了copyq。这里玩玩clipse。需要从aur下载，�
     ```
 
     ```
-    yay -S wl-clipboard clipse-bin clipse-gui
+    yay -S wl-clipboard clipse clipse-gui
     ```
 
     `wl-clipboard`提供`wl-copy`和`wl-paste`工具
@@ -674,6 +674,25 @@ hyprland的文档我使用了copyq。这里玩玩clipse。需要从aur下载，�
     paste_simulation_cmd_wayland = true
     ```
 
+- clipse提供剪贴板tui
+
+PS：clipse-gui可能因为python更新暂时无法使用。可以使用clipse提供的tui。终端运行clipse即可打开。为了方便使用可以设置快捷键自动打开kitty运行clipse。
+
+```
+Mod+Alt+V {spawn-sh "kitty --class clipse -e clipse";}
+```
+`--class`指定这个终端的app-id为clipse，目的是方便设置浮动窗口规则。
+
+`-e`传入要运行的命令
+
+然后设置窗口规则以浮动打开
+
+```
+window-rule {
+    match app-id="clipse"
+    open-floating true
+}
+```
 ## 截图
 
 niri自带了截图功能，在配置文件搜索screenshot可以找到键位，screenshot-path设置壁纸保存的位置和文件名模板。
