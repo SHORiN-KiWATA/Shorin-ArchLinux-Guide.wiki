@@ -300,14 +300,23 @@ mouse {
 ## 修改系统语言为中文
 
 利用配置文件提供的环境变量功能设置系统语言。
+
 ```
 environment {
     LANG "zh_CN.UTF-8"
     LC_CTYPE "en_US.UTF-8"
 }
 ```
+
 用`LANG`变量设置本地化使用中文。再把`LC_CTYPE`设置为英文解决输入法漏字的异常
 
+- 也可以反过来。本地化使用英文，但用`LC_MESSAGES`设置界面为中文。
+
+    ```
+    environment {
+        LC_MESSAGES "zh_CN.UTF-8"
+    }
+    ```
 
 - 如果是archinstall安装，需要进行如下操作：
 
