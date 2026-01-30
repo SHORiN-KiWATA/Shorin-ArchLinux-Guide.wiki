@@ -7,11 +7,9 @@ Welcome to the ShorinLinuxExperience wiki!
 
 ---
 
-如果你不想接触命令行，只想要一台“祖母电脑”，[LinuxMint](https://linuxmint.com/)是最佳选择。
+如果你是新手，想过程中少于到点问题，[LinuxMint](https://linuxmint.com/)是最佳选择。
 
-如果你是新手，想要安装简单、自动装驱动、开箱即用的archlinux，以下有一些选择：
-
-PS：有些arch衍生发行版将iniramfs生成工具从archlinux默认的`mkinitcpio`换成了`dracut`。本文与`mkinicpio`相关的操作不适用于`dracut`（如果我没有标注说明用的是`mkinitcpio`）
+如果想要安装简单、自动装驱动、开箱即用的archlinux，以下有一些我推荐的Arch衍生发行版：
 
 - [CachyOS](https://cachyos.org/)
 
