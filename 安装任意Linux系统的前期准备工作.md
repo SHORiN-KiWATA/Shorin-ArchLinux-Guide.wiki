@@ -12,6 +12,7 @@ Windows下管理员身份打开powershell 运行
 Reg add HKLM\SYSTEM\CurrentControlSet\Control\TimeZoneInformation /v RealTimeIsUniversal /t REG_DWORD /d 1
 ```
 
+
 `Reg add` 添加一个注册表项目
 
 `HKLM\SYSTEM\CurrentControlSet\Control\TimeZoneInformation`是路径
