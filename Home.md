@@ -7,7 +7,7 @@ Welcome to the ShorinLinuxExperience wiki!
 
 ---
 
-如果你是新手，想过程中少于到点问题，[LinuxMint](https://linuxmint.com/)是最佳选择。
+如果你是第一次接触Linux，[LinuxMint](https://linuxmint.com/)是最佳选择。
 
 如果想要安装简单、自动装驱动、开箱即用的archlinux，以下有一些我推荐的Arch衍生发行版：
 
