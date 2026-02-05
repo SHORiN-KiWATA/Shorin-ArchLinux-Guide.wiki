@@ -562,7 +562,7 @@ niri默认使用swaylock
 
 niri配置文件默认设置了一个Mod+Alt+L锁屏的快捷键，可以搜索swaylock自行修改
 
-## 自动熄屏锁屏休眠
+## 自动熄屏锁屏睡眠
 
     使用swayidle
 
@@ -582,7 +582,7 @@ niri配置文件默认设置了一个Mod+Alt+L锁屏的快捷键，可以搜索s
     ```
     #!/usr/bin/env bash
 
-    # 5分钟锁屏，10分钟熄屏，20分钟休眠
+    # 5分钟锁屏，10分钟熄屏，20分钟睡眠
     swayidle -w \
         timeout 300  'swaylock -f' \
         timeout 600  'niri msg action power-off-monitors' \
@@ -604,7 +604,7 @@ niri配置文件默认设置了一个Mod+Alt+L锁屏的快捷键，可以搜索s
 
 [ArchWiki-Bluetooth](https://wiki.archlinux.org/title/Bluetooth)
 
-hyprland的文档我使用了blueman，这里玩点不一样的，使用bluetui。（blueberry已经过时）
+hyprland的文档我使用了blueman，这里玩点不一样的，使用bluetui。
 
 ```
 sudo pacman -S --needed bluez bluetui
@@ -618,89 +618,105 @@ sudo systemctl enable --now bluetooth
 
 ## 剪贴板
 
-hyprland的文档我使用了copyq。这里玩玩clipse。需要从aur下载，前面安装了archlinuxcn，可以从archlinuxcn安装aur助手。
+### cliphist
 
 1. 安装
 
     ```
-    sudo pacman -S yay
+    sudo pacman -S cliphist wl-clipboard
     ```
 
-    ```
-    yay -S wl-clipboard clipse clipse-gui
-    ```
+    `wl-clipboard`是wayland标配剪贴板工具。
 
-    `wl-clipboard`提供`wl-copy`和`wl-paste`工具
+    `cliphist`提供剪贴板历史记录功能。
 
-    `clipse-bin`是已经编译好的clipse，-bin是binary代表二进制，如果-git就是源码编译，如果没有后缀就是最新的发行版本
-
-    `clipse-gui`是gui
-
-2. 开启clipse
+2. 现在启动
 
     ```
-    clipse --listen
+    wl-paste --watch cliphist store & disown
     ```
 
-3. 配置文件里设置自动启动
+    原理是开启`wl-paste --watch`监测剪贴板变化。每一次出现新条目就运行一次`cliphist store`保存到cliphist的历史记录里。
+
+    cliphist保存的剪贴板历史可以通过`cliphist list`查看。
+
+    `cliphist decode`通过传入的cliphist列表序号解码真实的数据，这个数据存放在`.cache/cliphist/db`
+
+3. 设置守护进程自动启动
 
     ```
-    spawn-sh-at-startup "clipse --listen"
+    spawn-at-startup "wl-paste" "--watch" "cliphist" "store"
     ```
 
-4. 设置一个clipse-gui的快捷键
+- 小游戏
+
+    这里我们可以玩一些小游戏。安装`fzf`，这是一个模糊搜索、tui菜单程序。
 
     ```
-    Mod+Alt+V {spawn "clipse-gui";}
+    sudo pacman -S fzf
     ```
-5. 浮动模式打开clipse-gui
+
+    复制点东西，运行：
 
     ```
-    niri msg pick-window
+    cliphist list | fzf
     ```
-    点选clipse-gui的窗口获取窗口信息，主要使用title或者app-id
+    这条命令把cliphist的列表数据传给了fzf，你会得到一个可供选择的剪贴板历史菜单。回车任意选择一项，终端就会打印出`1    这是我的剪贴板历史`格式的内容，这是cliphist的列表数据格式。
 
-    然后编辑niri的配置文件搜索`window-rule`，在合适的位置自己写一个窗口规则的代码块。
-
-    或者搜`open-floating`，niri的默认配置里有一个window-rule代码块是这个规则。
+    再试着运行以下命令：
 
     ```
-    window-rule {
-        //match app-id用appid指定窗口规则生效的窗口，也可以使用title
-        match app-id="clipse-gui"
-        
-        //规则是以浮动模式打开窗口
-        open-floating true
+    cliphist list | fzf | cliphist decode
+    ```
+    通过`decode`，可以将列表数据转换为原本的剪贴板内容并打印在终端（注意，这不是简单的去掉序号，图片数据经过`decode`会从纯文字变成二进制数据）。
+
+    接下来再试试运行这段命令：
+    ```
+    cliphist list | fzf | cliphist decode | wl-copy
+    ```
+    `wl-copy`将数据写入当前剪贴板。
+
+    至此，一个简易的剪贴板TUI就做好了，我觉得这很有趣，分享给你。这个小游戏里我们使用`fzf`处理数据，还可以使用别的东西，比如类似`fuzzel`的菜单程序，万变不离其宗，原理都是一样的。
+
+    ```
+    cliphist | fuzzel -d | cliphist decode | wl-copy
+    ```
+    
+4. 安装TUI
+
+    我做的TUI，使用`kitty icat`进行图片预览，原理就是刚刚小游戏中的原理，占用仅7MB。
+
+    https://github.com/SHORiN-KiWATA/shorinclip
+
+    ```
+    yay -S shorinclip
+    ```
+    运行`shorinclip`命令就能打开
+
+    记得设置TUI的快捷键：
+
+    ```rust    
+    Mod+Alt+V {spawn-sh "kitty --single-instance --class shorinclip -e shorinclip";}
+
+    // 因为这是一个bash脚本，所以快捷键命令会长一些
+    // --single-instance避免每次开kitty都新开进程导致不必要的内存占用
+    // --class 指定要打开的kitty的app-id
+    // -e 指定打开时自动运行的命令
+    ```
+    以浮动模式打开：
+    ```rust
+    window-rule{
+        //用app-id指定窗口
+	    match app-id="shorinclip"
+        //最小高度
+	    min-height 700
+        //以浮动模式打开
+	    open-floating true
+        //默认打开位置，这里的x和y是偏移量。这里的例子是在顶部中心打开，y轴向下18个逻辑像素
+	    default-floating-position x=0 y=18 relative-to="top"
     }
     ```
 
-6. 禁用选取后自动粘贴
-
-    clipse-gui的配置文件里`enter_to_paste = False`可以禁用复制即粘贴，但是似乎没有生效。解决办法是把`paste_simulation_cmd_wayland=`里的命令改成true。
-    
-    ```
-    paste_simulation_cmd_wayland = true
-    ```
-
-- clipse提供剪贴板tui
-
-PS：clipse-gui可能因为python更新暂时无法使用。可以使用clipse提供的tui。终端运行clipse即可打开。为了方便使用可以设置快捷键自动打开kitty运行clipse。
-
-```
-Mod+Alt+V {spawn-sh "kitty --class clipse -e clipse";}
-```
-`--class`指定这个终端的app-id为clipse，目的是方便设置浮动窗口规则。
-
-`-e`传入要运行的命令
-
-然后设置窗口规则以浮动打开
-
-```
-window-rule {
-    match app-id="clipse"
-    open-floating true
-}
-```
 ## 截图
 
 niri自带了截图功能，在配置文件搜索screenshot可以找到键位，screenshot-path设置壁纸保存的位置和文件名模板。
@@ -709,86 +725,34 @@ niri自带了截图功能，在配置文件搜索screenshot可以找到键位，
 
 ### 编辑截图
 
-hyprland的部分使用了gradia，这里玩点别的。试试satty，想要轻量化可以使用swappy。还有一个新出的，在自定义动作这方面比较便利的截图编辑软件，有兴趣的可以试一下：[markpix](https://github.com/jswysnemc/markpix)。
+hyprland的部分使用了`gradia`，这里玩点别的。试试`satty`，想要轻量化可以使用`swappy`。
 
 ```
 sudo pacman -S satty
 ```
-- 设置截图命令为wl-copy
+- 设置截图命令为`wl-copy`
 
     需要编辑satty的配置文件
 
-    ```
+    ```bash
     mkdir -p ~/.config/satty
     vim ~/.config/satty/config.toml
     ```
     
-    ```
+    ```toml
     [general]
     copy-command = "wl-copy"
     focus-toggles-toolbars= true
     actions-on-right-click = ["save-to-clipboard"]
     ```
 
-niri截图的命令行工具暂时不支持把图片的数据传给别的软件，但截图数据会自动保存到剪贴板，我们可以从剪贴板获取图片数据，需要使用脚本。
-
-1. 创建一个脚本
-
-    比如`edit-screenshot.sh`
-
-    ```
-    vim ~/.config/niri/scripts/edit-screenshot.sh
-    ```
-2. 编辑脚本
-
-    - 简单命令
-
-        ```
-        niri msg action screenshot && sleep 3 && wl-paste | satty -f -
-        ```
-        用`niri msg`开启截图工具之后`sleep`等待截图完成写入剪贴板，然后`wl-paste`输出截图数据，通过管道符把数据传给`satty`进行编辑。
-
-    - 脚本
-
-        上面那个办法的缺点是必须在sleep的期间完成截图，我们可以在开启niri截图后循环检测剪贴板变化解决这个
-        
-        ```
-        #!/usr/bin/env bash
-
-        # 声明一个变量，值是根据wl-paste输出的当前剪贴版的数据计算出的哈希值
-        CLIPNOW=$(wl-paste | sha1sum)
-
-        # 启动niri截图
-        niri msg action screenshot
-
-        # 循环，不断地打印当前剪贴板数据计算哈希值，和之间声明的变量里的数据进行对比，如果相等则循环继续，不相等则循环结束。
-        while [ "$(wl-paste | sha1sum)" = "$CLIPNOW" ]; do
-        sleep .05
-        done
-
-        # 将新的剪贴板内容的数据传给satty打开
-        wl-paste | satty -f -
-        ```
-
-3. 设置可执行权限
-
-    ```
-    chmod +x ~/.config/niri/scripts/edit-screenshot.sh
-    ```
-
-4. 设置快捷键
-
-    ```
-    Mod+Shift+S {spawn "~/.config/niri/scripts/edit-screenshot.sh";}
-    ```
-
-更好的方式是不用脚本，而是仅设置一个satty读取剪贴板的快捷键，像是这样：
+niri截图的命令行工具暂时不支持把图片的数据传给别的软件，但截图数据会自动保存到剪贴板，我们可以从剪贴板获取图片数据。
 
 ```
-wl-paste | satty -f -
+Mod+Shift+S {spawn-sh "wl-paste | satty -f -";}
 ```
 
-这个方法使用时先用niri的截图工具截图（不论全屏、选择区域、聚焦窗口截图都可以），然后按下这个快捷键手动让satty读取剪贴板里的那张截图。最可控，最简单，无性能开销。
+先用niri的截图工具截图（不论全屏、选择区域、聚焦窗口截图都可以），然后按下这个快捷键手动让satty读取剪贴板里的那张截图。最可控，最简单，无额外性能开销。
 
 
 ## 屏幕分享
@@ -817,7 +781,7 @@ spawn-sh-at-startup "dbus-update-activation-environment --systemd WAYLAND_DISPLA
 ## 软件商城
 
 ```
-sudo pacman -S flatpak gnome-software
+sudo pacman -S --needed flatpak gnome-software
 ```
 
 ## alt+tab切换窗口
@@ -1024,16 +988,12 @@ sudo pacman -S brightnessctl
 1. 安装依赖
 
     ```
-    yay -S --needed waybar-cava-git cava grim slurp swappy wf-recorder hyprpicker waybar-niri-taskbar-git waybar-module-pacman-updates-git ddcutil-service blueberry wlogout 
+    yay -S --needed cava grim slurp wf-recorder hyprpicker waybar-niri-taskbar-git ddcutil-service bluetui wlogout 
     ```
-
-    `waybar-cava-git cava`前者是cava音频可视化模块，cava是本体
 
     `grim` 截图工具
 
     `slurp`选取区域工具
-
-    `swappy`截图编辑工具
 
     `wf-recorder`录屏工具
 
@@ -1041,11 +1001,9 @@ sudo pacman -S brightnessctl
 
     `waybar-niri-taskbar-git`waybar的niri任务栏模块
 
-    `waybar-module-pacman-updates-git`archlinux更新相关模块
-
     `ddcutil-service`ddc调节外接屏幕亮度
 
-    `blueberry`蓝牙的gui
+    `bluebtui`蓝牙的tui
     
     `wlogout`电源菜单
 
@@ -1068,6 +1026,8 @@ sudo pacman -S brightnessctl
     找到`dotfiles/.config/waybar-niri-LikeWin11`文件夹，复制到`~/.config/`目录下，把文件夹重命名为`waybar`
 
     重启waybar就可以啦
+
+    PS：如果有模块无法正常使用的话检查一下`.config/waybar/modules.jsonc`里的脚本路径对不对。
 
 #### 根据壁纸自动更改颜色
 
