@@ -9,6 +9,16 @@
 
 </details>
 
+<details open>
+<summary><h1>CachyOS</h1></summary>
+
+- [安装CachyOS](CachyOS)
+- [双系统](CachyOS#双系统引导)
+- [修改系统语言](CachyOS#更改系统语言为中文)
+- [中文输入](CachyOS#安装中文输入法)
+
+</details>
+
 <details open><summary><h1>ArchLinux</h1></summary>
 
 ## [安装教程](安装ArchLinux)

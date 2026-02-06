@@ -33,6 +33,7 @@ Reg add HKLM\SYSTEM\CurrentControlSet\Control\TimeZoneInformation /v RealTimeIsU
 
 - [Archlinux](https://archlinux.org/download/)
 - [LinuxMint](https://linuxmint.com/download.php)
+- [CachyOS](https://cachyos.org/download/)
 
 ## 制作系统盘
 
