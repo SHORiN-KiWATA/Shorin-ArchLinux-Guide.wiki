@@ -7,13 +7,11 @@ Welcome to the ShorinLinuxExperience wiki!
 
 ---
 
-如果你是第一次接触Linux，[LinuxMint](https://linuxmint.com/)是最佳选择：[ShorinWiki_LinuxMint入门指南](https://github.com/SHORiN-KiWATA/Shorin-ArchLinux-Guide/wiki/Linuxmint%E5%85%A5%E9%97%A8)
+如果你是第一次接触Linux，[LinuxMint](https://linuxmint.com/)是最佳选择。
 
 如果想要安装简单、自动装驱动、开箱即用的archlinux，以下有一些我推荐的Arch衍生发行版：
 
 - [CachyOS](https://cachyos.org/)
-
-    [ShorinWiki_CachyOS入门指南](https://github.com/SHORiN-KiWATA/Shorin-ArchLinux-Guide/wiki/CachyOS)
 
     以“性能调整”为卖点，当前最火热的Arch衍生发行版，steam排名第三。缺点是稳定性低于普通archlinux，功耗略高，适合台式机游戏用户。
 
