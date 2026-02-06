@@ -72,6 +72,8 @@ CachyOS分为掌机版（Handheld Edition）和桌面版（Desktop Edition），
 
         剩下的空闲空间都是跟分区，文件系统推荐`btrfs`，挂载点为`/`
 
+        ![](pictures/cachyos/partition4.png)
+
 7. 桌面环境
 
     如果没有特殊需求，选择`Plasma Desktop`
@@ -96,11 +98,11 @@ CachyOS分为掌机版（Handheld Edition）和桌面版（Desktop Edition），
 
 ### 更新系统
 
-在cachyos hello点击`apps tweaks`，激活`Cachy Update enabled`，这是任务栏上的更新模块；然后再点击System Update确保系统在最新状态。
+在cachyos hello点击`apps tweaks`，激活`Cachy Update enabled`，这是任务栏上的更新模块；然后再点击`System Update`确保系统在最新状态。
 
 ### 双系统引导
 
-1. 运行搜索其他系统
+1. 允许搜索其他系统
 
     按下`Ctrl+Alt+T`打开konsole终端。运行如下命令：
 
@@ -149,7 +151,7 @@ CachyOS分为掌机版（Handheld Edition）和桌面版（Desktop Edition），
 
     # ~/.config/plasma-localerc 这个文件是plasma语言设置相关的文件
     ```
-    在[Formats]里面添加一行：
+    在`[Formats]`里面添加一行：
 
     ```
     LC_CTYPE=en_US.UTF-8
