@@ -38,9 +38,9 @@
 
 ## 什么是Niri？
 
-Niri官方repo的demo视频用几分钟简单地演示了Niri的特性，绝对值得一看：[Niri演示视频](https://github.com/YaLTeR/niri)
+Niri官方的demo视频用几分钟简单地演示了Niri的特性，绝对值得一看：[Niri演示视频](https://github.com/YaLTeR/niri)
 
-Niri的一切都是围绕scrolling layout滚动布局设计的。niri有三大特点：
+Niri的一切都是围绕scrolling layout滚动布局设计的。niri的特点：
 
 1. 无限卷轴式平铺
 
@@ -76,7 +76,7 @@ Niri的一切都是围绕scrolling layout滚动布局设计的。niri有三大�
 sudo pacman -S fish
 ```
 
-运行`fish`命令即可打开fish。如果想在打开终端的时候自动进入fish的话可以设置类似`kitty -e fish` `ghostty -e fish`这样的快捷键.
+运行`fish`命令即可打开fish。如果想在打开终端的时候自动进入fish的话可以设置类似`kitty -e fish` `ghostty -e fish`这样的快捷键。
 
 
 ##  安装
@@ -101,7 +101,7 @@ sudo pacman -S fish
 
     `alacritty`是niri默认的终端仿真器
 
-    `firefox`是linux上最好的浏览器
+    `firefox`是linux上好用的浏览器
 
 2. 第一次运行（此时会生成配置文件）
 
@@ -115,7 +115,7 @@ sudo pacman -S fish
     vim ~/.config/niri/config.kdl
     ```
 
-    PS：没有特指的话后文所有“编辑配置文件”指的都是这个文件。
+    PS：没有特指的话后面所有“编辑配置文件”指的都是这个文件。
 
     `/`键，搜索`alacritty`；
 
@@ -124,15 +124,13 @@ sudo pacman -S fish
     Mod+T hotkey-overlay-title="Open a Terminal: alacritty" { spawn "alacritty"; }
     ```
 
-    `hotkey-overlay-title="Open a Terminal: alacritty"`是在设置super+shift+/打开的界面里的显示内容。
+    `hotkey-overlay-title="Open a Terminal: alacritty"`设置`super+shift+/`打开的界面里的显示内容。改成`=null`可以隐藏。
 
     把`spawn "alacritty"`改成`spawn "kitty" "-e" "fish"`
 
     - 关于niri设置自定义快捷键
 
-        在niri配置文件里自己新增的快捷键会自动添加进快捷键教程
-
-        当按下快捷键运行的命令有多个部分时，有两种写法，一种是`spawn`，以空格为界，把命令分段写在多个引号里。
+        当命令有多个部分时，有两种写法。一种是`spawn`，需要把命令分段写在多个引号里。
 
         ```
         spawn "kitty" "-e" "fish"
@@ -194,11 +192,11 @@ sudo pacman -S fish
    ………………
    ```
 
-   类似这样的东西，记住``eDP-1``和``DP-2``这部分，然后在``avaliable modes``里找到自己需要的模式，格式为``分辨率@刷新率``。
+   记住``eDP-1``和``DP-2``这部分，然后在``avaliable modes``里找到自己需要的模式，格式为``分辨率@刷新率``。
 
 2. 配置文件内修改``output{}``
 
-   做斜杠搜索`output`在示例配置下面自己写一个
+   左斜杠搜索`output`在示例配置下面自己写一个
 
    ```rust
    output "eDP-1"{
@@ -259,11 +257,11 @@ mouse {
     ```
     `mako`精简好用的通知服务
 
-    `polkit-gnome`软件会通过这个软件询问权限，没有的话就无法启动那些需要权限的软件
+    `polkit-gnome`需要管理员权限的软件会通过polkit询问权限，没有polkit的话就无法启动，例如`btrfs-assistant`。
 
 2. 设置重要程序随着niri启动
 
-    niri会话是作为systemd服务启动的，所以可以用systemd启动那些重要程序，但是为了方便移植配置文件，用修改niri配置文件的方式会更方便。
+    niri会话是作为systemd服务启动的，所以可以用systemd启动那些重要程序，但是修改niri配置文件会更方便移植。
 
     ```
     vim ~/.config/niri/config.kdl
@@ -308,17 +306,9 @@ environment {
 }
 ```
 
-用`LANG`变量设置本地化使用中文。再把`LC_CTYPE`设置为英文解决输入法漏字的异常
+用`LANG`变量设置本地化使用中文。再把`LC_CTYPE`设置为英文解决输入法漏字的异常。
 
-- 也可以反过来。本地化使用英文，但用`LC_MESSAGES`设置界面为中文。
-
-    ```
-    environment {
-        LC_MESSAGES "zh_CN.UTF-8"
-    }
-    ```
-
-- 如果是archinstall安装，需要进行如下操作：
+- 如果是archinstall安装，需要额外进行如下操作：
 
   1. ```
      sudo vim /etc/locale.gen 
@@ -343,7 +333,7 @@ environment {
 
 2. 设置环境变量
 
-    在environment里面写入`XMODIFIERS "@im=fcitx"`即可
+    在niri配置文件的`environment{}`里面写入`XMODIFIERS "@im=fcitx"`即可
 
 3. 现在启动
 
@@ -357,7 +347,7 @@ environment {
     spawn-at-startup "fcitx5" "-d"
     ```
 
-5. 可选：输入法导致gtk应用异常
+5. 可选：设置开关输入法的快捷键
 
     fcitx5会导致部分gtk应用无法弹出窗口，可以设置一个快捷键开启和关闭输入法。
     ```
@@ -626,7 +616,7 @@ sudo systemctl enable --now bluetooth
     sudo pacman -S cliphist wl-clipboard
     ```
 
-    `wl-clipboard`是wayland标配剪贴板工具。
+    `wl-clipboard`是wayland合成器标配剪贴板工具。
 
     `cliphist`提供剪贴板历史记录功能。
 
@@ -636,11 +626,11 @@ sudo systemctl enable --now bluetooth
     wl-paste --watch cliphist store & disown
     ```
 
-    原理是开启`wl-paste --watch`监测剪贴板变化。每一次出现新条目就运行一次`cliphist store`保存到cliphist的历史记录里。
+    原理是开启`wl-paste --watch`监测剪贴板变化。每一次出现新条目时自动运行`cliphist store`保存到cliphist的历史记录里。
 
     cliphist保存的剪贴板历史可以通过`cliphist list`查看。
 
-    `cliphist decode`通过传入的cliphist列表序号解码真实的数据，这个数据存放在`.cache/cliphist/db`
+    `cliphist decode`通过传入的cliphist**列表序号**解码真实的数据，这个数据存放在`.cache/cliphist/db`
 
 3. 设置守护进程自动启动
 
@@ -719,20 +709,16 @@ sudo systemctl enable --now bluetooth
 
 ## 截图
 
-niri自带了截图功能，在配置文件搜索screenshot可以找到键位，screenshot-path设置壁纸保存的位置和文件名模板。
-
-不仅可以截区域，还可以截取窗口或者全屏，很好用。
+niri自带了截图功能，不仅可以截区域，还可以截取窗口或者全屏，很好用。在配置文件搜索screenshot可以找到键位。screenshot-path可以设置壁纸保存的位置和文件名模板。
 
 ### 编辑截图
 
-hyprland的部分使用了`gradia`，这里玩点别的。试试`satty`，想要轻量化可以使用`swappy`。
+hyprland的部分使用了`gradia`，这里试试`satty`，想要轻量化可以使用`swappy`。
 
 ```
 sudo pacman -S satty
 ```
-- 设置截图命令为`wl-copy`
-
-    需要编辑satty的配置文件
+- 设置satty的复制命令为`wl-copy`
 
     ```bash
     mkdir -p ~/.config/satty
