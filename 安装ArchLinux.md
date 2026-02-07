@@ -132,14 +132,15 @@ timedatectl set-ntp true
 用reflector配置最快最新的国内镜像源，大幅提高下载速度。
 
 ```
-reflector -a 12 -c cn -f 10 --sort score --save /etc/pacman.d/mirrorlist --v
+reflector -p https -a 12 -c cn -f 10 --sort rate --save /etc/pacman.d/mirrorlist --v
 
--a（age） 12 指定最近24小时更新过的源
--c（country） cn 指定国家为中国（可以增加邻国）
--f（fastest） 10 筛选出下载速度最快的10个
---sort score 按照下载速度和同步时间综合评分并排序，比单纯按照下载速度排序更可靠
---save /etc/pacman.d/mirrorlist 将结果保存到/etc/pacman.d/mirrorlist
---v（verbose） 过程可视化
+# -p（protocol） https 指定https协议的链接
+# -a（age） 12 指定最近24小时更新过的源
+# -c（country） cn 指定国家为中国（可以增加邻国）
+# -f（fastest） 10 筛选出下载速度最快的10个
+# --sort rate 按照下载速度排序（经过前面几道筛选，镜像源通常已经足够稳定，所以这里直接按照速度排序即可）
+# --save /etc/pacman.d/mirrorlist 将结果保存到/etc/pacman.d/mirrorlist
+# --v（verbose） 过程可视化
 ```
 
 ### 更新密钥
