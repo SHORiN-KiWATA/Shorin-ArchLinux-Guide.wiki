@@ -142,6 +142,14 @@ CachyOS分为掌机版（Handheld Edition）和桌面版（Desktop Edition），
 
     在`输入和输出-->键盘-->虚拟键盘`里激活`Fcitx5 Wayland启动器`，右下角应用，此时应该就可以使用输入法了，默认切换快捷键是`Ctrl+空格`
 
+    再编辑环境变量：
+    ```
+    kate /etc/environment
+    ```
+    ```
+    XMODIFIERS=@im=fcitx
+    ```
+
 3. 修改LC_CTYPE
 
     LC_CTYPE是系统本地化相关的环境变量，为中文时会导致输入法出现漏字问题。
