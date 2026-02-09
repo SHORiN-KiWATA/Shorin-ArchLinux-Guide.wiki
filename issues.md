@@ -245,3 +245,65 @@ sudo ln -sf $HOME/.config/kdeglobals /root/.config/kdeglobals
 gsettings set org.gnome.desktop.interface color-scheme "prefer-light" && gsettings set org.gnome.desktop.interface color-scheme "prefer-dark"
 ```
 
+## qq用wayland运行时剪贴板异常
+
+因为此时qq无法使用wayland剪贴板，且因为是wayland运行，无法触发wayland和xwayland的剪贴板同步功能。
+
+尝试以下操作：
+
+1. qq里复制点东西
+
+2. 终端打印x11剪贴板里的内容
+
+
+
+   - 文字
+
+      ```
+      xclip -o -sel clip
+
+      # xclip管理x11剪贴板的cli
+      # -o（output） 输出剪贴板数据
+      # -sel（selection）选择要使用的剪贴板，不指定的话默认是鼠标中键的缓冲区。
+      # clip（clipboard）代表ctrl+C/V的那个剪贴板
+      ```
+      此时会输出复制的文字
+
+   - 图片
+
+      ```
+      xclip -selection clipboard -t image/png -o
+      
+      # 输出系统剪贴板数据
+      # -t 指定数据类
+      # xclip没有wl-paste智能，不指定类型为图片的话输出图片数据会报错
+      ```
+      此时会输出复制的图片的二进制数据
+
+   - 查看类型
+
+      ```
+      xclip -selection clipboard -t TARGETS -o
+      ```
+
+3. 把刚刚打印的东西传给wayland剪贴板
+
+   wl-copy会自动检测类型，所以通常不需要手动指定数据类型。
+
+   ```
+   xclip -o -sel clip | wl-copy
+   ```
+
+   ```
+   xclip -selection clipboard -t image/png -o | wl-copy 
+   ```
+   此时你会发现qq复制的内容出现在了wayland的剪贴板里。
+
+以上就是原理。我们要在检测到x11剪贴板发生变化的时候自动完成以上操作。
+
+1. 监测x11剪贴板变化
+
+```
+sudo pacman -S clipnotify
+```
+`clipnofity`会挂起，在剪贴板发生变化时返回状态码。

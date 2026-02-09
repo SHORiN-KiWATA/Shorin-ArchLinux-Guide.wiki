@@ -679,7 +679,7 @@ sudo systemctl enable --now bluetooth
     https://github.com/SHORiN-KiWATA/shorinclip
 
     ```
-    yay -S shorinclip
+    yay -S shorinclip-git
     ```
     运行`shorinclip`命令就能打开
 
