@@ -32,6 +32,8 @@
 
 16. [gtk4软件无法即时切换主题](#gtk4软件无法即时切换主题)
 
+17. [qq用wayland运行时剪贴板异常](#qq用wayland运行时剪贴板异常)
+
 ## 星火商店在fish下的问题
 
 登录shell不要使用fish
@@ -299,11 +301,4 @@ gsettings set org.gnome.desktop.interface color-scheme "prefer-light" && gsettin
    ```
    此时你会发现qq复制的内容出现在了wayland的剪贴板里。
 
-以上就是原理。我们要在检测到x11剪贴板发生变化的时候自动完成以上操作。
-
-1. 监测x11剪贴板变化
-
-```
-sudo pacman -S clipnotify
-```
-`clipnofity`会挂起，在剪贴板发生变化时返回状态码。
+以上就是原理。只要在检测到x11剪贴板发生变化的时候自动完成以上操作就解决了qq的剪贴板问题。
