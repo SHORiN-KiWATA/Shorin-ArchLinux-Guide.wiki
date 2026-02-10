@@ -326,7 +326,7 @@ cfdisk /dev/nvme0n1 #选择自己要使用的硬盘进行分区
 ```
 pacstrap -K /mnt base base-devel linux linux-firmware btrfs-progs
 
--K 复制密钥
+-K 初始化密钥
 base-devel是编译其他软件的时候用的
 linux是内核，可以更换
 linux-firmware是固件
