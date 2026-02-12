@@ -1271,7 +1271,7 @@ https://github.com/niri-wm/niri/pull/1634
     ```
     code src/niri.rs
     ```
-    点击右下角`Resolve in Merge Editor`字样的蓝色按钮，然后点击左上角黄色方框上方的`Accept Incoming`灰色小字，再点击右下角`Complete`蓝色按钮完成合并。
+    点击左侧的三点之间连线的图标，选择`trust`信任该仓库。然后点击右下角`Resolve in Merge Editor`字样的蓝色按钮，然后点击左上角黄色方框上方的`Accept Incoming`灰色小字，再点击右下角`Complete`蓝色按钮完成合并。
 
 6. 修改报错
 
@@ -1281,9 +1281,10 @@ https://github.com/niri-wm/niri/pull/1634
     ```
 7. 编译
 
-    回到之前的终端，开始编译
+    回到之前的终端，开始编译。需要安装rust。
 
     ```
+    sudo pacman -S cargo rust
     cargo build --release
     ```
 8. 编辑niri配置文件
