@@ -1249,7 +1249,7 @@ https://github.com/niri-wm/niri/pull/1634
 3. 拉取1634pr
 
     ```
-    git fetch pull/1634/head:pr1634
+    git fetch origin pull/1634/head:pr1634
     ```
     这条命令会拉取1634号PR，然后在本地生成一个名为pr1634的分支。
 4. 合并PR
