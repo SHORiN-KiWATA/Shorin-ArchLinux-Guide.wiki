@@ -1230,6 +1230,89 @@ sudo pacman -S brightnessctl
 
 - 重启电脑
 
+## 拓展内容：带blur的niri
+
+https://github.com/niri-wm/niri/pull/1634
+
+⚠️警告⚠️：这个blur的效果不是niri官方的，只能用来尝鲜，创建快照后再玩。⚠️
+
+1. 克隆niri的git源码
+
+    ```
+    git clone https://github.com/niri-wm/niri.git
+    ```
+2. 进入git仓库
+
+    ```
+    cd niri
+    ```
+3. 拉取1634pr
+
+    ```
+    git fetch pull/1634/head:pr1634
+    ```
+    这条命令会拉取1634号PR，然后在本地生成一个名为pr1634的分支。
+4. 合并PR
+
+    合并需要一个git身份，如果你没有设置的话随便设置一个即可。
+    
+    ```
+    git config user.email "blur@blur.com"
+    git config user.name "blur"
+    ```
+    ```
+    git merge pr1634
+    ```
+    此时会报`src/niri.rs`冲突错误
+
+5. 解决冲突
+
+    可以手动解决，也可以用vscode
+    ```
+    code src/niri.rs
+    ```
+    点击右下角`Resolve in Merge Editor`字样的蓝色按钮，然后点击左上角黄色方框上方的`Accept Incoming`灰色小字，再点击右下角`Complete`蓝色按钮完成合并。
+
+6. 修改报错
+
+    继续编辑src/niri.rs，搜索`draw_opaque_regions;`，把`fraw`改成`push`
+    ```
+    use: crate::render_helpers::debug::push_opaque_regions
+    ```
+7. 编译
+
+    回到之前的终端，开始编译
+
+    ```
+    cargo build --release
+    ```
+8. 编辑niri配置文件
+
+    ```
+    vim ~/.config/niri/config.kdl
+    ```
+    在`layout{}`中新增`blur{}`：
+    ```rust
+    layout{
+        blur{
+            on
+            passes 1
+            radius 0.5
+        }
+    }
+    ```
+9. 备份和启动
+
+    备份一下原本的niri
+    ```
+    sudo mv /usr/bin/niri /usr/bin/niri.bak
+    ```
+    把带blur的niri移动过去
+    ```
+    sudo cp ./target/release/niri /usr/bin/niri
+    ```
+    重启niri之后就是带blur版本的啦。
+
 ### 接下来你可以按照自己的需求决定安装什么软件。当然，你也可以选择参考我的。
 
 ## 下一节：[软件安装相关](软件安装相关)
