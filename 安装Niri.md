@@ -1313,6 +1313,8 @@ https://github.com/niri-wm/niri/pull/1634
     sudo cp ./target/release/niri /usr/bin/niri
     ```
     重启niri之后就是带blur版本的啦。
+    
+    （如果你用了我的一键安装脚本配置的niri，记得取消掉`.config/niri/config.kdl`里`waypaper --random`和壁纸自动模糊相关的`spawn-at-startup`）
 
 ### 接下来你可以按照自己的需求决定安装什么软件。当然，你也可以选择参考我的。
 
