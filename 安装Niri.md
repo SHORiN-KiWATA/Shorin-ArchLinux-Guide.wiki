@@ -1297,7 +1297,7 @@ https://github.com/niri-wm/niri/pull/1634
     layout{
         blur{
             on
-            passes 1
+            passes 3
             radius 0.5
         }
     }
