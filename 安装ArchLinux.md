@@ -914,7 +914,7 @@ tab键选择。要续航选linux，要性能选linux-zen，其他选项有兴趣
 
 ### Network configuration （网络配置）
 
-选第三项 NetworkManager，因为跟Gnome和KDE Plasma深度集成。有别的需求自行查找。
+选第四项 NetworkManager（iwd backend）这是使用iwd后端的networkmanager。有别的需求自行查找。
 
 ### Additional packages（自定义安装其他软件包）
 
