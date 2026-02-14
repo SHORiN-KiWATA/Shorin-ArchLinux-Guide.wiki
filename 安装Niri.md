@@ -158,6 +158,14 @@ sudo pacman -S fish
 
 [niri_wiki_outputs](https://github.com/YaLTeR/niri/wiki/Configuration:-Outputs)
 
+0. 可选：GUI
+
+    ```
+    sudo pacman -S wdisplays
+    ```
+    
+    PS:`wdisplays`可以临时修改显示设置，但无法保存到niri文件。
+
 1. 运行命令获取显示器信息
 
    ```
