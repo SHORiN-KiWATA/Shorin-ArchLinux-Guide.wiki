@@ -34,6 +34,8 @@
 
 17. [qq用wayland运行时剪贴板异常](#qq用wayland运行时剪贴板异常)
 
+18. [quickshell图标缺失](#quickshell图标缺失)
+
 ## 星火商店在fish下的问题
 
 登录shell不要使用fish
@@ -302,3 +304,15 @@ gsettings set org.gnome.desktop.interface color-scheme "prefer-light" && gsettin
    此时你会发现qq复制的内容出现在了wayland的剪贴板里。
 
 以上就是原理。只要在检测到x11剪贴板发生变化的时候自动完成以上操作就解决了qq的剪贴板问题。
+
+## quickshell图标缺失
+
+添加环境变量
+
+- Niri
+
+   ```
+   environment{
+      QS_ICON_THEME "Adwaita"
+   }
+   ```
