@@ -676,6 +676,28 @@ reboot
 
 ### 连接网络
 
+0. 可选：替换网络后端为`iwd`
+
+   iwd更轻更快更强更稳
+
+   ```bash
+   # 安装iwd
+   pacman -S iwd
+   # 创建配置文件目录
+   mkdir -p /etc/NetworkManager/conf.d
+   # 编辑配置文件设置后端使用iwd
+   vim /etc/NetworkManager/conf.d/iwd.conf
+   ```
+   写入：
+   ```
+   [device]
+   wifi.backend=iwd
+   ```
+   启用`iwd`：
+   ```
+   systemctl enable iwd
+   ```
+
 1. 开启networkmanager服务，注意大小写
 
    ```
@@ -699,6 +721,8 @@ reboot
    - 选择自己的wifi进行连接
    - esc退出
    - Ctrl+L或者`clear`清屏
+
+   PS：`iwd`还有一个专门链接wifi的tui叫作`impala`，推荐使用。
 
 3. 验证是否有网
 
