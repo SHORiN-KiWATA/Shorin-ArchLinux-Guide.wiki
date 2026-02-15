@@ -36,6 +36,8 @@
 
 18. [quickshell图标缺失](#quickshell图标缺失)
 
+19. [networkmanager切换到iwd后端后使用impala联网提示operation aborted](#networkmanager切换到iwd后端后使用impala联网提示operation-aborted)
+
 ## 星火商店在fish下的问题
 
 登录shell不要使用fish
@@ -316,3 +318,12 @@ gsettings set org.gnome.desktop.interface color-scheme "prefer-light" && gsettin
       QS_ICON_THEME "Adwaita"
    }
    ```
+
+## networkmanager切换到iwd后端后使用impala联网提示operation aborted
+
+删除`/etc/NetworkManager/system-connects`下记忆的wifi，重启服务之后即可联网。
+
+```
+sudo rm -rf /etc/NetworkManager/system-connects/*
+sudo systemctl restart NetworkManager
+```
