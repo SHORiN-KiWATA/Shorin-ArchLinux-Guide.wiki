@@ -560,9 +560,9 @@ gradia --screenshot
 在[安装桌面环境前的准备](安装桌面环境前的准备)一节中我们已经配置了flatpak，可以安装一个GUI。
 
 ```
-sudo pacman -S gnome-software
+sudo pacman -S bazaar
 ```
-gnome-software是gnome的软件商城。
+bazaar是gnome的软件商城。
 
 ### 基础的安装就此结束。接下来你可以按照自己的需求决定安装什么软件。当然，你也可以选择参考我的。
 

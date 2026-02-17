@@ -17,7 +17,7 @@
 1. 安装
 
    ```
-   pacman -S gnome-desktop gdm ghostty gnome-control-center gnome-software flatpak file-roller nautilus-python firefox 
+   pacman -S gnome-desktop gdm ghostty gnome-control-center bazaar flatpak file-roller nautilus-python firefox 
    ```
 
    jack选择pipewire-jack，因为pipewire是新技术，piperwire-jack兼容jack
@@ -30,7 +30,7 @@
 
    `gnome-control-center` 是设置中心；
 
-   `gnome-software` 是软件商城；
+   `bazaar` 是软件商城；
 
    `nautilus-python`开启ghostty在文档管理器右键从此处打开终端的功能，对于其他终端，还需要`nautilus-open-any-terminal`；
 

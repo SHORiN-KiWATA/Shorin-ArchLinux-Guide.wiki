@@ -775,7 +775,7 @@ spawn-sh-at-startup "dbus-update-activation-environment --systemd WAYLAND_DISPLA
 ## 软件商城
 
 ```
-sudo pacman -S --needed flatpak gnome-software
+sudo pacman -S --needed flatpak bazaar
 ```
 
 ## alt+tab切换窗口
