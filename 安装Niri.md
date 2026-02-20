@@ -1294,6 +1294,7 @@ sudo pacman -S brightnessctl
     ```rust
     window-rule {
         background-effect {
+            // 关闭xray就是实时渲染blur
             xray true
             blur {
                 on
