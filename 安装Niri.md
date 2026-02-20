@@ -1254,7 +1254,7 @@ sudo pacman -S brightnessctl
     ```
 3. 编译
 
-    回到之前的终端，开始编译。需要安装rust。
+    需要安装rust。
 
     ```
     sudo pacman -S cargo rust
@@ -1272,7 +1272,7 @@ sudo pacman -S brightnessctl
     ```
     重启niri之后就是带blur版本的啦。
     
-    （如果你用了我的一键安装脚本配置的niri，记得取消掉`.config/niri/config.kdl`里`waypaper --random`和壁纸自动模糊相关的`spawn-at-startup`）
+    （如果你用了我的一键安装脚本配置的niri，记得取消壁纸自动模糊相关的`spawn-at-startup`）
 
 5. 编辑niri配置文件
 
@@ -1281,20 +1281,20 @@ sudo pacman -S brightnessctl
     ```
     顶层新增`blur{}`：
     ```rust
-    layout {
+    blur {
         //off
         passes 3
-        offset 3
+        offset 1.5
         noise 0.02
         saturation 1.5
     }
     ```
-    再添加窗口规则：
+    再添加全局窗口规则：
 
     ```rust
     window-rule {
         background-effect {
-            // 关闭xray就是实时渲染blur
+            // xray false就是实时渲染blur，吃性能，但是可以解决窗口背景错误的问题
             xray true
             blur {
                 on
@@ -1302,7 +1302,7 @@ sudo pacman -S brightnessctl
         }
     }
     ```
-    这会给全局窗口加上blur，layer-rule也是一样设置，但是layer有很多问题，需要微调。
+    layer-rule也是一样的设置，不过layer的模糊有很多问题。
 
 ### 接下来你可以按照自己的需求决定安装什么软件。当然，你也可以选择参考我的。
 
