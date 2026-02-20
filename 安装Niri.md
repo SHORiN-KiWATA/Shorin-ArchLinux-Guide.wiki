@@ -1284,7 +1284,7 @@ sudo pacman -S brightnessctl
     layout {
         //off
         passes 3
-        offset 1.4
+        offset 3
         noise 0.02
         saturation 1.5
     }
@@ -1293,7 +1293,7 @@ sudo pacman -S brightnessctl
 
     ```rust
     window-rule {
-        background_effect {
+        background-effect {
             xray true
             blur {
                 on
