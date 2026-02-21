@@ -1296,9 +1296,7 @@ sudo pacman -S brightnessctl
         background-effect {
             // xray false就是实时渲染blur，吃性能，但是可以解决窗口背景错误的问题
             xray true
-            blur {
-                on
-            }
+            blur true
         }
     }
     ```
