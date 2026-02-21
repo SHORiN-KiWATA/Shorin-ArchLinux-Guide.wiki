@@ -767,65 +767,37 @@ cmatrix | lolcat
 
 ## 脚本安装（这节内容待更新）
 
+这部分是arch自带的archinstall脚本使用教程。注意：这部分流程只介绍必要的选项，没提到的选项保持默认。想研究的话可以自己看看。
 
-这部分是arch自带的archinstall脚本使用教程。
- 
-### 连接网络
+### 开启archinstall
 
 新版本archinstall脚本提供了连接网络的功能，可以进iso之后直接运行`archinstall`命令，失败的话重试一下。
-
-### 可选：更新archinstall
-
-如果你的archinstall提示有更新，可以用这个方法更新
-
-1. 更新数据库
-
-   ```
-   pacman -Sy
-   
-   #pacman是包管理器，管理软件的安装、卸载之类的
-   #-S代表安装
-   #-Sy代表同步数据库
-   ```
-
-2. 更新密钥
-
-   ```
-   pacman -S archlinux-keyring
-   ```
-
-3. 更新archinstall脚本
-
-   ```
-   pacman -S archinstall
-   ```
-
-### archinstall安装
 
 ```
 archinstall
 ```
 
-第一项是脚本语言，第二项是系统本地化，保持英文就行，改了会乱码，直接看第三项。
+第一项是脚本语言，第二项是系统本地化，保持英文就行，改了会乱码，等进桌面之后再改中文。直接看第三项。
 
 ### Mirrors and repositories 设置镜像源
 
-1. 选择第一项Select regions设置自己的所在地。加载会比较慢，耐心等一等。
-2. 选择第三项optional repositories回车激活`multilib`。这是32位程序的源。
+1. 选择第一项`Select regions`设置自己的所在地。加载会比较慢，耐心等一等。左斜杠可以搜索。
+
+2. 选择第三项`optional repositories`回车激活`multilib`。这是32位程序的源。
 
 ### Disk configuration 磁盘分区 
 
-选择partitioning进入磁盘分区
+选择`partitioning`进入磁盘分区
 
-第一项是自动分区，默认格式化整块硬盘，ESP挂载到/boot。我要把ESP挂载到/efi，所以只使用手动分区，具体原因[重要概念讲解](#重要概念讲解)部分已经说过了。
+第一项是自动分区，默认格式化整块硬盘，ESP挂载到`/boot`。我要把ESP挂载到`/efi`，所以使用手动分区，具体原因[重要概念讲解](#重要概念讲解)部分已经说过了。
 
 选择第二项手动分区 > 要使用的硬盘 
 
 1. 创建启动分区
 
-   选中要使用的空闲空间 > Size（分区大小）512MB > Filesystem（文件系统）FAT32 > Mountpoint（挂载点）/efi
+   选中要使用的空闲空间 > Size（分区大小）`512MB` > Filesystem（文件系统）`fat32` > Mountpoint（挂载点）`/efi`
 
-   选中刚刚创建的分区，回车设置bootable和ESP。
+   选中刚刚创建的分区，回车设置`bootable`和`ESP`。
 
 2. 可选：创建swap分区
 
@@ -850,89 +822,77 @@ archinstall
    | 128      | 11             | 139            | 256              |
    | 256      | 16             | 272            | 512              |
 
-   Size参考上面的表 > linux-swap
+   Size参考上面的表 > Filesystem选`linux-swap`
 
 3. 创建root分区
 
-   Size部分直接回车分配全部空间 > btrfs 
+   Size部分直接回车分配全部空间 > Filesystem选`btrfs `
 
-   选中刚刚创建的btrfs，回车。选择Mark/Unmark as compressed设置透明压缩；再选择Set subvolumes（创建子卷）> Add subvolume 
+   选中刚刚创建的btrfs，回车。选择`Mark/Unmark as compressed`设置透明压缩；再选择`Set subvolumes`（创建子卷）> 选`Add subvolume`添加子卷
 
-   至少需要创建root子卷和home子卷。Subvolume name设置成 @，对应Subvolume mountpoint是 / ； @home 对应 /home
+   第一个子卷Subvolume name输入`@`，回车设置Subvolume mountpoint是`/` ； 
+   
+   第二个子卷name是`@home`，mountpoint是`/home`
 
-   confirm and exit > confirm and exit > back 退出硬盘分区
+   `confirm and exit` > `confirm and exit` > `back` 退出硬盘分区
 
    关于子卷是什么，可以看[创建btrfs子卷](#创建btrfs子卷)
 
-### Swap（zram交换空间）
-
-这一步是自动帮你配置zram交换空间，yes开启即可。
-
 ### Bootloader引导系统
 
-最常用的是Grub，选Grub就行。有其他需求可以看[archwiki_boot_process](https://wiki.archlinux.org/title/Arch_boot_process)。
+如果你不知道选什么的话选`Grub`
 
-如果你要装进移动存储设备的话激活Install to removable location
+### Kernels
+
+tab键勾选需要的内核，通常使用`linux`即可。台式机可以选`linux-zen`以些许功耗为代价提高性能，
 
 ### Hostname主机名
 
- 设置一个自己想要的主机名
+设置一个自己想要的主机名
 
 ### Authentication身份认证
 
-- Root password设置管理员密码
+- `Root password`设置管理员密码
 
-- User account > Add a user 创建普通用户
+- `User account` > `Add a user` 创建普通用户
 
-  Should "" be a superuser(sudo)是问你要不要给这个用户管理员权限，选yes就行。
-
-- U2F login setup这个是物理密钥，有需要的自行设置
+  `Should "你的用户名" be a superuser(sudo)`是问你要不要给这个用户管理员权限，选yes就行。
 
 ### Profile
 
-这里可以选择自动安装桌面、最小化安装等等。都选择用archinstall自动安装系统了，那就顺便自动安装一下桌面吧。如果不知道自己想安装哪个就从Gnome和KDE Plasma里随便选一个。KDE默认设置更符合windows用户的直觉，自带功能好用，个性化起来更方便，多显示器支持更，但是初见会觉得杂乱。Gnome的中文输入法体验更好，默认设置更符合mac用户的直觉，外观更好看，更简洁，但是简洁过头有些简陋了。
+`Type` > `Minimal` 是最小化安装。
 
-- Type > Desktop > 想安装的桌面环境或者窗口管理器
+`Desktop`可以自动安装桌面，如果不知道装什么桌面就装KDE Plasma。选择自动安装桌面的话还会出现`Graphics driver`选项，可以自动安装显卡驱动。
 
-- Graphics driver（自动安装显卡驱动）
+- 关于N卡驱动
 
-  amd选AMD/ATi (opensource)
-
-  nvidia去[CodeNames · freedesktop.org](https://nouveau.freedesktop.org/CodeNames.html)这个页面搜索你的显卡型号，确认对应的NV family；NV160以后的显卡选Nvidia (open kernel module ...)；NV110~NV160的选Nvidia (proprietary)，再往前的选Nvidia (open-source nouveau ...)
+  去[CodeNames · freedesktop.org](https://nouveau.freedesktop.org/CodeNames.html)这个页面搜索你的显卡型号，确认对应的NV family；NV160以后的显卡选`Nvidia (open kernel module ...)`；NV110~NV140的选`Nvidia (proprietary)`；其他的看[ArchWiki_NVIDIA](https://wiki.archlinux.org/title/NVIDIA)
 
 ### Applications（蓝牙和音视频）
 
-- Bluetooth > Yes 自动安装蓝牙
+- `Audio` > `pipewire` 自动安装音视频服务
 
-- Audio > pipewire 自动安装音视频服务
+- `Bluetooth` > `Yes` 自动安装蓝牙
 
-  pipewire是新技术，兼容旧的pulseautio等服务，选pipewire就行了。
-
-### Kernel（系统内核）
-
-tab键选择。要续航选linux，要性能选linux-zen，其他选项有兴趣可以自己查询。
+- `Print service` >  `yes` 安装打印机驱动
 
 ### Network configuration （网络配置）
 
-选第四项 NetworkManager（iwd backend）这是使用iwd后端的networkmanager。有别的需求自行查找。
+不知道选什么就选第四项 `NetworkManager（iwd backend）`。
 
 ### Additional packages（自定义安装其他软件包）
 
-/左斜杠键进行搜索，tab键选择。
+左斜杠键搜索，tab键选择。
 
-必须安装：vim（任意文本编辑器）、os-prober（双系统需要）
+- 必须安装
 
-可选安装字体：wqy-zenhei（文泉驿正黑）、noto-fonts（谷歌开源字体）、noto-fonts-emoji（表情）
+   `vim`（任意终端文本编辑器）。如果你使用的是marvell的无线网卡，这里要额外安装`linux-firmware-marvell`，否则进系统找不到网卡。
 
-如果你使用的是marvell的无线网卡，这里要额外安装linux-firmware-marvell，否则进系统找不到网卡。
+- 可选安装字体：`adobe-source-han-sans-cn-fonts`（思源中文黑体）、`ttf-liberation`（红帽开源英文字体）、`noto-fonts-emoji`（emoji表情）、`ttf-jetbrains-mono-nerd`（JB的终端字体）
 
 ### Timezone（时区）
 
 左斜杠键搜索Shanghai
-
-### Automatic time sync (NTP) （自动启用网络时间同步）
-
-默认开启，不用修改
 
 ### Install
 
@@ -942,7 +902,7 @@ tab键选择。要续航选linux，要性能选linux-zen，其他选项有兴趣
 
 安装完成后配置windows和linux的双系统。
 
-1. archinstall安装完成后选择chroot
+1. archinstall安装完成后选择`chroot`
 
 2. 安装需要的组件
 
@@ -988,7 +948,7 @@ tab键选择。要续航选linux，要性能选linux-zen，其他选项有兴趣
 
    我们的grub在`/efi/grub`，大多数程序会默认检测`/boot/grub`作为grub的安装位置，所以创建一个链接方便使用。
 
-6. 退出
+6. 退出chroot
 
    ```
    exit
