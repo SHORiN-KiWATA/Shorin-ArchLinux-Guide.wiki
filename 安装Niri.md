@@ -76,7 +76,7 @@ Niri的一切都是围绕scrolling layout滚动布局设计的。niri的特点�
 sudo pacman -S fish
 ```
 
-运行`fish`命令即可打开fish。如果想在打开终端的时候自动进入fish的话可以设置类似`kitty -e fish` `ghostty -e fish`这样的快捷键。
+运行`fish`命令即可打开fish。
 
 
 ##  安装
@@ -303,6 +303,10 @@ mouse {
     default-timeout=8000
     border-radius=8
     ```
+    
+    ```
+    makoctl reload
+    ```
 ## 修改系统语言为中文
 
 利用配置文件提供的环境变量功能设置系统语言。
@@ -333,10 +337,10 @@ environment {
 
 ## 安装中文输入法
 
-0. 需要[添加archlinuxcn](yay-AUR助手)
+0. 需要[添加archlinuxcn](安装桌面环境前的准备#AUR助手)
 
 1. 安装
-    
+   
     看中文输入法一节：[中文输入法](中文输入法)
 
 2. 设置环境变量
@@ -413,7 +417,7 @@ sudo pacman -S ffmpegthumbnailer gvfs-smb nautilus-open-any-terminal file-roller
     ```
     写入
     ```
-    shell /usr/bin/fish
+    shell fish
     ```
     美化kitty的部分在这里：[kitty美化](终端美化#Kitty美化)
 
@@ -545,10 +549,11 @@ niri默认使用swaylock
     indicator-radius=200
     indicator-thickness=15
     effect-blur=10x5
+    font=Source Han Sans CN
     ```
-
+    
     从上到下分别是：
-
+    
     ```
     用桌面当背景
     显示时钟
@@ -556,13 +561,14 @@ niri默认使用swaylock
     圆环大小
     圆环粗细
     背景模糊
+    字体（如果不设置这一项并且你没有设置fontconfig的话中文会乱码，具体使用什么字体取决于你安装了哪个字体。可以使用gnome-font-viewer查看）
     ```
 
 niri配置文件默认设置了一个Mod+Alt+L锁屏的快捷键，可以搜索swaylock自行修改
 
 ## 自动熄屏锁屏睡眠
 
-    使用swayidle
+使用swayidle
 
 1. 安装
     ```
@@ -579,8 +585,10 @@ niri配置文件默认设置了一个Mod+Alt+L锁屏的快捷键，可以搜索s
     ```
     ```
     #!/usr/bin/env bash
-
+    
     # 5分钟锁屏，10分钟熄屏，20分钟睡眠
+    # swaylock -f是前台运行swaylock，如果不加的话后续的timeout命令会不生效
+    
     swayidle -w \
         timeout 300  'swaylock -f' \
         timeout 600  'niri msg action power-off-monitors' \
@@ -591,18 +599,25 @@ niri配置文件默认设置了一个Mod+Alt+L锁屏的快捷键，可以搜索s
     ```
     chmod +x ~/.config/niri/scripts/swayidle.sh
     ```
+    现在开启（此处会有一个报错，正常，无视就行）
+    
+    ```
+    bash ~/.config/niri/scripts/swayidle.sh & disown
+    ```
+    
     设置自动启动
+    
     ```
     spawn-at-startup "~/.config/niri/scripts/swayidle.sh"
     ```
-
-    `swaylock -f`是前台运行swaylock，如果不加`-f`的话后续的timeout命令会不生效
+    
+    
 
 ## 蓝牙
 
 [ArchWiki-Bluetooth](https://wiki.archlinux.org/title/Bluetooth)
 
-hyprland的文档我使用了blueman，这里玩点不一样的，使用bluetui。
+我这里使用bluetui。
 
 ```
 sudo pacman -S --needed bluez bluetui
@@ -615,8 +630,6 @@ sudo systemctl enable --now bluetooth
 `bluetui`可以打开终端交互界面
 
 ## 剪贴板
-
-### cliphist
 
 1. 安装
 
@@ -695,7 +708,7 @@ sudo systemctl enable --now bluetooth
 
     ```rust    
     Mod+Alt+V {spawn-sh "kitty --single-instance --class shorinclip -e shorinclip";}
-
+    
     // 因为这是一个bash脚本，所以快捷键命令会长一些
     // --single-instance避免每次开kitty都新开进程导致不必要的内存占用
     // --class 指定要打开的kitty的app-id
@@ -706,22 +719,21 @@ sudo systemctl enable --now bluetooth
     window-rule{
         //用app-id指定窗口
 	    match app-id="shorinclip"
-        //最小高度
-	    min-height 700
-        //以浮动模式打开
-	    open-floating true
-        //默认打开位置，这里的x和y是偏移量。这里的例子是在顶部中心打开，y轴向下18个逻辑像素
-	    default-floating-position x=0 y=18 relative-to="top"
+        // 默认长宽
+		default-column-width { fixed 625; }
+        default-window-height { fixed 700; }
+	    //以浮动模式打开
+        open-floating true
+	    //默认打开位置，这里的x和y是偏移量。这里的例子是在顶部中心打开，y轴向下18个逻辑像素
+        default-floating-position x=0 y=18 relative-to="top"
     }
     ```
 
 ## 截图
 
-niri自带了截图功能，不仅可以截区域，还可以截取窗口或者全屏，很好用。在配置文件搜索screenshot可以找到键位。screenshot-path可以设置壁纸保存的位置和文件名模板。
+niri自带了截图功能，不仅可以截区域，还可以截取窗口或者全屏，很好用。在配置文件搜索`screenshot`可以找到键位。`screenshot-path`可以设置壁纸保存的位置和文件名模板。
 
 ### 编辑截图
-
-hyprland的部分使用了`gradia`，这里试试`satty`，想要轻量化可以使用`swappy`。
 
 ```
 sudo pacman -S satty
@@ -740,6 +752,10 @@ sudo pacman -S satty
     actions-on-right-click = ["save-to-clipboard"]
     ```
 
+​		`focus-toggles-toolbars= true`设置自动隐藏工具栏
+
+​		`actions-on-right-click = ["save-to-clipboard"]`设置右键复制到剪贴板
+
 niri截图的命令行工具暂时不支持把图片的数据传给别的软件，但截图数据会自动保存到剪贴板，我们可以从剪贴板获取图片数据。
 
 ```
@@ -751,31 +767,19 @@ Mod+Shift+S {spawn-sh "wl-paste | satty -f -";}
 
 ## 屏幕分享
 
-录屏推荐使用obs或者kooha，推荐使用flatpak版本。想要最好的录屏效果可以了解一下wf-recorder。
+录屏推荐使用obs或者kooha。想要最好的录屏效果可以了解一下wf-recorder。
 
-niri通过gnome的xdg桌面门户进行屏幕分享，我们已经安装了，为了不和其他桌面门户产生冲突，可以在配置文件里设置自动启动
+niri通过gnome的xdg桌面门户进行屏幕分享，我们已经安装了，此时应该已经可以用了。如果无法使用的话设置：
 
 ```
 spawn-sh-at-startup "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=niri & /usr/lib/xdg-desktop-portal-gnome"
 ```
-做两件事，通过`WAYLAND_DISPLAY`和`XDG_CURRENT_DESKTOP=niri`这两个变量让dbus和systemd知道我的当前wayland会话是哪个，桌面环境是什么。然后确保启动gnome的桌面门户提供屏幕分享功能。
-
-设置完之后重启电脑。下一段的软件商城也需要重启，可以安装完一起重启。
-
-- PS：如果在某些软件屏幕分享出现异常可以试试hyprland的桌面门户
-
-    编辑`~/.config/xdg-desktop-portal/niri-portals.conf`写入：
-
-    ```
-    org.freedesktop.impl.portal.Screencast=hyprland
-    org.freedesktop.impl.portal.RemoteDesktop=hyprland
-    ```
-    
+做两件事，通过`WAYLAND_DISPLAY`和`XDG_CURRENT_DESKTOP=niri`这两个变量让dbus和systemd知道我的当前wayland会话是哪个，桌面环境是什么。然后确保启动gnome的桌面门户提供屏幕分享功能。设置完之后要重启niri。
 
 ## 软件商城
 
 ```
-sudo pacman -S --needed flatpak bazaar
+sudo pacman -S bazaar
 ```
 
 ## alt+tab切换窗口
@@ -860,9 +864,9 @@ sudo pacman -S brightnessctl
 
     ```
     window-rule {
-
+    
         match app-id="waypaper"
-
+    
         open-floating true
     }
     ```
@@ -879,7 +883,7 @@ sudo pacman -S brightnessctl
    sudo pacman -S waybar ttf-jetbrains-mono-nerd
    ```
 
-   `ttf-jetbrains-mono-nerd starship`提供图标文字
+   `ttf-jetbrains-mono-nerd`提供图标文字
 
 2. 现在启动
 
@@ -928,53 +932,6 @@ sudo pacman -S brightnessctl
 
    所以这段命令的意思是：尝试`pkill waybar`杀死waybar进程，成功则运行`waybar`开启waybar，失败（waybar尚未启动的情况下pkill会运行失败）则运行`true`发送成功信号触发`waybar`命令开启waybar。
 
-
-- 可选：面板里的蓝牙组件
-    
-    1. 安装blueman
-
-        ```
-        sudo pacman -S blueman
-        ```
-
-    2. 设置自动启动`blueman-applet`
-
-        ```
-        vim ~/.config/niri/config.kdl
-        ```
-
-        ```
-        spawn-at-startup "blueman-applet"
-        ```
-    
-    3. 现在启动
-
-        ```
-        blueman-applet & disown
-        ```
-
--  可选：网络面板组件
-
-    如果使用networkmanager的话，可以安装对应的面板组件
-
-    1. 安装
-        ```
-        sudo pacman -S network-manager-applet dnsmasq
-        ```
-
-    2. 自动启动
-        和蓝牙一样设置`spawn-at-starup `自动启动以及在终端用`disown`现在启动即可
-
-        ```
-        spawn-at-startup "nm-applet"
-        ```
-    3. 现在启动
-        ```
-        nm-applet & disown
-        ```
-
-    如果追求精简的话可以不安装这个组件，用`nmtui`命令启动TUI进行网络连接就行了。甚至可以不装networkmanager，在这方面有需求的话可以看[archwiki的networkconfiguration页面](https://wiki.archlinux.org/title/Network_configuration)
-
 ### 使用我的配置
 
 我之前直播重装niri的时候新配置了一个类似win11布局的waybar，可以基于壁纸自动更改颜色，有兴趣的可以使用。
@@ -982,7 +939,7 @@ sudo pacman -S brightnessctl
 1. 安装依赖
 
     ```
-    yay -S --needed cava grim slurp wf-recorder hyprpicker waybar-niri-taskbar-git ddcutil-service bluetui wlogout 
+    yay -S --needed cava grim slurp wf-recorder hyprpicker waybar-niri-taskbar-git ddcutil-service wlogout impala
     ```
 
     `grim` 截图工具
@@ -998,11 +955,13 @@ sudo pacman -S brightnessctl
     `ddcutil-service`ddc调节外接屏幕亮度
 
     `bluebtui`蓝牙的tui
-    
+
     `wlogout`电源菜单
 
+    `impala`iwd前端，连接wifi的tui
+
     - ddcutil安装和使用方法
-         
+      
          [我的GNOME自定义设置#调节外接屏幕亮度](我的GNOME自定义设置#调节外接屏幕亮度)
 
         需要添加组然后重启
@@ -1025,7 +984,7 @@ sudo pacman -S brightnessctl
 
 #### 根据壁纸自动更改颜色
 
-    使用matugen根据壁纸生成颜色，让waybar自动变更颜色。
+使用matugen根据壁纸生成颜色，让waybar自动变更颜色。
 
 1. 安装matugen
 
@@ -1054,7 +1013,7 @@ sudo pacman -S brightnessctl
     ```
     [config.wallpaper]
     command = "swww"
-
+    
     [templates.waybar]
     input_path = '~/.config/matugen/templates/colors.css'
     output_path = '~/.config/waybar/colors.css'
@@ -1092,7 +1051,7 @@ sudo pacman -S brightnessctl
 
 2. 边框
 
-    设置focus-ring可以调整窗口的边框。
+    `focus-ring`可以调整窗口的边框。
 
 3. 隐藏窗口的标题栏
 
@@ -1109,27 +1068,26 @@ sudo pacman -S brightnessctl
     
 6. 切换光标主题
 
-    在合适的位置（我放在了文件顶部）写入：
+    在合适的位置写入：
 
     ```
     cursor {
         //鼠标的光标主题
         xcursor-theme "breeze_cursors"
-
+    
         //大小
         xcursor-size 27
-
+    
         //闲置15s自动隐藏光标
         hide-after-inactive-ms 15000
-
+    
     }
     ```
-以上就是本文全部的配置了，其他配置可以空闲的时候自己阅读niri的文档。niri已经很久没有发布新的发行版本了，所以下一次应该会是一个大更新，可以关注一下niri的gitrepo的动态。
 
 
 ## 设置overview背景壁纸
 
-安装任意壁纸程序，这里以swww为例。
+任意壁纸程序都可以，这里以swww为例。
 
 1. 启用壁纸程序
 
@@ -1157,7 +1115,7 @@ sudo pacman -S brightnessctl
     }
     ```
 4. 设置一个喜欢的壁纸
-    
+   
     需要用`-n`选项指定overview的swww守护进程
 
     ```
@@ -1182,10 +1140,7 @@ sudo pacman -S brightnessctl
     spawn-at-startup "swayosd-server"
     ```
 
-- waybar的keyboard-state功能
-
-
-    我还没试过，你可以试试
+    
 
 
 ## 可选：自动登录

@@ -1,4 +1,4 @@
-## 解决安装Linux后Windows时间错乱的问题
+### 解决安装Linux后Windows时间错乱的问题
 
 [双系统时间同步-CSDN博客](https://blog.csdn.net/zhouchen1998/article/details/108893660)
 
@@ -27,7 +27,7 @@ Reg add HKLM\SYSTEM\CurrentControlSet\Control\TimeZoneInformation /v RealTimeIsU
 
 另一种方法是让Linux使用本地时间`timedatectl set-local-rtc 1`，我没试过，说不定会在日志、定时任务之类的地方出问题。由于我主要使用Linux，所以使用上面的方法。
 
-## 下载ISO文件
+### 下载ISO文件
 
 去想要安装的Linux系统的官网下载ISO文件。官网下载慢的话可以找一找镜像站，主流Linux发行版通常会在下载页面提供镜像站链接。
 
@@ -35,11 +35,11 @@ Reg add HKLM\SYSTEM\CurrentControlSet\Control\TimeZoneInformation /v RealTimeIsU
 - [LinuxMint](https://linuxmint.com/download.php)
 - [CachyOS](https://cachyos.org/download/)
 
-## 制作系统盘
+### 制作系统盘
 
-### ⚠️警告：注意备份重要数据⚠️
+#### ⚠️警告：注意备份重要数据⚠️
 
-### 方法一 ：压缩卷（没有u盘使用这个方法）
+#### 方法一 ：压缩卷（没有u盘使用这个方法）
 
 1. windows系统内win+x键，选择磁盘管理。找到想安装archlinux的位置，右键选择压缩卷，空出磁盘空间。
 
@@ -47,7 +47,7 @@ Reg add HKLM\SYSTEM\CurrentControlSet\Control\TimeZoneInformation /v RealTimeIsU
 
 3. 双击打开iso，把里面的内容粘贴进刚刚新建的盘符里。
 
-### 方法二：ventoy
+#### 方法二：ventoy
 
 [ventoy/Ventoy: A new bootable USB solution.](https://www.ventoy.net/cn/index.html)
 
@@ -57,27 +57,27 @@ ventoy制作的系统盘可以存放多个系统镜像，推荐。
 
 制作系统盘会格式化u盘，记得备份数据。
 
-## 关闭windows快速启动
+### 关闭windows快速启动
 
 搜索电源 --> 选择电源计划 --> 选择电源按钮的功能 → 更改当前不可用的设置 → 确认关闭了快速启动
 
-## 关闭windows的Bitlocker
+### 关闭windows的Bitlocker
 
 设置里搜索到后关闭。
 
-## 进BIOS关闭安全启动
+### 进BIOS关闭安全启动
 
 重启电脑进入BIOS关闭安全启动（security boot）。不同的机器进bios方法不同，现代电脑通常是esc、f2、delete，如果不行的查找一下自己主板进bios的方法。
 
-### 可选：关闭TPM
+#### 可选：关闭TPM
 
 开启TPM可能会在linux下出现异常，可以关闭。
 
-## 选择启动项
+### 选择启动项
 
 启动项选择刚刚制作的系统盘。引导界面会显示你是bios还是uefi，然后系统载入内存。这个环境被称作live环境。
 
-### BIOS和UEFI
+#### BIOS和UEFI
 
 本文[安装Archlinux](安装ArchLinux)一节只包含UEFI固件下的安装，不涉及BIOS下的安装。如果你的设备不支持UEFI，在安装引导程序的部分会有不同。
 

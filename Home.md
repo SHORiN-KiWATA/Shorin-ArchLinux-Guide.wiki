@@ -5,7 +5,7 @@ Welcome to the ShorinLinuxExperience wiki!
 萌新建议从上到下依次阅读，点击跳转：第一章 [安装任意Linux系统的前期准备工作](安装任意Linux系统的前期准备工作)
 
 
----
+### 选择合适的发行版
 
 如果你是第一次接触Linux，[LinuxMint](https://linuxmint.com/)是最佳选择。
 
@@ -28,3 +28,9 @@ Welcome to the ShorinLinuxExperience wiki!
 - [Nyarch Linux](https://nyarchlinux.moe/)
 
     不得不品的二次元发行版。能开箱即用，但是官方说不建议日常使用。
+
+
+
+
+---
+

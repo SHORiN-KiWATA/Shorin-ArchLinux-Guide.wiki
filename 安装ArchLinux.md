@@ -4,11 +4,9 @@
 
 3. [脚本安装](#脚本安装)
 
-手动安装的视频教程：[【从「Linuxmint入门」到「ArchLinux安装详解」桌面端Linux入门的最佳路径】](https://www.bilibili.com/video/BV19DBqB4EY4/?share_source=copy_web&vd_source=1c6a132d86487c8c4a29c7ff5cd8ac50)
+视频教程：[【从「Linuxmint入门」到「ArchLinux安装详解」桌面端Linux入门的最佳路径】](https://www.bilibili.com/video/BV19DBqB4EY4/?share_source=copy_web&vd_source=1c6a132d86487c8c4a29c7ff5cd8ac50)
 
 两种安装方式，按需选择。脚本安装可能会出现意想不到的报错。新手建议先手动安装，把脚本安装当作重装系统的便利工具，否则日后出现问题自己不会解决。如果手动安装太难，就先使用开箱即用的Arch，比如CachyOS。
-
-我假设你会最基本的电脑操作。如果你不懂的话我简单说一下：方向键可以移动光标进行选择，enter键确认选择、换行、执行命令，esc键退出，backspace删除文本。记住这些就足够了。
 
 ## 重要概念讲解
 
@@ -24,7 +22,7 @@
 
 - 挂载点（mount point）
 
-   假设把/dev/nvme0n1这个设备挂载到/home目录，那就称/dev/nvme0n1的挂载点为/home。
+   假设把`/dev/nvme0n1`这个设备挂载到`/home`目录，那就称`/dev/nvme0n1`的挂载点为`/home`。
 
 - 文件系统
 
@@ -71,9 +69,22 @@
 
 [安装指南 - Arch Linux 中文维基](https://wiki.archlinuxcn.org/wiki/%E5%AE%89%E8%A3%85%E6%8C%87%E5%8D%97)
 
-### 连接网络
+### 可选：调大字体
 
-有线网自动连接，wifi要自己用命令行工具连接。使用如下命令确认网络连接：
+```
+setfont ter-v32n
+```
+或者
+```
+setfont -d
+```
+
+
+### 网络
+
+有线网自动连接，还可以用数据线分享手机的网络。
+
+确认网络连接使用：
 
 ```
 ip a #查看网络连接信息
@@ -114,9 +125,11 @@ Ctrl+C可以中止正在运行的命令。
      station wlan0 disconnect #断开连接
      ```
 
+
+
 ### 确认开启了NTP（网络时间协议）
 
-运行`timedatectl`，应该会在输出看到NTP已经开启：
+运行`timedatectl`，应该会在输出看到NTP已经开启，否则在安装时可能会出现验证方面的报错：
 
 ```
 NTP service: active
@@ -129,28 +142,17 @@ timedatectl set-ntp true
 
 ### reflector自动设置镜像源
 
-用reflector配置最快最新的国内镜像源，大幅提高下载速度。
+用`reflector`配置最快最新的镜像源，大幅提高软件下载速度。
 
 ```
-reflector -p https -a 12 -c cn -f 10 --sort rate --save /etc/pacman.d/mirrorlist --v
+reflector -p https -a 12 -c cn --v --sort rate --save /etc/pacman.d/mirrorlist 
 
 # -p（protocol） https 指定https协议的链接
 # -a（age） 12 指定最近24小时更新过的源
 # -c（country） cn 指定国家为中国（可以增加邻国）
-# -f（fastest） 10 筛选出下载速度最快的10个
+# --v（verbose） 过程可视化
 # --sort rate 按照下载速度排序（经过前面几道筛选，镜像源通常已经足够稳定，所以这里直接按照速度排序即可）
 # --save /etc/pacman.d/mirrorlist 将结果保存到/etc/pacman.d/mirrorlist
-# --v（verbose） 过程可视化
-```
-
-### 更新密钥
-
-```
-pacman -Sy archlinux-keyring
-
-pacman是包管理器，管理软件的安装、卸载之类的
--S代表安装
--Sy代表同步数据库然后安装
 ```
 
 ### 可选：探索Linux文件
@@ -161,9 +163,9 @@ pacman是包管理器，管理软件的安装、卸载之类的
 pacman -S yazi
 ```
 
-[yazi](https://yazi-rs.github.io/)是好用的终端文档管理器，功能方便的同时内存占用也很低，另外比较常用的还有[ranger](https://github.com/ranger/ranger)。
+[yazi](https://yazi-rs.github.io/)是好用的终端文档管理器，功能方便的同时内存占用也很低。如果`yazi`出现依赖问题安装失败可以使用[ranger](https://github.com/ranger/ranger)。
 
-用`yazi`命令开启鸭子
+用`yazi`命令开启鸭子（ranger使用`ranger`命令开启）
 
 ```
 yazi
@@ -191,7 +193,7 @@ yazi
 
 其他的目录有兴趣的可以自己了解一下。
 
-q键退出yazi。ctrl+L清屏。
+q键退出yazi。`ctrl+L`清屏。
 
 ### 硬盘分区
 
@@ -208,15 +210,19 @@ cfdisk /dev/nvme0n1 #选择自己要使用的硬盘进行分区
 
 2. efi分区
 
-   创建512MB的分区，类型（type）选择efi system。
+   上下方向键选中空闲空间，左右方向键选择NEW创建512MB的分区，类型（type）选择efi system。
 
-   如果你的类型里没有efi system说明你的硬盘不是gpt分区表，可以使用`fdisk 设备名`后，（⚠️会删除所有已经存在的分区⚠️）输入`g`回车创建gpt，输入`w`回车保存更改。
+   PS：如果你的类型里没有efi system说明你的硬盘不是gpt分区表，可以使用`fdisk 设备名`后，（⚠️会删除所有已经存在的分区⚠️）输入`g`回车创建gpt，输入`w`回车保存更改。
 
    PS：也可以直接使用windows的efi，如果使用win的efi分区的话跳过下面格式化efi分区的步骤（windows更新会搞坏linux的引导，建议给linux单独创建efi分区）。
 
 3. 根分区
 
-   其余空间全部分到一个分区里，类型linux filesystem。
+   其余空间全部分到一个分区里，类型linux filesystem不需要更改。
+
+4. 保存
+
+   选择`write`，输入`yes`保存。`quit`退出。
 
 
 #### 格式化分区
@@ -246,7 +252,7 @@ cfdisk /dev/nvme0n1 #选择自己要使用的硬盘进行分区
 
 #### 创建btrfs子卷
 
-子卷是btrfs的一个特性，跟快照有关。通常至少要创建root子卷（存放系统文件）和home子卷（存放用户文件），根据命名规范取名为@和@home。由于这两者是平级关系，所以创建@快照时不会包含@home。这样就可以只恢复系统文件，不影响用户数据。
+子卷是btrfs的一个特性，跟快照有关。通常至少要创建root子卷（存放系统文件）和home子卷（存放用户文件），根据命名规范取名为`@`和`@home`。由于这两者是平级关系，所以创建`@`快照时不会包含`@home`中的内容。这样就可以只恢复系统文件，不影响用户数据。
 
 - 挂载
 
@@ -254,9 +260,11 @@ cfdisk /dev/nvme0n1 #选择自己要使用的硬盘进行分区
   mount -t btrfs /dev/nvme0n1p2（根分区名） /mnt
   ```
 
-  mount 挂载命令；-t 指定文件系统
+  `mount`挂载命令；
+
+  `-t`指定文件系统；
   
-  这条命令把/dev/nvme0n1p2分区挂载到了/mnt目录，而/dev/nvme0n1p2是我们将要安装的系统的根分区，这意味着/mnt成为了我们将要安装的系统的根目录。
+  这条命令把`/dev/nvme0n1p2`分区挂载到了`/mnt`目录，而`/dev/nvme0n1p2`是我们将要安装的系统的`根分区`，这意味着`/mnt`成为了我们将要安装的系统的`根`。
 
 - 创建子卷
 
@@ -269,7 +277,7 @@ cfdisk /dev/nvme0n1 #选择自己要使用的硬盘进行分区
 - 可选：确认
 
   ```shell
-  btrfs subvolume list -p /mnt
+  btrfs subvolume list /mnt
   ```
 
 - 取消挂载
@@ -285,13 +293,13 @@ cfdisk /dev/nvme0n1 #选择自己要使用的硬盘进行分区
    ```
    mount -t btrfs -o subvol=/@,compress=zstd /dev/nvme0n1p2 /mnt
    
-   -o 指定额外的挂载参数
-   compress=zstd 指定透明压缩，zstd是压缩算法
+   # -o 指定额外的挂载参数
+   # compress=zstd 指定透明压缩，zstd是压缩算法
    ```
 
-   和刚刚的挂载是一样的操作，不过这次是把/dev/nvme0n1p2上的@子卷挂载到了/mnt，而不是把/dev/nvme0n1p2挂载到/mnt。
+   和刚刚的挂载是一样的操作，不过这次是把`/dev/nvme0n1p2上`的`@`子卷挂载到了`/mnt`，而不是把`/dev/nvme0n1p2`挂载到`/mnt`。
 
-   compress是btrfs的另一个特性，透明压缩。可以通过算法在数据写入磁盘前先对数据进行压缩，用以节省磁盘空间，延长磁盘寿命，代价是一点点cpu占用，但极小，对现代硬件来说几乎可以忽略不计。zstd是最平衡的压缩算法，可以像这样zstd:3指定压缩等级，最高15，通常3就可以了。
+   `compress`是btrfs的另一个特性，透明压缩。在数据写入磁盘前先进行压缩，提升读写性能，节省空间，延长寿命。可以像这样zstd:3指定压缩等级，最高15。默认为3，在意cpu性能可以设置成1。
 
 2. 挂载home子卷
 
@@ -299,7 +307,7 @@ cfdisk /dev/nvme0n1 #选择自己要使用的硬盘进行分区
    mount --mkdir -t btrfs -o subvol=/@home,compress=zstd /dev/nvme0n1p2 /mnt/home
    ```
 
-   由于/mnt下没有/mnt/home这个目录，所以要加上`--mkdir`命令创建/mnt/home用来挂载。把@home子卷挂载到了/mnt/home。
+   由于`/mnt`下没有`/mnt/home`这个目录，所以要加上`--mkdir`命令创建`/mnt/home`用来挂载。把`@home`子卷挂载到了`/mnt/home`。
 
 3. 可选：挂载swap子卷（不需要休眠功能的话跳过这一步）
 
@@ -313,9 +321,9 @@ cfdisk /dev/nvme0n1 #选择自己要使用的硬盘进行分区
    mount --mkdir /dev/nvme0n1p1 /mnt/efi
    ```
 
-   记得把/dev/nvme0n1p1替换为自己对应的efi分区设备名。
+   记得把`/dev/nvme0n1p1`替换为自己对应的efi分区设备名。
 
-5. 复查挂载情况
+5. 可选：复查挂载情况
 
    ```
    df -h
@@ -324,36 +332,28 @@ cfdisk /dev/nvme0n1 #选择自己要使用的硬盘进行分区
 ### 安装系统
 
 ```
-pacstrap -K /mnt base base-devel linux linux-firmware btrfs-progs
+pacstrap -K /mnt base base-devel linux linux-firmware btrfs-progs networkmanager vim sudo amd-ucode
 
--K 初始化密钥
-base-devel是编译其他软件的时候用的
-linux是内核，可以更换
-linux-firmware是固件
-btrfs-progs是btrfs文件系统的管理工具
+# -K 初始化密钥
+# base-devel是编译其他软件的时候用的
+# linux是内核，可以更换
+# linux-firmware是固件
+# btrfs-progs是btrfs文件系统的管理工具
+# networkmanager 是联网用的，是各个桌面环境标配的联网工具
+# vim 是文本编辑器，也可以换成别的，比如nano、neovim
+# sudo 和权限管理有关
+# amd-ucode 是微码，用来修复和优化cpu，intel用户安装intel-ucode
 ```
 
-pacstrap命令是把软件安装到指定的根目录下。
+`pacstrap`命令是把软件安装到指定的根目录下。
 
 注意：如果你使用的是marvell的无线网卡，这里要额外安装`linux-firmware-marvell`，否则进系统找不到网卡。
 
-### 安装必要的功能性软件
-
-```
-pacstrap /mnt networkmanager vim sudo amd-ucode
-
-networkmanager 是联网用的，和kde和gnome深度集成，有特殊需求的话可以换成别的
-vim 是文本编辑器，也可以换成别的，比如nano、neovim。
-sudo 和权限管理有关
-amd-ucode 是微码，用来修复和优化cpu，intel用户安装intel-ucode
-```
-
-可以再次运行yazi看到刚才在/mnt下安装的东西。
+#### ⚠️没有联网软件的话一会安装完系统连不了网⚠️
 
 #### vim文本编辑器基础操作
 
 vim是以键盘操作为核心理念的文本编辑器，很陌生，但是绝对值得一学。
-
 
 `i `键进入编辑模式；
 
@@ -369,9 +369,9 @@ vim是以键盘操作为核心理念的文本编辑器，很陌生，但是绝�
 
 `! `命令后加上感叹号代表强制执行。
 
-知道这些就可以开始使用了。不习惯的话可以安装nano。nano的基础操作只需要记住Ctrl+F搜索、Ctrl+S保存和Ctrl+X退出即可。你也可以选择安装neovim，vim的加强版，更现代更好用。如果安装neovim的话后面所有`vim`命令都改成`nvim`
+知道这些就可以开始使用了。不习惯的话可以安装`nano`。`nano`的基础操作只需要记住`Ctrl+F`搜索、`Ctrl+S`保存和`Ctrl+X`退出即可。你也可以选择安装`neovim`，vim的加强版，更现代更好用。如果安装`neovim`的话后面所有`vim`命令都改成`nvim`
 
-#### ⚠️没有联网软件的话一会安装完系统连不了网⚠️
+
 
 ### 可选：swap交换空间
 
@@ -445,17 +445,22 @@ arch-chroot /mnt
 ### 设置时间和时区
 
 ```shell
-ln -sf /usr/share/zoneinfo/Asia/Shanghai /etc/localtime
+timedatectl set-timezone Asia/Shanghai
 ```
-
 ```
 hwclock --systohc 
 ```
-
-ln 是link的缩写，-s代表跨文件系统的软链接，-f代表强制执行，所以这条命令的意思是在/etc/目录下创建/usr/.../Shanghai这个文件的链接，取名为localtime。zoneinfo里面包含了所有可用时区的文件，localtime是系统确认时间的依据。（顺便一提，`timedatectl set-timezone "Aisa/Shanghai"`是一样的效果，不知道为什么archwiki没有用）
-
 `hwclock --systohc `生成调节时间误差的文件。
 
+除了`timedatectl`命令，还可以手动创建链接。
+
+```
+ln -sf /usr/share/zoneinfo/Asia/Shanghai /etc/localtime
+
+# ln 是link的缩写
+# -s代表跨文件系统的软链接
+# -f代表强制执行
+```
 
 ### 本地化设置
 
@@ -465,7 +470,7 @@ ln 是link的缩写，-s代表跨文件系统的软链接，-f代表强制执行
    vim /etc/locale.gen
    ```
 
-   左斜杠键进行搜索；`i`键进入编辑模式；取消en_US.UTF-8 UTF-8和zh_CN.UTF-8的注释；`esc`退出编辑模式；`:wq`保存并退出。
+   左斜杠键进行搜索；`x键`剪贴掉`en_US.UTF-8 UTF-8`和`zh_CN.UTF-8 UTF-8`的前面代表注释的井号；`:wq`保存并退出。
 
 2. 生成本地化配置
 
@@ -487,7 +492,7 @@ ln 是link的缩写，-s代表跨文件系统的软链接，-f代表强制执行
 
    `esc`退出编辑模式；`:wq`保存并退出。
 
-   `/etc/locale.conf`这个文件是系统级的语言设置，`zh_CN.UTF-8`是中文，但是会导致tty的文件变成豆腐块，所以不建议这么做。后续安装完桌面环境后通过桌面环境提供的选项在用户空间修改系统语言即可。例如通过AccountService的偏好储存功能，你上次登录的会话、系统语言等内容都会存在`/var/lib/AccountService/users/你的用户名`这个文件里面。没有显示管理器的话可以在`~/.config/locale.conf`写入中文设置，覆盖掉`/etc/locale.conf`的设置。
+   `/etc/locale.conf`这个文件是系统级的语言设置，`zh_CN.UTF-8`是中文，但是会导致tty的中文字符全部变成豆腐块，所以不建议这么做。后续安装完桌面环境后在用户空间修改系统语言。
 
 ### 设置主机名
 
@@ -495,7 +500,7 @@ ln 是link的缩写，-s代表跨文件系统的软链接，-f代表强制执行
 vim /etc/hostname
 ```
 
-`i`键进入编辑模式；取一个自己喜欢的主机名；`esc`退出编辑模式；`:wq`保存并退出。
+`i`键进入编辑模式；取一个自己喜欢的主机名，比如`archlinux`；`esc`退出编辑模式；`:wq`保存并退出。
 
 PS：此时你应该已经相当熟悉vim编辑器最基本的操作了，所以后面我会省略vim的操作讲解。
 
@@ -511,7 +516,7 @@ passwd
 
 这是uefi引导的安装方式，如果你是bios设备请看archwiki的grub页面。
 
-就像前面[重要概念讲解](#重要概念讲解)部分说的那样，根据ESP挂载点和个人需求的不同，bootloader的选择也会不同。这里安装最常用的grub，采用的是ESP挂载点为`/efi`且grub装进ESP的方案。
+就像前面[重要概念讲解](#重要概念讲解)部分说的那样，根据ESP挂载点和个人需求的不同，bootloader的选择也会不同。这里安装最常用的`grub`，采用的是ESP挂载点为`/efi`且`grub`装进ESP的方案。
 
 1. 安装必要的软件包
 
@@ -534,23 +539,13 @@ passwd
 
    `--target` 指定架构；
 
-   `--efi-directory` 指定efi文件的目录（ESP）；
+   `--efi-directory` 指定ESP位置；
 
-   `--boot-directory` 指定grub文件的目录；
+   `--boot-directory` 指定grub的安装目录；
 
    `--bootloader-id` 任意取一个启动项名字；
 
    PS：如果是移动设备或者主板只支持默认的efi路径要加上`--removable`选项。
-
-   另外如果你有兴趣看看这是个啥的话可以安装yazi查看。刚刚是在live环境装的，`chroot`之后是另外的系统，所以要重新装。
-
-   ```
-   pacman -S yazi
-   ```
-
-   输入`yazi`命令打开终端文档管理器。`.efi`文件就存放在`/efi/EFI/你取的启动项名字/`这个目录里面，grub也在`/efi`里，`/boot`里有内核文件和initramfs。其他的东西你感兴趣的话也可以自己看一看。
-
-   按q键退出yazi；clear命令或者按ctrl+L可以清屏。
 
 3. 编辑grub的源文件
 
@@ -566,7 +561,7 @@ passwd
 
    - 显示开机日志
 
-     `GRUB_CMDLINE_LINUX_DEFAULT`里面去掉`quiet`以显示开机日志。有些发行版还会出现`splash`之类的字样，代表的是开机动画。再设置`loglevel=5`把日志等级为5。`loglevel`共7级，5级是一个信息量的平衡点。
+     `GRUB_CMDLINE_LINUX_DEFAULT`里面去掉`quiet`以显示开机日志。再设置`loglevel=5`把日志等级为5。`loglevel`共7级，5级是一个信息量的平衡点。
 
    - 禁用watchdog
 
@@ -599,7 +594,7 @@ passwd
 
 [zram - ArchWiki](https://wiki.archlinux.org/title/Zram)
 
-zram将内存的一部分空间用作交换空间，如果你没有配置swap，请一定配置zram。如果配置了swap的话可以不配置zram。
+zram将内存的一部分空间用作交换空间，如果你没有配置swap，请一定配置zram。
 
 1. 安装zram-generator
 
@@ -630,7 +625,7 @@ zram将内存的一部分空间用作交换空间，如果你没有配置swap，
    sudo vim /etc/default/grub
    ```
 
-   在GRUB_CMDLINE_LINUX_DEFAULT=""里写入zswap.enabled=0
+   在GRUB_CMDLINE_LINUX_DEFAULT=""里写入`zswap.enabled=0`
 
    ```
    GRUB_CMDLINE_LINUX_DEFAULT="... zswap.enabled=0 ... "
@@ -639,16 +634,14 @@ zram将内存的一部分空间用作交换空间，如果你没有配置swap，
 4. 重新生成grub的配置文件
 
    ```
-   sudo grub-mkconfig -o /efi/grub/grub.cfg
+   grub-mkconfig -o /efi/grub/grub.cfg
    ```
-
 
 ### 退出chroot
 
 ```
 exit
 ```
-
 此时就回到了live环境，可以注意到提示符的变化。
 
 ### 重启电脑
@@ -659,14 +652,13 @@ reboot
 
 此时会自动取消所有的挂载。
 
-
 ### 拔掉系统u盘
 
 如果u盘没拔掉的话记得拔掉
 
 ### 选择BIOS启动项
 
-通常默认就是刚刚安装的arch，如果不是的话选择一下启动项。
+通常默认就是刚刚安装的arch，如果不是的话选择一下启动项。有的电脑的启动项可能埋在子菜单里，仔细找一下。
 
 如果没有出现archlinux的启动项，看这个页面：https://wiki.archlinux.org/title/GRUB
 
@@ -676,27 +668,7 @@ reboot
 
 ### 连接网络
 
-0. 可选：替换网络后端为`iwd`
 
-   iwd更轻更快更强更稳
-
-   ```bash
-   # 安装iwd
-   pacman -S iwd
-   # 创建配置文件目录
-   mkdir -p /etc/NetworkManager/conf.d
-   # 编辑配置文件设置后端使用iwd
-   vim /etc/NetworkManager/conf.d/iwd.conf
-   ```
-   写入：
-   ```
-   [device]
-   wifi.backend=iwd
-   ```
-   启用`iwd`：
-   ```
-   systemctl enable iwd
-   ```
 
 1. 开启networkmanager服务，注意大小写
 
@@ -729,6 +701,34 @@ reboot
    ```
    ip a
    ping bilibili.com
+   ```
+
+4. 可选：替换网络后端为`iwd`
+
+   iwd更轻更快更强更稳
+
+   ```bash
+   # 安装iwd
+   pacman -S iwd
+   # 创建配置文件目录
+   mkdir -p /etc/NetworkManager/conf.d
+   # 编辑配置文件设置后端使用iwd
+   vim /etc/NetworkManager/conf.d/iwd.conf
+   ```
+   写入：
+   ```
+   [device]
+   wifi.backend=iwd
+   ```
+   如果你用NM连接过wifi的话删除NM记忆的wifi
+   ```
+   rm -rf /etc/NetworkManager/system-connections/*
+   ```
+   `*`是通配符，代表目录下的所有内容
+
+   重启NetworkManager的服务
+   ```
+   systemctl restart NetworkManager
    ```
 
 ### 放松一下吧
@@ -764,10 +764,9 @@ cmatrix | lolcat
 ---
 
 
+## 脚本安装
 
-## 脚本安装（这节内容待更新）
-
-这部分是arch自带的archinstall脚本使用教程。注意：这部分流程只介绍必要的选项，没提到的选项保持默认。想研究的话可以自己看看。
+这部分是arch自带的archinstall脚本使用教程。这部分只介绍必要的选项，没提到的选项保持默认。想研究的话可以自己看看。
 
 ### 开启archinstall
 
@@ -789,7 +788,9 @@ archinstall
 
 选择`partitioning`进入磁盘分区
 
-第一项是自动分区，默认格式化整块硬盘，ESP挂载到`/boot`。我要把ESP挂载到`/efi`，所以使用手动分区，具体原因[重要概念讲解](#重要概念讲解)部分已经说过了。
+第一项是自动分区，默认格式化整块硬盘，ESP挂载到`/boot`。
+
+我要把ESP挂载到`/efi`，所以使用手动分区，具体原因看[重要概念讲解](#重要概念讲解)。
 
 选择第二项手动分区 > 要使用的硬盘 
 
@@ -834,7 +835,7 @@ archinstall
    
    第二个子卷name是`@home`，mountpoint是`/home`
 
-   `confirm and exit` > `confirm and exit` > `back` 退出硬盘分区
+   `confirm and exit` > `confirm and exit` > `back` 完成硬盘分区
 
    关于子卷是什么，可以看[创建btrfs子卷](#创建btrfs子卷)
 
@@ -886,13 +887,13 @@ tab键勾选需要的内核，通常使用`linux`即可。台式机可以选`lin
 
 - 必须安装
 
-   `vim`（任意终端文本编辑器）。如果你使用的是marvell的无线网卡，这里要额外安装`linux-firmware-marvell`，否则进系统找不到网卡。
-
-- 可选安装字体：`adobe-source-han-sans-cn-fonts`（思源中文黑体）、`ttf-liberation`（红帽开源英文字体）、`noto-fonts-emoji`（emoji表情）、`ttf-jetbrains-mono-nerd`（JB的终端字体）
+   `vim`（任意终端文本编辑器）
+   
+   如果你使用的是marvell的无线网卡，这里要额外安装`linux-firmware-marvell`，否则进系统找不到网卡。
 
 ### Timezone（时区）
 
-左斜杠键搜索Shanghai
+左斜杠键搜索`Shanghai`
 
 ### Install
 
@@ -926,7 +927,7 @@ tab键勾选需要的内核，通常使用`linux`即可。台式机可以选`lin
 
    - 显示开机日志
 
-     `GRUB_CMDLINE_LINUX_DEFAULT`里面去掉`quiet`以显示开机日志。有些发行版还会出现`slash`之类的字样，代表的是开机动画。再设置`loglevel=5`把日志等级为5。`loglevel`共7级，5级是一个信息量的平衡点。
+     `GRUB_CMDLINE_LINUX_DEFAULT`里面去掉`quiet`以显示开机日志。再设置`loglevel=5`把日志等级为5。`loglevel`共7级，5级是一个信息量的平衡点。
 
    - 禁用watchdog
 
