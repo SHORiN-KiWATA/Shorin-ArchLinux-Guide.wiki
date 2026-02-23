@@ -1197,6 +1197,10 @@ sudo pacman -S brightnessctl
 
 ⚠️警告⚠️：这个blur仍在开发中。
 
+可以直接使用我的脚本：`curl -L shorin.xyz/niri-blur-toggle | bash`，安装之后运行`niri-blur-toggle`就可以切换测试分支了，每次切换需要重启niri。
+
+以下是手动：
+
 1. 克隆niri的git源码
 
     ```
@@ -1256,6 +1260,7 @@ sudo pacman -S brightnessctl
     }
     ```
     layer-rule也是一样的设置，不过layer的模糊有很多问题。
+
 
 ### 接下来你可以按照自己的需求决定安装什么软件。当然，你也可以选择参考我的。
 
