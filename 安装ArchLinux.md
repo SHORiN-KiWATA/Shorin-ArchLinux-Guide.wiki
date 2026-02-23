@@ -4,6 +4,8 @@
 
 3. [脚本安装](#脚本安装)
 
+[手动安装省流版](手动安装省流版)
+
 视频教程：[【从「Linuxmint入门」到「ArchLinux安装详解」桌面端Linux入门的最佳路径】](https://www.bilibili.com/video/BV19DBqB4EY4/?share_source=copy_web&vd_source=1c6a132d86487c8c4a29c7ff5cd8ac50)
 
 两种安装方式，按需选择。脚本安装可能会出现意想不到的报错。新手建议先手动安装，把脚本安装当作重装系统的便利工具，否则日后出现问题自己不会解决。如果手动安装太难，就先使用开箱即用的Arch，比如CachyOS。
@@ -599,13 +601,13 @@ zram将内存的一部分空间用作交换空间，如果你没有配置swap，
 1. 安装zram-generator
 
    ```
-   sudo pacman -S zram-generator
+   pacman -S zram-generator
    ```
 
 2. 编辑配置文件
 
    ```
-   sudo vim  /etc/systemd/zram-generator.conf
+   vim  /etc/systemd/zram-generator.conf
    ```
 
    ```
@@ -622,7 +624,7 @@ zram将内存的一部分空间用作交换空间，如果你没有配置swap，
    zswap是swap的缓存。需要交换的数据在存入交换空间之前会先被zswap压缩后暂时放进内存里。和zram功能重复且引入了复杂性，故禁用。
 
    ```
-   sudo vim /etc/default/grub
+   vim /etc/default/grub
    ```
 
    在GRUB_CMDLINE_LINUX_DEFAULT=""里写入`zswap.enabled=0`
