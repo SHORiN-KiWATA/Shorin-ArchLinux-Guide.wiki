@@ -56,8 +56,6 @@
    sudo systemctl enable gdm
    ```
 
-   `sudo` 全称substitute user and do something，功能是以管理员身份运行命令。
-
 ### 安装高级网络配置工具nm-connection-editor
 
 ```
@@ -106,46 +104,12 @@ gsettings get org.gnome.desktop.default-applications.terminal exec-arg
 ### 生成home下目录（如果没有的话）
 
 ```
-xdg-user-dirs-update
+LANG=en_US.UTF-8 xdg-user-dirs-update --force
 ```
 
-### 休眠到硬盘
+### 修改系统语言为中文
 
-如果需要休眠到硬盘功能，且之前设置了硬盘swap的话。
-
-查看`/etc/mkinitcpio.conf`这个文件的`HOOKS`部分
-
-- 如果是`HOOKS(base systemd....)`的话无须手动配置
-
-- 如果是`HOOKS(base udev.....)`的话
-
-   1. 添加hook
-
-      ```
-      sudo vim /etc/mkinitcpio.conf
-      ```
-
-      ```
-      在HOOKS()内添加resume,注意需要添加在udev的后面
-      ```
-
-   2. 重新生成initramfs
-
-      ```
-      sudo mkinitcpio -P
-      ```
-
-   3. 重启电脑
-
-      ```
-      reboot
-      ```
-
-   4. 使用命令进行休眠
-
-      ```
-      systemctl hibernate
-      ```
+打开Settings，System --> Region & Language
 
 ### 接下来你自己根据需求决定安装什么软件，进行什么配置。当然，你也可以选择参考我的。
 
