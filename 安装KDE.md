@@ -1,23 +1,12 @@
-目录
 
-- [安装KDE组件](安装KDE#1-安装)
-- [开启SDDM服务](安装KDE#2-开启显示管理器sddm)
-- [设置SDDM自启](安装KDE#4-设置sddm开机自启)
-- [设置系统语言](安装KDE#设置系统语言)
-- [生成Home目录](安装KDE#生成home下目录如果没有的话)
-- [故障排除:SDDM卡顿](安装KDE#issue--kde开机会卡住必须重启sddm才好)
-
----
 
 [KED-Archwiki](https://wiki.archlinux.org/title/KDE)
 
 1. 安装
 
    ```
-   pacman -S plasma-meta konsole dolphin flatpak flatpak-kcm kate firefox qt6-multimedia-ffmpeg pipewire-jack
+   pacman -S plasma-meta konsole dolphin flatpak-kcm kate firefox qt6-multimedia-ffmpeg 
    ```
-
-   出现选项的话选有pipewire和ffmpeg的，字体选noto-fonts
 
    `plasma-meta` 其实`plasma-desktop`这个包可以像`gnome-desktop`那样进行最小化安装，但是kde自带的东西都很实用，装meta就可以了
 
@@ -25,28 +14,26 @@
 
    `dolphin` 是kde标配文档管理器
 
-   `flatpak` 是flatpak软件
-
    `flatpak-kcm` 通过系统设置管理flatpak应用的权限
 
    `kate` 是标配文本编辑器
 
    `firefox`是linux上最好用的浏览器
 
-2. 开启显示管理器sddm
+2. 开启显示管理器
 
    ```
-   systemctl start sddm
+   systemctl start plasmalogin
    ```
 
 3. 登录普通用户
 
-4. 设置sddm开机自启
+4. 设置开机自启
 
    成功开启桌面后打开konsole设置显示管理器开机自启
 
    ```
-   sudo systemctl enable sddm 
+   sudo systemctl enable plasmalogin 
    ```
 
 ### 设置系统语言
@@ -70,13 +57,8 @@
 ### 生成home下目录（如果没有的话）
 
 ```
-xdg-user-dirs-update
+LANG=en_US.UTF-8 xdg-user-dirs-update --force
 ```
-
-
-## issue--KDE开机会卡住，必须重启sddm才好
-
-[看wiki的这个issue条目](https://github.com/SHORiN-KiWATA/ShorinArchExperience-ArchlinuxGuide/wiki/issues#kde%E5%BC%80%E6%9C%BA%E4%BC%9A%E5%8D%A1%E4%BD%8F%E5%BF%85%E9%A1%BB%E9%87%8D%E5%90%AFsddm%E6%89%8D%E5%A5%BD)
 
 ### 接下来你自己根据需求决定安装什么软件，进行什么配置。当然，你也可以选择参考我的。
 
