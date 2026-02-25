@@ -141,4 +141,4 @@
 
   可以更换grub主题。只要主题文件存放在`/boot/grub/themes`里，就可以检测到。
 
-  使用旧脚本安装的用户可以`crul -L shorin.xyz/change-grub-theme | bash `安装这个脚本。
+  使用旧脚本安装的用户可以`crul -L shorin.xyz/change-grub-theme | sudo bash `安装这个脚本。
