@@ -415,8 +415,8 @@ hypridle的配置更加简单所以继续用hypridle
 1. 安装
 
     ```
-    sudo pacman -S waybar ttf-jetbrains-mono-nerd
-    ```
+    sudo pacman -S waybar ttf-jetbrains-mono-nerd otf-font-awesome
+    ``` 
 2. 下载默认配置
 
     [在这里下载默认的waybar配置](https://github.com/Alexays/Waybar/tree/master/resources)，分别是config.jsonc、style.css，还有costom_modules目录里的power_menu.xml。把这三个文件剪贴到`~/.config/waybar`目录。

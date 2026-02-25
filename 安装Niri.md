@@ -880,10 +880,12 @@ sudo pacman -S brightnessctl
 1. 安装
 
    ```
-   sudo pacman -S waybar ttf-jetbrains-mono-nerd
+   sudo pacman -S waybar ttf-jetbrains-mono-nerd otf-font-awesome
    ```
 
    `ttf-jetbrains-mono-nerd`提供图标文字
+
+   `otf-font-awesome`是wayabr的基础字体包依赖
 
 2. 现在启动
 
