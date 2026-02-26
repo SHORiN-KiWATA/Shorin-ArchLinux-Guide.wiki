@@ -23,7 +23,7 @@
 ---
 
 
-这篇文章可能过时，很久不用mangowc了
+## ⚠️警告⚠️：这篇文章已经过时，很久不用mangowc了
 
 本文从tty开始安装mangowc
 
@@ -68,82 +68,13 @@ mangowc在aur里，所以需要先安装aur助手（点击超链接可以跳转�
 
     使用`mango`命令启动
 
-## 移动配置文件
+## 默认配置文件
 
-你有两个选择，使用我修改过的配置文件，或者使用官方默认的配置文件。配置文件路径为`~/.config/mango/config.conf`。
-
-- 使用我的配置文件（推荐）
-
-    虽然我的教程都是授人以渔，从零开始配置，但是mangowc的默认快捷键配置要改的地方真的太多太多了，我强烈建议基于我的配置文件进行修改。我参考了niri的快捷键设置修改了mangowc的默认快捷键，增加了一些中文注释，优化了动画效果，增加了一些默认配置没有的额外配置（比如布局切换、聚焦切换、窗口移动等等）。
-
-    1. 创建配置文件目录和配置文件
-
-        alt+回车键打开foot终端，ctrl+shift+加减号可以放大
-
-        ```
-        mkdir ~/.config/mango
-        ```
-        ```
-        vim ~/.config/mango/config.conf
-        ```
-    
-    2. 复制我的配置内容
-        
-        alt+空格打开程序启动器，打开firefox，搜索栏输入`@bing shorin arch`找到我的git仓库，打开`dotfils/.config/mango/config.conf`。
-
-        [我的mango配置文件](https://github.com/SHORiN-KiWATA/ShorinArchExperience-ArchlinuxGuide/blob/main/dotfiles/.config/mango/config.conf)
-
-        鼠标点进文件内容，ctrl+a全选，ctrl+c复制，然后鼠标移动到配置文件的窗口，ctrl+shift+v粘贴;
-        
-        然后按两下g键来到文件顶部，按下shift+v键进入整行选中的visual模式，移动光标选中`#monitorrule`和`#environment`的内容，按d键删除;
-        
-        然后:wq保存并退出。
-    
-    3. 退出mangowc
-        
-        super+m退出mangowc。ctrl+L可以清屏。
-
-    4. 安装fuzzel和kitty
-    
-        我默认使用的是`fuzzel`和`kitty`，没有安装的话可以安装。`rofi`和`foot`想删除的话可以用`pacman -Rns`删除。
-        ```
-        sudo pacman -S fuzzel kitty
-        ```
-    5. 修改默认终端和程序启动器
-
-        如果你用的不是fuzzel或kitty可以编辑配置文件更改
-
-        ```
-        vim ~/.config/mango/config.conf
-        ```
-        左斜杠搜索`kitty`，你会看到`kitty -e fish`，这条命令在开启kitty的时候自动运行`fish`命令打开fish。i键进入编辑模式进行更改。esc退出编辑模式，`:wq`冒号小写wq保存并退出。
-
-    6. 启动mangowc
-        ```
-        mango
-        ```
-
-    7. 使用方法
-
-        super+t打开kitty终端，super+q关闭窗口，super+z打开fuzzel程序启动器，super+f1重新加载配置，ctrl+alt+delete退出mangowc。其他的快捷键可以看配置文件，基本都有中文注释。
-
-- 默认配置文件（不推荐）
-
-    1. 移动配置文件到`.config`目录
-
-        默认配置文件在`/etc/mango/`里
-
-        ```
-        sudo cp -r /etc/mango ~/.config/
-        ```
-    2. 修改所有权
-
-        ```
-        sudo chown -R shorin ~/.config/mango
-        ```
-        `shorin`改成你的用户名
-
-        默认alt+回车打开foot，ctrl+shift+加减号可以缩放foot；alt+空格打开rofi；alt+q关闭窗口；super+r重新加载配置。
+```
+mkdir -p ~/.config/mango
+cp /etc/mango/config.conf ~/.config/mango/config.conf
+```
+默认`alt+回车`打开`foot`，`ctrl+shift+加减号`可以缩放`foot`；`alt+空格`打开`rofi`；`alt+q`关闭窗口；`super+r`重新加载配置。
 
 ## 创建程序自动启动脚本
 
