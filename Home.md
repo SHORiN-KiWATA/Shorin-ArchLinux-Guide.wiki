@@ -4,6 +4,7 @@ Welcome to the ShorinLinuxExperience wiki!
 
 萌新建议从上到下依次阅读，点击跳转：第一章 [安装任意Linux系统的前期准备工作](安装任意Linux系统的前期准备工作)
 
+⚠️警告⚠️：注意编辑时间，太久不编辑的文章可能已经过时。
 
 ### 选择合适的发行版
 
