@@ -285,7 +285,7 @@ sudo ln -s /usr/bin/kitty /usr/bin/gnome-terminal
 
 ```
 sudo pacman -S xdg-user-dirs
-LANG=en_US.UTF-8 xdg-user-dirs-update --force
+LANGUAGE=en_US.UTF-8 xdg-user-dirs-update --force
 ```
 
 `LANG=en_US.UTF-8`会生成英文的目录，方便终端中使用。
