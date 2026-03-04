@@ -16,9 +16,9 @@ Welcome to the ShorinLinuxExperience wiki!
 
     - [CachyOS](https://cachyos.org/)
 
-        >Steam排名第三，极致性能，当前最热。
+        >极致性能。
         
-        桌面台式机首选。缺点是稳定性低于普通archlinux，功耗略高。
+        Steam排名第三，当前最热门的发行版。桌面台式机的首选。缺点是稳定性低于普通archlinux，功耗略高。
 
     - [CatOS](https://www.catos.info/)
 
