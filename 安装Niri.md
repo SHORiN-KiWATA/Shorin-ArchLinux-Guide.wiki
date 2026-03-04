@@ -1155,11 +1155,45 @@ sudo pacman -S brightnessctl
     ```
 
     
+## 可选：显示管理器
 
+使用任意显示管理器都可以，但是我这里想推荐`greetd-tuigreet`。它在选择登录用户、会话等功能完备的基础上，速度也做到了跟tty直接运行命令打开会话一样快，甚至比同为tui的`ly`都快上好几倍。
+
+1. 安装
+
+    ```
+    sudo pacman -S greetd greetd-tuigreet
+    ```
+
+2. 编辑配置文件
+
+    编辑greetd的配置文件，这是tuigreet的后端：
+
+    ```
+    sudo vim /etc/greetd/config.toml
+    ```
+    ```
+    [terminal]
+    # 绑定到 TTY1
+    vt = 1 
+
+    [default_session]
+    # 使用 tuigreet 作为前端。选项从左到右分别为：--显示时间 --多用户时以菜单的形式选择用户 --记住用户名 --记住用户会话 --输入密码时显示星号
+    command = "tuigreet --time --user-menu --remember --remember-user-session --asterisks"
+
+    # 仅用于运行greet的临时用户
+    user = "greeter"
+    ```
+3. 启用
+
+    ```
+    systemctl enable greetd
+    ```
+    重启即可
 
 ## 可选：自动登录
 
-配置完的效果是进入tty1自动登录，然后自动打开niri会话
+也可以完全不用显示管理器。这一节配置完的效果是进入tty1自动登录，然后自动打开niri会话。完全不用输密码，不用输命令。适合单用户单桌面会话的情况。
 
 [ArchWiki-getty](https://wiki.archlinux.org/title/Getty)
 
