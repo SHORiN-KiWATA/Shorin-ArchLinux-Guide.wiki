@@ -12,13 +12,13 @@ Welcome to the ShorinLinuxExperience wiki!
 
     如果你是第一次接触Linux，Steam排名第二的[LinuxMint](https://linuxmint.com/)是最佳选择。
 
-    想要最佳的桌面端Linux体验，ArchLinux是最佳选择。如果想要安装简单，开箱即用的ArchLinux，以下有一些我推荐的Arch衍生发行版：
+    想要最佳的桌面端Linux体验，Steam排名第一的[ArchLinux](https://archlinux.org/)是最佳选择。如果想要安装简单，开箱即用的ArchLinux，以下有一些我推荐的Arch衍生发行版：
 
     - [CachyOS](https://cachyos.org/)
 
-        >极致性能，当前最热。
+        >Steam排名第三，极致性能，当前最热。
         
-        steam排名第三。缺点是稳定性低于普通archlinux，功耗略高，适合台式机游戏用户。
+        桌面台式机首选。缺点是稳定性低于普通archlinux，功耗略高。
 
     - [CatOS](https://www.catos.info/)
 
