@@ -1233,16 +1233,13 @@ sudo pacman -S brightnessctl
     sudo pacman -S cargo rust
     cargo build --release
     ```
-4. 备份和启动
+4. 启动
 
-    备份一下原本的niri
+    把带blur的niri移动到优先级更高的`PATH`里
     ```
-    sudo mv /usr/bin/niri /usr/bin/niri.bak
+    sudo cp ./target/release/niri /usr/local/bin/niri
     ```
-    把带blur的niri移动过去
-    ```
-    sudo cp ./target/release/niri /usr/bin/niri
-    ```
+    
     重启niri之后就是带blur版本的啦。
     
     （如果你用了我的一键安装脚本配置的niri，记得取消壁纸自动模糊相关的`spawn-at-startup`）
@@ -1252,28 +1249,35 @@ sudo pacman -S brightnessctl
     ```
     vim ~/.config/niri/config.kdl
     ```
+    
+    以下是我的推荐配置：
+
     顶层新增`blur{}`：
     ```rust
+    // 顶层的blur配置，细节调整blur的效果
     blur {
-        //off
         passes 3
-        offset 1.5
+        offset 3
         noise 0.02
         saturation 1.5
     }
-    ```
-    再添加全局窗口规则：
-
-    ```rust
+    // 全局窗口规则。让所有普通窗口以xray的形式显示blur。xray仅渲染一次壁纸的模糊版本，然后将其作为窗口的背景显示出来，不是实时渲染，所有完全没有性能消耗。
     window-rule {
         background-effect {
-            // xray false就是实时渲染blur，吃性能，但是可以解决窗口背景错误的问题
             xray true
             blur true
         }
     }
+    // 浮动窗口禁用xray，实时渲染blur效果。否则浮动窗口会无视底下的其他窗口内容，直接显示透视到桌面壁纸。看个人喜好选择禁用与否吧。
+    window-rule {
+        match is-floating=true
+        background-effect {
+            xray false
+            blur true
+        }
+    }
+
     ```
-    layer-rule也是一样的设置，不过layer的模糊有很多问题。
 
 
 ### 接下来你可以按照自己的需求决定安装什么软件。当然，你也可以选择参考我的。
