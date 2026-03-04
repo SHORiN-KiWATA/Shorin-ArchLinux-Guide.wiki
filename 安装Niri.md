@@ -398,12 +398,24 @@ sudo pacman -S ffmpegthumbnailer gvfs-smb nautilus-open-any-terminal file-roller
 
 -  更改默认终端为kitty
 
-    [set kitty as default terminal in Thunar  ](https://www.reddit.com/r/xfce/comments/uhii90/set_kitty_as_default_terminal_in_thunar/)
-
-    thunar和nautilus都默认使用gnome-terminal，通过链接把kitty伪装成gnome-terminal。
+    安装`xdg-terminal-exec`
 
     ```
-    sudo ln -s /usr/bin/kitty /usr/bin/gnome-terminal
+    yay -S xdg-terminal-exec
+    ```
+
+    编辑`~/.config/xdg-terminals.list`
+
+    ```
+    echo "kitty.desktop" > ~/.config/xdg-terminals.list
+    ```
+    如果有多个终端的话就按照顺序写多行。
+
+- 设置nautilus右键从此处打开kitty
+
+    使用dbus设置dconf
+    ```
+    gsettings set com.github.stunkymonkey.nautilus-open-any-terminal terminal kitty
     ```
 
 - 设置右键从此处打开终端的shell为fish

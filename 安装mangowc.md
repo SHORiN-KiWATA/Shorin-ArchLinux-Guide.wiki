@@ -240,15 +240,18 @@ sudo pacman -S xdg-desktop-portal-gtk thunar tumbler ffmpegthumbnailer poppler-g
 
 ### 更改默认终端为kitty
 
-[set kitty as default terminal in Thunar  ](https://www.reddit.com/r/xfce/comments/uhii90/set_kitty_as_default_terminal_in_thunar/)
-
-thunar的默认终端为gnome-terminal和xfce4-terminal，可以通过链接把kitty假装为gnome-terminal。这是最简单最有效的方法。
+安装`xdg-terminal-exec`
 
 ```
-sudo ln -s /usr/bin/kitty /usr/bin/gnome-terminal
+yay -S xdg-terminal-exec
 ```
 
-注意：这样操作之后不要安装gnome-terminal。
+编辑`~/.config/xdg-terminals.list`
+
+```
+echo "kitty.desktop" > ~/.config/xdg-terminals.list
+```
+如果有多个终端的话就按照顺序写多行。
 
 ### 生成home目录下的目录
 
