@@ -1,6 +1,6 @@
 Welcome to the ShorinLinuxExperience wiki!
 
-这里记录了我折腾 Arch Linux 的经验，包括安装、配置、美化（Ricing）、游戏、虚拟化等内容。
+这里记录了我折腾 Linux 的经验，包括安装、配置、美化（Ricing）、游戏、虚拟化等内容。
 
 侧边栏有所有重要内容的索引，你可以按需阅读。⚠️警告⚠️：注意编辑时间，太久不编辑的文章可能已经过时。
 
