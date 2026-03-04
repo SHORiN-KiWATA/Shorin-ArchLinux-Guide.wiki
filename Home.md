@@ -28,7 +28,7 @@ Welcome to the ShorinLinuxExperience wiki!
 
     - [Garuda Linux](https://garudalinux.org/)
 
-        >外观漂亮，开箱即用。
+        >外观漂亮，简单快捷。
         
         我个人最喜欢的Arch衍生发行版。提供了很多便利工具，缺点是资源占用略高。
 
