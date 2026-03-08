@@ -1,4 +1,4 @@
-- [重要概念讲解](#重要概念讲解) 
+- [重要概念讲解](#重要概念讲解)
 
 - [手动安装](#手动安装)
 
@@ -38,7 +38,7 @@
 
    引导程序，用来引导系统启动。Grub最为常用。
 
-- EFI系统分区（ESP） 
+- EFI系统分区（ESP）
 
    [efi system partition](https://wiki.archlinux.org/title/EFI_system_partition)
 
@@ -55,10 +55,9 @@
 - 因素二：文件系统
 
    ESP必须使用FAT文件系统，无法被btrfs快照记录和恢复，所以使用btrfs文件系统时ESP不能挂载到`/boot`。
-   
+
    假设创建快照时的内核版本是6.16，然后更新到了6.17，然后用快照回档。此时你的系统文件会被恢复到6.16，但是`/boot`里的内核文件和initramfs因为存储在FAT文件系统导致没能回档，版本仍然是6.17。两者版本不一致导致系统无法正常启动。为了避免这种情况，使用btrfs时ESP的挂载点应该是`/boot/efi`或者`/efi`。因为`/efi`是扁平布局更加简洁，所以此时的推荐挂载点为`/efi`。
 
-   
    另外，Grub无法在系统启动初期写入Btrfs上的文件，导致启动项记忆等功能失效，所以Grub不能存储在Btrfs上。最简单的解决办法是把grub装进ESP。但这又会产生新的问题，grub在ESP内意味着无法被快照，假设你创建快照时的内核只有linux，然后你安装了linux-zen内核并更新了grub的配置文件使grub多出了linux-zen的启动项。接着你使用快照回滚到了没有安装linux-zen的状态，但是此时grub的配置文件没有更新，grub中的linux-zen就成了无效启动项。手动更新一次grub的配置文件即可解决这个问题。我觉得这问题不大，所以选择把Grub装进ESP。如果你比起启动项记忆之类的功能更重视快照回档，可以保持默认安装位置（`/boot/grub`）达成全盘快照。
 
    PS：这个方案的ESP内只存放.efi文件和grub的文件，文件大小加起来只有20MB左右，所以分配给ESP的空间可以非常非常小。
@@ -76,11 +75,12 @@
 ```
 setfont ter-v32n
 ```
+
 或者
+
 ```
 setfont -d
 ```
-
 
 ### 网络
 
@@ -127,8 +127,6 @@ Ctrl+C可以中止正在运行的命令。
      station wlan0 disconnect #断开连接
      ```
 
-
-
 ### 确认开启了NTP（网络时间协议）
 
 运行`timedatectl`，应该会在输出看到NTP已经开启，否则在安装时可能会出现验证方面的报错：
@@ -138,6 +136,7 @@ NTP service: active
 ```
 
 手动开启使用：
+
 ```shell
 timedatectl set-ntp true 
 ```
@@ -225,7 +224,6 @@ cfdisk /dev/nvme0n1 #选择自己要使用的硬盘进行分区
 4. 保存
 
    选择`write`，输入`yes`保存。`quit`退出。
-
 
 #### 格式化分区
 
@@ -357,7 +355,7 @@ pacstrap -K /mnt base base-devel linux linux-firmware btrfs-progs networkmanager
 
 vim是以键盘操作为核心理念的文本编辑器，很陌生，但是绝对值得一学。
 
-`i `键进入编辑模式；
+`i`键进入编辑模式；
 
 `esc` 回到普通模式；
 
@@ -367,13 +365,11 @@ vim是以键盘操作为核心理念的文本编辑器，很陌生，但是绝�
 
 `:q` 冒号小写q退出；
 
-`:wq `冒号小写wq保存并退出；
+`:wq`冒号小写wq保存并退出；
 
-`! `命令后加上感叹号代表强制执行。
+`!`命令后加上感叹号代表强制执行。
 
 知道这些就可以开始使用了。不习惯的话可以安装`nano`。`nano`的基础操作只需要记住`Ctrl+F`搜索、`Ctrl+S`保存和`Ctrl+X`退出即可。你也可以选择安装`neovim`，vim的加强版，更现代更好用。如果安装`neovim`的话后面所有`vim`命令都改成`nvim`
-
-
 
 ### 可选：swap交换空间
 
@@ -407,7 +403,6 @@ swap大小参考：
 | 64       | 8              | 72             | 128              |
 | 128      | 11             | 139            | 256              |
 | 256      | 16             | 272            | 512              |
-
 
 1. 创建swap文件
 
@@ -449,10 +444,12 @@ arch-chroot /mnt
 ```shell
 timedatectl set-timezone Asia/Shanghai
 ```
+
 ```
 hwclock --systohc 
 ```
-`hwclock --systohc `生成调节时间误差的文件。
+
+`hwclock --systohc`生成调节时间误差的文件。
 
 除了`timedatectl`命令，还可以手动创建链接。
 
@@ -527,9 +524,8 @@ passwd
    ```
 
    `efibootmgr` 管理uefi启动项；
-   
-   `os-prober`和`exfat-utils` 用来搜索win11（不配置双系统的话可以不装）。
 
+   `os-prober`和`exfat-utils` 用来搜索win11（不配置双系统的话可以不装）。
 
 2. 安装grub
 
@@ -567,7 +563,7 @@ passwd
 
    - 禁用watchdog
 
-     `GRUB_CMDLINE_LINUX_DEFAULT`里添加`nowatchdog `以及`modprobe.blacklist=sp5100_tco`。intelcpu用户把`sp5100_tco`换成`iTCO_wdt`
+     `GRUB_CMDLINE_LINUX_DEFAULT`里添加`nowatchdog`以及`modprobe.blacklist=sp5100_tco`。intelcpu用户把`sp5100_tco`换成`iTCO_wdt`
 
      watchdog的目的简单来说是在系统死机的时候自动重启系统。对个人用户来说没有意义，禁用以节省系统资源、提高开机和关机速度。
 
@@ -588,7 +584,6 @@ passwd
    ```
 
    大多数程序会默认检测`/boot/grub`作为grub的安装位置，所以创建一个链接方便使用。
-
 
 ### zram
 
@@ -615,6 +610,7 @@ zram将内存的一部分空间用作交换空间，如果你没有配置swap，
    zram-size = ram
    compression-algorithm = zstd 
    ```
+
    `zram-size`设置最多存储多少数据，注意这里设置的是压缩之前的大小。
 
    `compression-algorithm`这一行设置使用zstd算法。
@@ -644,6 +640,7 @@ zram将内存的一部分空间用作交换空间，如果你没有配置swap，
 ```
 exit
 ```
+
 此时就回到了live环境，可以注意到提示符的变化。
 
 ### 重启电脑
@@ -662,15 +659,13 @@ reboot
 
 通常默认就是刚刚安装的arch，如果不是的话选择一下启动项。有的电脑的启动项可能埋在子菜单里，仔细找一下。
 
-如果没有出现archlinux的启动项，看这个页面：https://wiki.archlinux.org/title/GRUB
+如果没有出现archlinux的启动项，看这个页面：<https://wiki.archlinux.org/title/GRUB>
 
 ### 登录root账户
 
 用户名为root，密码刚刚设置过了。
 
 ### 连接网络
-
-
 
 1. 开启networkmanager服务，注意大小写
 
@@ -707,7 +702,7 @@ reboot
 
 4. 可选：替换网络后端为`iwd`
 
-   iwd更轻更快更强更稳
+   注意：部分设备更换iwd后端可能无法正常联网。
 
    ```bash
    # 安装iwd
@@ -717,18 +712,24 @@ reboot
    # 编辑配置文件设置后端使用iwd
    vim /etc/NetworkManager/conf.d/iwd.conf
    ```
+
    写入：
+
    ```
    [device]
    wifi.backend=iwd
    ```
+
    如果你用NM连接过wifi的话删除NM记忆的wifi
+
    ```
    rm -rf /etc/NetworkManager/system-connections/*
    ```
+
    `*`是通配符，代表目录下的所有内容
 
    重启NetworkManager的服务
+
    ```
    systemctl restart NetworkManager
    ```
@@ -765,7 +766,6 @@ cmatrix | lolcat
 
 ---
 
-
 ## 脚本安装
 
 这部分是arch自带的archinstall脚本使用教程。这部分只介绍必要的选项，没提到的选项保持默认。想研究的话可以自己看看。
@@ -786,7 +786,7 @@ archinstall
 
 2. 选择第三项`optional repositories`回车激活`multilib`。这是32位程序的源。
 
-### Disk configuration 磁盘分区 
+### Disk configuration 磁盘分区
 
 选择`partitioning`进入磁盘分区
 
@@ -794,7 +794,7 @@ archinstall
 
 我要把ESP挂载到`/efi`，所以使用手动分区，具体原因看[重要概念讲解](#重要概念讲解)。
 
-选择第二项手动分区 > 要使用的硬盘 
+选择第二项手动分区 > 要使用的硬盘
 
 1. 创建启动分区
 
@@ -829,12 +829,12 @@ archinstall
 
 3. 创建root分区
 
-   Size部分直接回车分配全部空间 > Filesystem选`btrfs `
+   Size部分直接回车分配全部空间 > Filesystem选`btrfs`
 
    选中刚刚创建的btrfs，回车。选择`Mark/Unmark as compressed`设置透明压缩；再选择`Set subvolumes`（创建子卷）> 选`Add subvolume`添加子卷
 
-   第一个子卷Subvolume name输入`@`，回车设置Subvolume mountpoint是`/` ； 
-   
+   第一个子卷Subvolume name输入`@`，回车设置Subvolume mountpoint是`/` ；
+
    第二个子卷name是`@home`，mountpoint是`/home`
 
    `confirm and exit` > `confirm and exit` > `back` 完成硬盘分区
@@ -890,7 +890,7 @@ tab键勾选需要的内核，通常使用`linux`即可。台式机可以选`lin
 - 必须安装
 
    `vim`（任意终端文本编辑器）
-   
+
    如果你使用的是marvell的无线网卡，这里要额外安装`linux-firmware-marvell`，否则进系统找不到网卡。
 
 ### Timezone（时区）
@@ -912,7 +912,7 @@ tab键勾选需要的内核，通常使用`linux`即可。台式机可以选`lin
    ```
    pacman -S os-prober exfat-utils
    ```
-   
+
 3. 编辑grub的源文件
 
    ```
@@ -933,7 +933,7 @@ tab键勾选需要的内核，通常使用`linux`即可。台式机可以选`lin
 
    - 禁用watchdog
 
-     `GRUB_CMDLINE_LINUX_DEFAULT`里添加`nowatchdog `以及`modprobe.blacklist=sp5100_tco`。intelcpu用户把`sp5100_tco`换成`iTCO_wdt`
+     `GRUB_CMDLINE_LINUX_DEFAULT`里添加`nowatchdog`以及`modprobe.blacklist=sp5100_tco`。intelcpu用户把`sp5100_tco`换成`iTCO_wdt`
 
      watchdog的目的简单来说是在系统死机的时候自动重启系统。对个人用户来说没有意义，禁用以节省系统资源、提高开机和关机速度。
 
@@ -965,6 +965,6 @@ tab键勾选需要的内核，通常使用`linux`即可。台式机可以选`lin
 
 8. 选择bios启动项
 
-如果没有出现archlinux的启动项，看这个页面：https://wiki.archlinux.org/title/GRUB
+如果没有出现archlinux的启动项，看这个页面：<https://wiki.archlinux.org/title/GRUB>
 
 ## 下一节：[安装桌面环境前的准备](安装桌面环境前的准备)
