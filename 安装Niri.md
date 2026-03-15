@@ -24,15 +24,16 @@
 - [Overview壁纸](安装Niri#设置overview背景壁纸)
 - [大写锁定](安装Niri#可选大写锁定显示)
 - [自动登录](安装Niri#可选自动登录)
+
 ---
 
 ## 这是你在这篇文章之后能够获得的niri环境
 
 ![](pictures/waybar-bottom-niri.png)
 
-视频教程：[「Niri入门指南」颠覆传统桌面体验，最适合新手的窗口管理器](https://www.bilibili.com/video/BV1fgUEBMEMZ/?share_source=copy_web&vd_source=1c6a132d86487c8c4a29c7ff5cd8ac50) 
+视频教程：[「Niri入门指南」颠覆传统桌面体验，最适合新手的窗口管理器](https://www.bilibili.com/video/BV1fgUEBMEMZ/?share_source=copy_web&vd_source=1c6a132d86487c8c4a29c7ff5cd8ac50)
 
-如果你想用我的配置文件一键安装niri，看：https://github.com/SHORiN-KiWATA/shorin-arch-setup
+如果你想用我的配置文件一键安装niri，看：<https://github.com/SHORiN-KiWATA/shorin-arch-setup>
 
 由于Niri很特别，所以简单介绍一下。
 
@@ -78,8 +79,7 @@ sudo pacman -S fish
 
 运行`fish`命令即可打开fish。
 
-
-##  安装
+## 安装
 
 [Niri-Getting-Started](https://yalter.github.io/niri/Getting-Started.html)
 
@@ -120,6 +120,7 @@ sudo pacman -S fish
     `/`键，搜索`alacritty`；
 
     找到：
+
     ```
     Mod+T hotkey-overlay-title="Open a Terminal: alacritty" { spawn "alacritty"; }
     ```
@@ -135,11 +136,13 @@ sudo pacman -S fish
         ```
         spawn "kitty" "-e" "fish"
         ```
+
         另一种是`spawn-sh`，命令不用分段，直接写在一个引号里
 
         ```
         spawn-sh "kitty -e fish"
         ```
+
         `-sh`的写法性能消耗会略高一点（但是方便）
 
 4. 基础使用方法
@@ -151,7 +154,7 @@ sudo pacman -S fish
     `super+d`打开应用启动器
 
     `super+u/i`上下切换工作区
-    
+
     知道这些就可以开始使用niri啦。
 
 ## 显示器配置
@@ -163,7 +166,7 @@ sudo pacman -S fish
     ```
     sudo pacman -S wdisplays
     ```
-    
+
     PS:`wdisplays`可以临时修改显示设置，但无法保存到niri文件。
 
 1. 运行命令获取显示器信息
@@ -208,31 +211,31 @@ sudo pacman -S fish
 
    ```rust
    output "eDP-1"{
-   	//分辨率和刷新率
-   	mode "2560x1440@165"
-   	//缩放倍率
-   	scale 1.33
-   	//位置，x=0 y=0代表最左上角
-   	position x=0 y=0
-   	//启动时聚焦此显示器
-   	focus-at-startup
-   	//取消下面这行的注释设置可变刷新率
-   	//variable-refresh-rate 
-   	//取消下面这行的注释可以设置旋转，参数有：90, 180, 270, flipped（水平翻转）, flipped-90（水平翻转后旋转）, flipped-180 and flipped-270
-   	//transform "90"
+    //分辨率和刷新率
+    mode "2560x1440@165"
+    //缩放倍率
+    scale 1.33
+    //位置，x=0 y=0代表最左上角
+    position x=0 y=0
+    //启动时聚焦此显示器
+    focus-at-startup
+    //取消下面这行的注释设置可变刷新率
+    //variable-refresh-rate 
+    //取消下面这行的注释可以设置旋转，参数有：90, 180, 270, flipped（水平翻转）, flipped-90（水平翻转后旋转）, flipped-180 and flipped-270
+    //transform "90"
    
    }
    ```
 
    有多个显示器的话就再写一个``output{}``，把最左上角的显示器的位置设置为`position x=0 y=0`，然后计算其他显示器的位置。
-   
+
    我的eDP-1显示器位置是``x=0 y=0``在最左上角，我想把DP-2显示器放在它的右边，那就要更改``x=0``的值。eDP-1是2560x1440分辨率，1.33缩放，那横向就是2560/1.33=1924.81203008，约等于1925。那我DP-2的位置就是``x=1925 y=0``。其他位置也是按照这个方法计算。想放在下面就修改y轴的值。设置了旋转的话计算的时候横竖的值也要对应旋转。
 
    ```rust
     output "DP-2"{
-   	mode "2560x1440@180"
-   	scale 1
-   	position x=1925 y=0
+    mode "2560x1440@180"
+    scale 1
+    position x=1925 y=0
    }
    ```
 
@@ -260,9 +263,11 @@ mouse {
 [Niri-XWayland](https://yalter.github.io/niri/Xwayland.html)
 
 1. 安装
+
     ```
     sudo pacman -S libnotify mako polkit-gnome 
     ```
+
     `mako`精简好用的通知服务
 
     `polkit-gnome`需要管理员权限的软件会通过polkit询问权限，没有polkit的话就无法启动，例如`btrfs-assistant`。
@@ -274,7 +279,9 @@ mouse {
     ```
     vim ~/.config/niri/config.kdl
     ```
+
     搜索`spawn-at-startup`，在合适的地方写入：
+
     ```
     spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
 
@@ -282,7 +289,7 @@ mouse {
     ```
 
 3. 现在启动
-   
+
     ```
     /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 & disown 
     ```
@@ -290,6 +297,7 @@ mouse {
     ```
     mako & disown 
     ```
+
     `&`代表在终端后台运行，这样就可以运行其他命令了。`disown`命令从终端解绑程序
 
 - 编辑mako的配置文件设置通知的显示时长
@@ -303,10 +311,11 @@ mouse {
     default-timeout=8000
     border-radius=8
     ```
-    
+
     ```
     makoctl reload
     ```
+
 ## 修改系统语言为中文
 
 利用配置文件提供的环境变量功能设置系统语言。
@@ -334,13 +343,12 @@ environment {
 
   4. 登出
 
-
 ## 安装中文输入法
 
 0. 需要[添加archlinuxcn](安装桌面环境前的准备#AUR助手)
 
 1. 安装
-   
+
     看中文输入法一节：[中文输入法](中文输入法)
 
 2. 设置环境变量
@@ -362,6 +370,7 @@ environment {
 5. 可选：设置开关输入法的快捷键
 
     fcitx5会导致部分gtk应用无法弹出窗口，可以设置一个快捷键开启和关闭输入法。
+
     ```
     Mod+F1 {spawn-sh "pkill fcitx5 || fcitx5";} 
     ```
@@ -396,7 +405,7 @@ sudo pacman -S ffmpegthumbnailer gvfs-smb nautilus-open-any-terminal file-roller
 
 `gnome-font-viewer`字体缩略图
 
--  更改默认终端为kitty
+- 更改默认终端为kitty
 
     安装`xdg-terminal-exec`
 
@@ -409,11 +418,13 @@ sudo pacman -S ffmpegthumbnailer gvfs-smb nautilus-open-any-terminal file-roller
     ```
     echo "kitty.desktop" > ~/.config/xdg-terminals.list
     ```
+
     如果有多个终端的话就按照顺序写多行。
 
 - 设置nautilus右键从此处打开kitty
 
     使用dbus设置dconf
+
     ```
     gsettings set com.github.stunkymonkey.nautilus-open-any-terminal terminal kitty
     ```
@@ -427,12 +438,14 @@ sudo pacman -S ffmpegthumbnailer gvfs-smb nautilus-open-any-terminal file-roller
     ```
     vim ~/.config/kitty/kitty.conf
     ```
+
     写入
+
     ```
     shell fish
     ```
-    美化kitty的部分在这里：[kitty美化](终端美化#Kitty美化)
 
+    美化kitty的部分在这里：[kitty美化](终端美化#Kitty美化)
 
 - 设置快捷键
 
@@ -457,6 +470,7 @@ sudo pacman -S ffmpegthumbnailer gvfs-smb nautilus-open-any-terminal file-roller
 - 如果无法打开重命名窗口
 
     加上`GTK_IM_MODULE`环境变量
+
     ```
     env GSK_RENDERER=gl GTK_IM_MODULE=fcitx nautilus
     ```
@@ -513,6 +527,7 @@ sudo pacman -S --needed xdg-desktop-portal-gtk thunar tumbler ffmpegthumbnailer 
     mkdir -p ~/.config/xdg-desktop-portal/
     vim ~/.config/xdg-desktop-portal/niri-portals.conf
     ```
+
     ```
     [preferred]
     default=gnome;gtk;
@@ -520,7 +535,7 @@ sudo pacman -S --needed xdg-desktop-portal-gtk thunar tumbler ffmpegthumbnailer 
     ```
 
     `default=gnome;gtk;`设置默认portal是gnome，如果gnome不行就fallback到gtk。
-    
+
     `org.freedesktop.impl.portal.FileChooser=gtk`设置文件选择器用gtk
 
     如果你使用的是kde的dolphin，可以把gtk改成kde。
@@ -563,9 +578,9 @@ niri默认使用swaylock
     effect-blur=10x5
     font=Source Han Sans CN
     ```
-    
+
     从上到下分别是：
-    
+
     ```
     用桌面当背景
     显示时钟
@@ -583,6 +598,7 @@ niri配置文件默认设置了一个Mod+Alt+L锁屏的快捷键，可以搜索s
 使用swayidle
 
 1. 安装
+
     ```
     sudo pacman -S swayidle
     ```
@@ -595,6 +611,7 @@ niri配置文件默认设置了一个Mod+Alt+L锁屏的快捷键，可以搜索s
     mkdir -p ~/.config/niri/scripts
     vim ~/.config/niri/scripts/swayidle.sh
     ```
+
     ```
     #!/usr/bin/env bash
     
@@ -607,23 +624,24 @@ niri配置文件默认设置了一个Mod+Alt+L锁屏的快捷键，可以搜索s
         resume       'niri msg action power-on-monitors' \
         timeout 1200 'systemctl suspend'
     ```
+
     添加可执行权限
+
     ```
     chmod +x ~/.config/niri/scripts/swayidle.sh
     ```
+
     现在开启（此处会有一个报错，正常，无视就行）
-    
+
     ```
     bash ~/.config/niri/scripts/swayidle.sh & disown
     ```
-    
+
     设置自动启动
-    
+
     ```
     spawn-at-startup "~/.config/niri/scripts/swayidle.sh"
     ```
-    
-    
 
 ## 蓝牙
 
@@ -684,6 +702,7 @@ sudo systemctl enable --now bluetooth
     ```
     cliphist list | fzf
     ```
+
     这条命令把cliphist的列表数据传给了fzf，你会得到一个可供选择的剪贴板历史菜单。回车任意选择一项，终端就会打印出`1    这是我的剪贴板历史`格式的内容，这是cliphist的列表数据格式。
 
     再试着运行以下命令：
@@ -691,12 +710,15 @@ sudo systemctl enable --now bluetooth
     ```
     cliphist list | fzf | cliphist decode
     ```
+
     通过`decode`，可以将列表数据转换为原本的剪贴板内容并打印在终端（注意，这不是简单的去掉序号，图片数据经过`decode`会从纯文字变成二进制数据）。
 
     接下来再试试运行这段命令：
+
     ```
     cliphist list | fzf | cliphist decode | wl-copy
     ```
+
     `wl-copy`将数据写入当前剪贴板。
 
     至此，一个简易的剪贴板TUI就做好了，我觉得这很有趣，分享给你。这个小游戏里我们使用`fzf`处理数据，还可以使用别的东西，比如类似`fuzzel`的菜单程序，万变不离其宗，原理都是一样的。
@@ -704,21 +726,22 @@ sudo systemctl enable --now bluetooth
     ```
     cliphist | fuzzel -d | cliphist decode | wl-copy
     ```
-    
-4. 安装TUI
+
+1. 安装TUI
 
     我做的TUI，使用`kitty icat`进行图片预览，原理就是刚刚小游戏中的原理，占用仅7MB。
 
-    https://github.com/SHORiN-KiWATA/shorinclip
+    <https://github.com/SHORiN-KiWATA/shorinclip>
 
     ```
     yay -S shorinclip-git
     ```
+
     运行`shorinclip`命令就能打开
 
     记得设置TUI的快捷键：
 
-    ```rust    
+    ```rust
     Mod+Alt+V {spawn-sh "kitty --single-instance --class shorinclip -e shorinclip";}
     
     // 因为这是一个bash脚本，所以快捷键命令会长一些
@@ -726,17 +749,20 @@ sudo systemctl enable --now bluetooth
     // --class 指定要打开的kitty的app-id
     // -e 指定打开时自动运行的命令
     ```
+
     以浮动模式打开：
+
     ```rust
     window-rule{
         //用app-id指定窗口
-	    match app-id="shorinclip"
+     match app-id="shorinclip"
         // 默认长宽
-		default-column-width { fixed 625; }
+
+  default-column-width { fixed 625; }
         default-window-height { fixed 700; }
-	    //以浮动模式打开
+     //以浮动模式打开
         open-floating true
-	    //默认打开位置，这里的x和y是偏移量。这里的例子是在顶部中心打开，y轴向下18个逻辑像素
+     //默认打开位置，这里的x和y是偏移量。这里的例子是在顶部中心打开，y轴向下18个逻辑像素
         default-floating-position x=0 y=18 relative-to="top"
     }
     ```
@@ -750,13 +776,14 @@ niri自带了截图功能，不仅可以截区域，还可以截取窗口或者�
 ```
 sudo pacman -S satty
 ```
+
 - 设置satty的复制命令为`wl-copy`
 
     ```bash
     mkdir -p ~/.config/satty
     vim ~/.config/satty/config.toml
     ```
-    
+
     ```toml
     [general]
     copy-command = "wl-copy"
@@ -764,9 +791,9 @@ sudo pacman -S satty
     actions-on-right-click = ["save-to-clipboard"]
     ```
 
-​		`focus-toggles-toolbars= true`设置自动隐藏工具栏
+​  `focus-toggles-toolbars= true`设置自动隐藏工具栏
 
-​		`actions-on-right-click = ["save-to-clipboard"]`设置右键复制到剪贴板
+​  `actions-on-right-click = ["save-to-clipboard"]`设置右键复制到剪贴板
 
 niri截图的命令行工具暂时不支持把图片的数据传给别的软件，但截图数据会自动保存到剪贴板，我们可以从剪贴板获取图片数据。
 
@@ -775,7 +802,6 @@ Mod+Shift+S {spawn-sh "wl-paste | satty -f -";}
 ```
 
 先用niri的截图工具截图（不论全屏、选择区域、聚焦窗口截图都可以），然后按下这个快捷键手动让satty读取剪贴板里的那张截图。最可控，最简单，无额外性能开销。
-
 
 ## 屏幕分享
 
@@ -786,6 +812,7 @@ niri通过gnome的xdg桌面门户进行屏幕分享，我们已经安装了，�
 ```
 spawn-sh-at-startup "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=niri & /usr/lib/xdg-desktop-portal-gnome"
 ```
+
 做两件事，通过`WAYLAND_DISPLAY`和`XDG_CURRENT_DESKTOP=niri`这两个变量让dbus和systemd知道我的当前wayland会话是哪个，桌面环境是什么。然后确保启动gnome的桌面门户提供屏幕分享功能。设置完之后要重启niri。
 
 ## 软件商城
@@ -798,42 +825,55 @@ sudo pacman -S bazaar
 
 - niri自带
 
-    https://github.com/YaLTeR/niri/wiki/Configuration:-Recent-Windows
+    <https://github.com/YaLTeR/niri/wiki/Configuration:-Recent-Windows>
 
 - 可选：niriswitcher
 
     （niri从25.11版本开始自带有缩略图预览的alt+tab切换功能，此配置不再必须）
 
     1. 安装
+
         ```
         yay -S niriswitcher
         ```
+
         现在启动
+
         ```
         niriswitcher & disown
         ```
+
     2. 自动启动
+
         ```
         spawn-at-startup "niriswitcher"
         ```
+
     3. 快捷键
+
         ```
         Alt+Tab repeat=false {spawn "niriswitcherctl" "show" "--window";}
         ```
+
     4. 编辑niriswitcher的配置文件
+
         ```
         mkdir -p ~/.config/niriswitcher
         vim ~/.config/niriswitcher/config.toml
         ```
+
         设置只显示当前显示器
+
         ```
         current_output_only = true
         ```
+
     5. 现在启动
 
         ```
         niriswitcher & disown
         ```
+
 ## 笔记本屏幕亮度调节
 
 笔记本用户装这个包之后可以用笔记本键盘的快捷键调节屏幕亮度
@@ -869,9 +909,11 @@ sudo pacman -S brightnessctl
 5. 设置窗口规则
 
     打开waypaper窗口，运行：
+
     ```
     niri msg pick-window
     ```
+
     选择waypaper窗口获取窗口信息，然后在niri的配置我呢见里面设置窗口规则
 
     ```
@@ -912,6 +954,7 @@ sudo pacman -S brightnessctl
     ```
    vim ~/.config/niri/config.kdl
    ```
+
    ```
    spawn-at-startup "waybar"
    ```
@@ -975,7 +1018,7 @@ sudo pacman -S brightnessctl
     `impala`iwd前端，连接wifi的tui
 
     - ddcutil安装和使用方法
-      
+
          [我的GNOME自定义设置#调节外接屏幕亮度](我的GNOME自定义设置#调节外接屏幕亮度)
 
         需要添加组然后重启
@@ -990,6 +1033,7 @@ sudo pacman -S brightnessctl
     ```
     git clone https://github.com/SHORiN-KiWATA/ShorinArchExperience-ArchlinuxGuide.git
     ```
+
     找到`dotfiles/.config/waybar-niri-LikeWin11`文件夹，复制到`~/.config/`目录下，把文件夹重命名为`waybar`
 
     重启waybar就可以啦
@@ -1022,6 +1066,7 @@ sudo pacman -S brightnessctl
     ```
     vim ~/.config/matugen/config.toml
     ```
+
     写入如下内容：
 
     ```
@@ -1032,16 +1077,19 @@ sudo pacman -S brightnessctl
     input_path = '~/.config/matugen/templates/colors.css'
     output_path = '~/.config/waybar/colors.css'
     ```
+
 5. 编辑waypaper的配置文件
 
     ```
     vim ~/.config/waypaper/config.ini
     ```
+
     把`post_command`改成：
 
     ```
     post_command = matugen image $wallpaper
     ```
+
 6. 使用wayppaer切换壁纸
 
 ## niri配置文件修改
@@ -1072,6 +1120,7 @@ sudo pacman -S brightnessctl
     ```
     prefer-no-csd
     ```
+
 4. 聚焦跟随鼠标
 
     搜索`focus-follows-mouse`
@@ -1079,7 +1128,7 @@ sudo pacman -S brightnessctl
 5. 切换聚焦自动移动鼠标到聚焦窗口上
 
     搜索`warp-mouse-to-focus`
-    
+
 6. 切换光标主题
 
     在合适的位置写入：
@@ -1098,7 +1147,6 @@ sudo pacman -S brightnessctl
     }
     ```
 
-
 ## 设置overview背景壁纸
 
 任意壁纸程序都可以，这里以swww为例。
@@ -1116,6 +1164,7 @@ sudo pacman -S brightnessctl
     ```
     niri msg layers
     ```
+
     会找到swww-daemonoverview这个layer
 
 3. niri配置文件里设置layer规则
@@ -1128,8 +1177,9 @@ sudo pacman -S brightnessctl
     place-within-backdrop true
     }
     ```
+
 4. 设置一个喜欢的壁纸
-   
+
     需要用`-n`选项指定overview的swww守护进程
 
     ```
@@ -1145,16 +1195,19 @@ sudo pacman -S brightnessctl
     ```
     sudo pacman -S swayosd
     ```
+
     开启监控输入的后端
+
     ```
     sudo systemctl enable --now swayosd-libinput-backend.service
     ```
+
     设置自动启动
+
     ```
     spawn-at-startup "swayosd-server"
     ```
 
-    
 ## 可选：显示管理器
 
 使用任意显示管理器都可以，但是我这里想推荐`greetd-tuigreet`。它在选择登录用户、会话等功能完备的基础上，速度也做到了跟tty直接运行命令打开会话一样快，甚至比同为tui的`ly`都快上好几倍。
@@ -1172,6 +1225,7 @@ sudo pacman -S brightnessctl
     ```
     sudo vim /etc/greetd/config.toml
     ```
+
     ```
     [terminal]
     # 绑定到 TTY1
@@ -1184,11 +1238,13 @@ sudo pacman -S brightnessctl
     # 仅用于运行greet的临时用户
     user = "greeter"
     ```
+
 3. 启用
 
     ```
     systemctl enable greetd
     ```
+
     重启即可
 
 ## 可选：自动登录
@@ -1217,7 +1273,7 @@ sudo pacman -S brightnessctl
 
 - 自动启动niri
 
-  [Autostarting Niri without a DM     ](https://www.reddit.com/r/niri/comments/1kdgc08/autostarting_niri_without_a_dm/)
+  [Autostarting Niri without a DM](https://www.reddit.com/r/niri/comments/1kdgc08/autostarting_niri_without_a_dm/)
 
   ```
   mkdir -p ~/.config/systemd/user
@@ -1254,11 +1310,13 @@ sudo pacman -S brightnessctl
     ```
     git clone -b wip/branch https://github.com/niri-wm/niri.git
     ```
+
 2. 进入git仓库
 
     ```
     cd niri
     ```
+
 3. 编译
 
     需要安装rust。
@@ -1267,15 +1325,17 @@ sudo pacman -S brightnessctl
     sudo pacman -S cargo rust
     cargo build --release
     ```
+
 4. 启动
 
     把带blur的niri移动到优先级更高的`PATH`里
+
     ```
     sudo cp ./target/release/niri /usr/local/bin/niri
     ```
-    
-    重启niri之后就是带blur版本的啦。
-    
+
+    退出niri后用`niri --session`命令重启niri之后就是带blur版本的了。
+
     （如果你用了我的一键安装脚本配置的niri，记得取消壁纸自动模糊相关的`spawn-at-startup`）
 
 5. 编辑niri配置文件
@@ -1283,10 +1343,9 @@ sudo pacman -S brightnessctl
     ```
     vim ~/.config/niri/config.kdl
     ```
-    
+
     以下是我的推荐配置：
 
-    顶层新增`blur{}`：
     ```rust
     // 顶层的blur配置，细节调整blur的效果
     blur {
@@ -1313,7 +1372,6 @@ sudo pacman -S brightnessctl
 
     ```
 
-
-### 接下来你可以按照自己的需求决定安装什么软件。当然，你也可以选择参考我的。
+### 接下来你可以按照自己的需求决定安装什么软件。当然，你也可以选择参考我的
 
 ## 下一节：[软件安装相关](软件安装相关)
