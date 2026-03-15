@@ -1354,14 +1354,14 @@ sudo pacman -S brightnessctl
         noise 0.02
         saturation 1.5
     }
-    // 全局窗口规则。让所有普通窗口以xray的形式显示blur。xray仅渲染一次壁纸的模糊版本，然后将其作为窗口的背景显示出来，不是实时渲染，所有完全没有性能消耗。
+    // 全局窗口规则。让所有普通窗口以xray的形式显示blur。xray仅渲染一次模糊版本的背景，然后将其以类似“壁纸”的形式显示在窗口后面，不是实时渲染模糊，所以完全没有性能消耗。
     window-rule {
         background-effect {
             xray true
             blur true
         }
     }
-    // 浮动窗口禁用xray，实时渲染blur效果。否则浮动窗口会无视底下的其他窗口内容，直接显示透视到桌面壁纸。看个人喜好选择禁用与否吧。
+    // 浮动窗口禁用xray，实时渲染模糊效果。否则浮动窗口会无视底下的其他窗口内容，直接显示透视到桌面壁纸。看个人喜好选择禁用与否吧。
     window-rule {
         match is-floating=true
         background-effect {
