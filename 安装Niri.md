@@ -996,7 +996,7 @@ sudo pacman -S brightnessctl
 1. 安装依赖
 
     ```
-    yay -S --needed cava grim slurp wf-recorder hyprpicker waybar-niri-taskbar-git ddcutil-service wlogout impala
+    yay -S --needed cava grim slurp wf-recorder hyprpicker waybar-niri-taskbar-git ddcutil-service impala zenity
     ```
 
     `grim` 截图工具
@@ -1013,7 +1013,7 @@ sudo pacman -S brightnessctl
 
     `bluebtui`蓝牙的tui
 
-    `wlogout`电源菜单
+    `zenity` GTK弹窗程序
 
     `impala`iwd前端，连接wifi的tui
 
