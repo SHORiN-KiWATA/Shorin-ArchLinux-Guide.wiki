@@ -2,7 +2,7 @@
 ## [安装任意Linux系统前的准备工作](安装任意Linux系统的前期准备工作)
 
 <details open>
-<summary><h1>LinuxMint</h1></summary>
+<summary><h1>Linux Mint</h1></summary>
 
 - [安装后的必要配置](Linuxmint入门)
 - [软件安装](Linuxmint入门#软件安装)
@@ -19,7 +19,7 @@
 
 </details>
 
-<details open><summary><h1>ArchLinux</h1></summary>
+<details open><summary><h1>Arch Linux</h1></summary>
 
 ## [安装教程](安装ArchLinux)
 
@@ -55,7 +55,7 @@
 ## [安装桌面环境或窗口管理器](安装桌面环境或窗口管理器)
 
 - [选择安装桌面环境或窗口管理器](安装桌面环境或窗口管理器)
-    - [一键配置桌面环境](一键配置桌面环境)
+  - [一键配置桌面环境](一键配置桌面环境)
 - [安装GNOME](安装GNOME)
 - [安装KDE Plasma](安装KDE)
 - [安装Hyprland](安装Hyprland)
@@ -99,8 +99,8 @@
 ## [终端美化](终端美化)
 
 - [更换shell](终端美化#更换shell)
-    - [fish](终端美化#fish)
-    - [zsh](终端美化#zsh)
+  - [fish](终端美化#fish)
+  - [zsh](终端美化#zsh)
 - [shell提示符美化-starship](终端美化#starship提示符美化)
 - [Ghostty美化](终端美化#ghostty美化)
 - [Konsole美化](终端美化#konsole美化)
@@ -125,14 +125,14 @@
 - [嵌套虚拟化](KVM虚拟机#嵌套虚拟化)
 - [桥接网络](KVM虚拟机#配置桥接网络)
 - [win11虚拟机](KVM虚拟机#安装win11虚拟机)
-    - [文件共享](KVM虚拟机#和本机进行文件分享)
+  - [文件共享](KVM虚拟机#和本机进行文件分享)
 - [远程桌面](KVM虚拟机#远程桌面)
-    - [Parsec](KVM虚拟机#parsec)
-    - [SunshineMoonlight](KVM虚拟机#sunshinemoonlight)
-    
+  - [Parsec](KVM虚拟机#parsec)
+  - [SunshineMoonlight](KVM虚拟机#sunshinemoonlight)
+
 ### [显卡直通](KVM虚拟机#显卡直通)
 
- - [LookingGlass](KVM虚拟机#LookingGlass)
+- [LookingGlass](KVM虚拟机#LookingGlass)
 
 ### [KVM虚拟机性能优化和伪装](KVM虚拟机#KVM虚拟机性能优化和伪装)
 
