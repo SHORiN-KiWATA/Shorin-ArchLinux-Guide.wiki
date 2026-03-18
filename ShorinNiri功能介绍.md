@@ -108,7 +108,7 @@
 
   ![](pictures/shorin-niri/fcitx5-configtool.png)
 
-更多输入法信息看[ShorinWki_中文输入法](中文输入法)。
+更多输入法信息看[ShorinWiki_中文输入法](中文输入法)。
 
 ## 剪贴板
 
@@ -140,7 +140,7 @@
 
 - 应用title名称模块`niri/window`
 
-  用于显示当前聚焦窗口的title名称，这可以名称可以在设置窗口规则时使用。
+  用于显示当前聚焦窗口的title名称，这个名称可以在设置窗口规则时使用。
 
   ![](pictures/shorin-niri/waybar/window.png)
 
@@ -198,7 +198,7 @@
 
 - 性能模式模块`power-profiles-daemon`
 
-  后端是`power-profiles-daemon`。左键可以在省电（叶子）、配合（太极）和性能（闪电）三种性能模式之间切换。
+  后端是`power-profiles-daemon`。左键可以在省电（叶子）、平衡（太极）和性能（闪电）三种性能模式之间切换。
 
 - 启动器模块`custom/applauncher`
 
@@ -224,7 +224,7 @@
 
   ![](pictures/shorin-niri/waybar/ddcutil.png)
 
-  这是一个合集模块。月亮是笔记本内屏亮度调节，三个太阳是使用ddcutil调节外接屏幕亮度，没有做成滑块是因为会导致笔记本内屏卡死。如果切换外屏亮度的功能没有生效可以调整`modules.jsonc`里此模块的显示器是否正确指定。
+  这是一个合集模块。月亮是笔记本内屏亮度调节，三个太阳是使用ddcutil调节外接屏幕亮度，没有做成滑块是因为会导致笔记本内屏卡死。如果切换外屏亮度的功能没有生效可以确认`modules.jsonc`里此模块的显示器是否正确指定。
   
   右键大太阳还可以开关护眼模式（晚上的时候才有护眼效果）。护眼模式的设置在`~/.local/bin/toggle-wlsunset`，可以设置地理位置和色温。
 
@@ -268,11 +268,11 @@
 
 ## 截图和录屏
 
-截图使用Niri自带的截图。编辑截图使用`satty`。编辑截图功能的使用方式是截图后再按下编辑截图快捷键（默认是`mod+shif+v`）读取剪贴板中刚刚截的那张图进行编辑。
+截图使用Niri自带的截图。编辑截图使用`satty`。编辑截图功能的使用方式是截图后再按下编辑截图快捷键（默认是`Mod+Shift+S`）读取剪贴板中刚刚截的那张图进行编辑。
 
 satty的配置文件在`~/.config/satty/`。截图保存位置可以通过niri配置文件`~/.config/niri/config.kdl`中的`screenshot-path`设置，默认在`~/Pictures/Screenshots/Niri-screenshots/`。
 
-录屏使用任务栏的录屏模块和`obs-studio`。niri的录屏需要`xdg-desktop-portal-gnome`桌面门户，如果obs无法正常工作的话检查该门户是否正常工作。
+录屏使用任务栏的录屏模块和`obs-studio`。niri的录屏需要`xdg-desktop-portal-gnome`桌面门户，如果obs没有出现`屏幕采集（pipewire）`选项的话请检查该门户是否正常工作。
 
 ## Alt+Tab跳转窗口
 
@@ -332,7 +332,7 @@ shell使用`fish`，配置文件在`~/.config/fish/`，其下的`config.fish`文
 
 ## 常用命令
 
-大部分常用命令由`shorin-contrib-git`AUR包提供，运行shorin命令可以看到可用的命令，我在安装时已经用`shorin link`命令将他们链接到了`~/.local/bin`下，使用时可以不加`shorin`作为父命令。
+大部分常用命令由`shorin-contrib-git`AUR包提供，运行`shorin`命令可以看到所有可用的命令和简介，我在安装时已经用`shorin link`命令将他们链接到了`~/.local/bin`下，使用时可以不加`shorin`作为父命令。
 
 - `quicksave`
 
