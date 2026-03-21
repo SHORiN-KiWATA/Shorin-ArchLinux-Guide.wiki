@@ -914,7 +914,7 @@ sudo pacman -S brightnessctl
     niri msg pick-window
     ```
 
-    选择waypaper窗口获取窗口信息，然后在niri的配置我呢见里面设置窗口规则
+    选择waypaper窗口获取窗口信息，然后在niri的配置文件里面设置窗口规则
 
     ```
     window-rule {
