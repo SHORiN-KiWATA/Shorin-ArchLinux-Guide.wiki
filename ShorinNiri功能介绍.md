@@ -239,11 +239,11 @@
 
   ![](pictures/shorin-niri/waybar/audio.png)
 
-  这是个合集模块。通过滑块调整系统音量，滚轮调整麦克风音量。左键静音，右键关闭麦克风。中间打开`pavucontrol`面板。
+  这是个合集模块。通过滑块调整系统音量，滚轮调整麦克风音量。左键静音，右键关闭麦克风。中键打开`pavucontrol`面板。
 
 - 蓝牙模块`bluetooth`
 
-  左键可以打开链接蓝牙的TUI（`bluetui`），右键禁用/启用蓝牙设备。
+  左键可以打开连接蓝牙的TUI（`bluetui`），右键禁用/启用蓝牙设备。
 
   ![](pictures/shorin-niri/waybar/bluetui.png)
 
@@ -251,7 +251,7 @@
 
 - 网络模块`network`
 
-  左键可以打开`impala`链接wifi，右键可以打开`nm-connection-editor`进行高级网络配置。
+  左键可以打开`impala`连接wifi，右键可以打开`nm-connection-editor`进行高级网络配置。
 
   ![](pictures/shorin-niri/waybar/impala.png)
 

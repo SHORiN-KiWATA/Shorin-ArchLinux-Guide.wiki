@@ -16,26 +16,26 @@ Welcome to the ShorinLinuxExperience wiki!
 
   - [CachyOS](https://cachyos.org/)
 
-        >极致性能。
+      >极致性能。
 
-        Steam排名第三，当前最热门的发行版。桌面台式机的首选。缺点是稳定性低于普通archlinux，功耗略高。
+      Steam排名第三，当前最热门的发行版。桌面台式机的首选。缺点是稳定性低于普通archlinux，功耗略高。
 
   - [CatOS](https://www.catos.info/)
 
-        >国产，适合中文用户。
+      >国产，适合中文用户。
 
-        官网的镜像更新不及时，建议加Q群:`428382413`。
+      官网的镜像更新不及时，建议加Q群:`428382413`。
 
   - [Garuda Linux](https://garudalinux.org/)
 
-        >外观漂亮，简单快捷。
+      >外观漂亮，简单快捷。
 
-        我个人最喜欢的Arch衍生发行版。提供了很多便利工具，缺点是资源占用略高。
+      我个人最喜欢的Arch衍生发行版。提供了很多便利工具，缺点是资源占用略高。
 
   - [Nyarch Linux](https://nyarchlinux.moe/)
 
-        >二次元不得不品。
+      >二次元不得不品。
 
-        能开箱即用，但是官方说不建议日常使用。
+      能开箱即用，但是官方说不建议日常使用。
 
 ---

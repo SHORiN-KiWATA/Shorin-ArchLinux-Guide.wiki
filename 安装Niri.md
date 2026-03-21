@@ -758,7 +758,7 @@ sudo systemctl enable --now bluetooth
      match app-id="shorinclip"
         // 默认长宽
 
-  default-column-width { fixed 625; }
+    default-column-width { fixed 625; }
         default-window-height { fixed 700; }
      //以浮动模式打开
         open-floating true
@@ -1173,8 +1173,8 @@ sudo pacman -S brightnessctl
 
     ```
     layer-rule{
-    match namespace="swww-daemonoverview"
-    place-within-backdrop true
+        match namespace="swww-daemonoverview"
+        place-within-backdrop true
     }
     ```
 
@@ -1207,45 +1207,6 @@ sudo pacman -S brightnessctl
     ```
     spawn-at-startup "swayosd-server"
     ```
-
-## 可选：显示管理器
-
-使用任意显示管理器都可以，但是我这里想推荐`greetd-tuigreet`。它在选择登录用户、会话等功能完备的基础上，速度也做到了跟tty直接运行命令打开会话一样快，甚至比同为tui的`ly`都快上好几倍。
-
-1. 安装
-
-    ```
-    sudo pacman -S greetd greetd-tuigreet
-    ```
-
-2. 编辑配置文件
-
-    编辑greetd的配置文件，这是tuigreet的后端：
-
-    ```
-    sudo vim /etc/greetd/config.toml
-    ```
-
-    ```
-    [terminal]
-    # 绑定到 TTY1
-    vt = 1 
-
-    [default_session]
-    # 使用 tuigreet 作为前端。选项从左到右分别为：--显示时间 --多用户时以菜单的形式选择用户 --记住用户名 --记住用户会话 --输入密码时显示星号
-    command = "tuigreet --time --user-menu --remember --remember-user-session --asterisks"
-
-    # 仅用于运行greet的临时用户
-    user = "greeter"
-    ```
-
-3. 启用
-
-    ```
-    systemctl enable greetd
-    ```
-
-    重启即可
 
 ## 可选：自动登录
 
