@@ -6,23 +6,21 @@ Welcome to the ShorinLinuxExperience wiki!
 
 ⚠️警告⚠️：注意编辑时间，太久不编辑的文章可能已经过时。
 
-## 快速开始
+## 快速开始--选择合适的发行版
 
-- **选择合适的发行版**
+  [LinusTechTips的经历](https://www.bilibili.com/video/BV19Pw4zHEE8/?share_source=copy_web&vd_source=1c6a132d86487c8c4a29c7ff5cd8ac50)告诉我们：“好的发行版选择至关重要”。通过[Steam硬件统计排名](https://store.steampowered.com/hwsurvey/Steam-Hardware-Software-Survey-Welcome-to-Steam?platform=linux)选择发行版是我觉得最有效最贴合实际的策略。
 
-    [LinusTechTips的经历](https://www.bilibili.com/video/BV19Pw4zHEE8/?share_source=copy_web&vd_source=1c6a132d86487c8c4a29c7ff5cd8ac50)告诉我们：“好的发行版选择至关重要”。通过[Steam硬件统计排名](https://store.steampowered.com/hwsurvey/Steam-Hardware-Software-Survey-Welcome-to-Steam?platform=linux)选择发行版是我觉得最有效最贴合实际的策略。
+  ![](pictures/home/steamrank.png)
 
-    ![](pictures/home/steamrank.png)
+  除去[基于Arch开发的SteamOS](https://lists.archlinux.org/archives/list/arch-dev-public@lists.archlinux.org/thread/RIZSKIBDSLY4S5J2E2STNP5DH4XZGJMR/)，Arch Linux、Linux Mint和CachyOS常居排行榜前三。
 
-    除去[基于Arch开发的SteamOS](https://lists.archlinux.org/archives/list/arch-dev-public@lists.archlinux.org/thread/RIZSKIBDSLY4S5J2E2STNP5DH4XZGJMR/)，Arch Linux、Linux Mint和CachyOS常居排行榜前三。
+  如果你是第一次接触Linux，[Linux Mint](https://linuxmint.com/)就是最佳的入门之选，你将拥有最无痛的新手体验。
 
-    如果你是第一次接触Linux，[Linux Mint](https://linuxmint.com/)就是最佳的入门之选，你将拥有最无痛的新手体验。
+  如果想更进一步，获得最佳的桌面端Linux体验，Steam排名第一的[Arch Linux](https://archlinux.org/)是最佳选择。
 
-    如果想更进一步，获得最佳的桌面端Linux体验，Steam排名第一的[Arch Linux](https://archlinux.org/)是最佳选择。
+  如果想要安装简单，开箱即用的Arch Linux，以下是我推荐的Arch衍生发行版：
 
-    如果想要安装简单，开箱即用的Arch Linux，以下是我推荐的Arch衍生发行版：
-
-  - [CachyOS](https://cachyos.org/)
+- [CachyOS](https://cachyos.org/)
 
     >极致性能。
 
@@ -30,7 +28,7 @@ Welcome to the ShorinLinuxExperience wiki!
 
     ![](pictures/home/cachyospreview.webp)
 
-  - [CatOS](https://www.catos.info/)
+- [CatOS](https://www.catos.info/)
 
     >国产，适合中文用户。
 
@@ -38,7 +36,7 @@ Welcome to the ShorinLinuxExperience wiki!
 
     ![](pictures/home/catospreview.png)
 
-  - [Garuda Linux](https://garudalinux.org/)
+- [Garuda Linux](https://garudalinux.org/)
 
     >外观漂亮，快捷稳定。
 
@@ -46,7 +44,7 @@ Welcome to the ShorinLinuxExperience wiki!
 
     ![](pictures/home/garudapreview.webp)
 
-  - [Nyarch Linux](https://nyarchlinux.moe/)
+- [Nyarch Linux](https://nyarchlinux.moe/)
 
     >二次元不得不品。
 
