@@ -60,7 +60,7 @@ Welcome to the ShorinLinuxExperience wiki!
 
     > Fu*K Snap
 
-    糟糕的软件管理让人变得不幸，劫持用户命令的做法令人作呕，不适合作为桌面端日用。
+    糟糕的软件管理让人变得不幸，劫持用户命令的做法令人作呕。
 
   - [Pop!_OS](https://system76.com/pop/)
 
@@ -72,7 +72,7 @@ Welcome to the ShorinLinuxExperience wiki!
 
     > 多此一举
 
-    不符合Arch生态的Arch衍生发行版。不推荐任何人奔着“易用的Arch”这个名头使用Manjaro。
+    不符合Arch生态的Arch衍生发行版，不推荐任何人奔着“易用的Arch”这个名头使用Manjaro。
 
   - [Kali Linux](https://www.kali.org/)
 
@@ -84,7 +84,7 @@ Welcome to the ShorinLinuxExperience wiki!
 
     > 适合养老，不适合折腾
 
-    服务端的霸主，但是对于桌面端来说，它的软件包实在老旧。除非你的电脑只是拿来日常办公，否则不推荐使用。
+    服务端的霸主，但是对于桌面端来说，它的软件包实在老旧。除非你要绝对的稳定性，否则不推荐使用。
 
   - [Deepin](https://www.deepin.org/index/zh)
 
