@@ -1,10 +1,10 @@
 Welcome to the ShorinLinuxExperience wiki!
 
-这是我作为纯小白尝试Linux后选择日用Arch Linux的实践经历，你可以沿着我走过的路上手，会轻松很多。
-
-侧边栏有所有重要内容的索引，你可以按需阅读。⚠️警告⚠️：注意编辑时间，太久不编辑的文章可能已经过时。
+这是我作为纯小白尝试Linux后选择日用Arch Linux的实践经历，你可以沿着我走过的路上手，会轻松很多。侧边栏有所有重要内容的索引，你可以按需阅读。
 
 **萌新建议从上到下依次阅读**：第一章 [安装任意Linux系统的前期准备工作](安装任意Linux系统的前期准备工作)
+
+⚠️警告⚠️：注意编辑时间，太久不编辑的文章可能已经过时。
 
 ## 快速开始
 
@@ -16,9 +16,9 @@ Welcome to the ShorinLinuxExperience wiki!
 
     除去[基于Arch开发的SteamOS](https://lists.archlinux.org/archives/list/arch-dev-public@lists.archlinux.org/thread/RIZSKIBDSLY4S5J2E2STNP5DH4XZGJMR/)，Arch Linux、Linux Mint和CachyOS常居排行榜前三。
 
-    如果你是第一次接触Linux，[Linux Mint](https://linuxmint.com/)就是最佳选择。
+    如果你是第一次接触Linux，[Linux Mint](https://linuxmint.com/)就是最佳的入门之选，你将拥有最无痛的新手体验。
 
-    想要最佳的桌面端Linux体验，Steam排名第一的[Arch Linux](https://archlinux.org/)就是最佳选择。
+    如果想更进一步，获得最佳的桌面端Linux体验，Steam排名第一的[Arch Linux](https://archlinux.org/)是最佳选择。
 
     如果想要安装简单，开箱即用的Arch Linux，以下是我推荐的Arch衍生发行版：
 
@@ -56,4 +56,38 @@ Welcome to the ShorinLinuxExperience wiki!
 
 - **发行版避雷**
 
-  - Ubuntu
+  - [Ubuntu](https://cn.ubuntu.com/)
+
+    > Fu*K Snap
+
+    糟糕的软件管理让人变得不幸，劫持用户命令的做法令人作呕，不适合作为桌面端日用。
+
+  - [Pop!_OS](https://system76.com/pop/)
+
+    > 仍在测试
+
+    因更换自研桌面导致各种问题，处于转型期，不推荐使用。
+
+  - [Manjaro](https://manjaro.org/)
+
+    > 多此一举
+
+    不符合Arch生态的Arch衍生发行版。不推荐任何人奔着“易用的Arch”这个名头使用Manjaro。
+
+  - [Kali Linux](https://www.kali.org/)
+
+    > 拒绝中二病
+
+    [Kali的官方文档明确指出Kali不适合日用](https://www.kali.org/docs/introduction/should-i-use-kali-linux/)。
+
+  - [Debian](https://www.debian.org/)
+
+    > 适合养老，不适合折腾
+
+    服务端的霸主，但是对于桌面端来说，它的软件包实在老旧。除非你的电脑只是拿来日常办公，否则不推荐使用。
+
+  - [Deepin](https://www.deepin.org/index/zh)
+
+    > 生态隔离
+
+    对日常办公来说开箱即用，但是与国际Linux生态隔离，需要额外费一番功夫才能正常使用。国产系统的通病。
