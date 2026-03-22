@@ -56,6 +56,8 @@ Welcome to the ShorinLinuxExperience wiki!
 
 - **发行版避雷**
 
+  以下是我强烈不建议当作桌面端日用的发行版。
+
   - [Ubuntu](https://cn.ubuntu.com/)
 
     > Fu*K Snap
