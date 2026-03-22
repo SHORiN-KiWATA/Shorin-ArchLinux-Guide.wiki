@@ -78,7 +78,7 @@ Welcome to the ShorinLinuxExperience wiki!
 
     > 拒绝中二病
 
-    [Kali的官方文档明确指出Kali不适合日用](https://www.kali.org/docs/introduction/should-i-use-kali-linux/)。
+    Kali的[官方文档](https://www.kali.org/docs/introduction/should-i-use-kali-linux/)。明确指出Kali不适合日用
 
   - [Debian](https://www.debian.org/)
 
