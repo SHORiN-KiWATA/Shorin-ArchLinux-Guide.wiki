@@ -10,32 +10,50 @@ Welcome to the ShorinLinuxExperience wiki!
 
 - **选择合适的发行版**
 
-    如果你是第一次接触Linux，Steam排名第二的[Linux Mint](https://linuxmint.com/)是最佳选择。
+    [LinusTechTips的经历](https://www.bilibili.com/video/BV19Pw4zHEE8/?share_source=copy_web&vd_source=1c6a132d86487c8c4a29c7ff5cd8ac50)告诉我们：“好的发行版选择至关重要”。通过[Steam硬件统计排名](https://store.steampowered.com/hwsurvey/Steam-Hardware-Software-Survey-Welcome-to-Steam?platform=linux)选择发行版是我觉得最有效最贴合实际的策略。
 
-    想要最佳的桌面端Linux体验，Steam排名第一的[Arch Linux](https://archlinux.org/)是最佳选择。如果想要安装简单，开箱即用的ArchLinux，以下有一些我推荐的Arch衍生发行版：
+    ![](pictures/home/steamrank.png)
+
+    除去[基于Arch开发的SteamOS](https://lists.archlinux.org/archives/list/arch-dev-public@lists.archlinux.org/thread/RIZSKIBDSLY4S5J2E2STNP5DH4XZGJMR/)，Arch Linux、Linux Mint和CachyOS常居排行榜前三。
+
+    如果你是第一次接触Linux，[Linux Mint](https://linuxmint.com/)就是最佳选择。
+
+    想要最佳的桌面端Linux体验，Steam排名第一的[Arch Linux](https://archlinux.org/)就是最佳选择。
+
+    如果想要安装简单，开箱即用的Arch Linux，以下是我推荐的Arch衍生发行版：
 
   - [CachyOS](https://cachyos.org/)
 
-      >极致性能。
+    >极致性能。
 
-      Steam排名第三，当前最热门的发行版。桌面台式机的首选。缺点是稳定性低于普通archlinux，功耗略高。
+    当前最热门的发行版。台式机的首选。缺点是稳定性低于原版Arch Linux且功耗略高，不适合注重续航的场景。
+
+    ![](pictures/home/cachyospreview.webp)
 
   - [CatOS](https://www.catos.info/)
 
-      >国产，适合中文用户。
+    >国产，适合中文用户。
 
-      官网的镜像更新不及时，建议加Q群:`428382413`。
+    对中国大陆用户进行了专门调整的Arch衍生发行版。官网的ISO更新可能不及时，建议加Q群:`428382413`。
+
+    ![](pictures/home/catospreview.png)
 
   - [Garuda Linux](https://garudalinux.org/)
 
-      >外观漂亮，简单快捷。
+    >外观漂亮，快捷稳定。
 
-      我个人最喜欢的Arch衍生发行版。提供了很多便利工具，缺点是资源占用略高。
+    我个人最喜欢的Arch衍生发行版，主题设计很棒，还提供了很多便利工具，缺点是资源占用略高。
+
+    ![](pictures/home/garudapreview.webp)
 
   - [Nyarch Linux](https://nyarchlinux.moe/)
 
-      >二次元不得不品。
+    >二次元不得不品。
 
-      能开箱即用，但是官方说不建议日常使用。
+    有点玩梗性质的Arch衍生发行版，能开箱即用，但是官方说不建议日常使用。
 
----
+    ![](pictures/home/nyarchpreview.png)
+
+- **发行版避雷**
+
+  - Ubuntu
