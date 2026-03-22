@@ -56,13 +56,13 @@ Welcome to the ShorinLinuxExperience wiki!
 
 - **发行版避雷**
 
-  以下是我强烈不建议当作桌面端日用的发行版。
+  以下是我不建议当作桌面端日用的发行版。
 
   - [Ubuntu](https://cn.ubuntu.com/)
 
     > Fu*K Snap
 
-    糟糕的软件管理让人变得不幸，劫持用户命令的做法令人作呕。
+    糟糕的软件包管理让人变得不幸，劫持用户命令的做法令人作呕。
 
   - [Pop!_OS](https://system76.com/pop/)
 
@@ -80,7 +80,7 @@ Welcome to the ShorinLinuxExperience wiki!
 
     > 拒绝中二病
 
-    Kali的[官方文档](https://www.kali.org/docs/introduction/should-i-use-kali-linux/)明确指出Kali不适合日用。
+    面向网络安全的特殊发行版，其[官方文档](https://www.kali.org/docs/introduction/should-i-use-kali-linux/)明确指出不适合日用。
 
   - [Debian](https://www.debian.org/)
 
