@@ -581,7 +581,7 @@ passwd
    grub-mkconfig -o /boot/grub/grub.cfg
    ```
 
-以上的grub配置方法已经足够使用，但存储在FAT文件系统上的`grub.cfg`无法被btrfs快照回档，极端情况下仍会出现问题，例如在快照启动项里生成了`grub.cfg`导致永远启动进快照启动项。如果你想要绝对稳定的回档，看进阶内容：[grub在btrfs文件系统下的最佳配置方法](附录#grub在btrfs文件系统的配置方法)
+以上的grub配置方法已经足够使用，但存储在FAT文件系统上的`grub.cfg`无法被btrfs快照回档，极端情况下仍会出现问题，例如在快照启动项里生成了`grub.cfg`导致永远启动进快照启动项。如果你想要绝对稳定的回档，看进阶内容：[grub在btrfs文件系统下的最佳配置方法](附录#grub在btrfs文件系统的最佳配置方法)
 
 ### zram
 
