@@ -88,7 +88,7 @@ Welcome to the ShorinLinuxExperience wiki!
 
     服务端的霸主，但是对于桌面端来说，它的软件包实在老旧。除非你要绝对的稳定性，否则不推荐使用。
 
-  - [Debian sid/testing](https://wiki.debian.org/DebianUnstable)
+  - [Debian sid](https://wiki.debian.org/DebianUnstable)
 
     > 面向开发者的测试分支
 
