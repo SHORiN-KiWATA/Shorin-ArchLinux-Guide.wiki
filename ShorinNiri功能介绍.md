@@ -389,7 +389,7 @@ shell使用`fish`，配置文件在`~/.config/fish/`，其下的`config.fish`文
 
 - `sudo change-grub-theme`
 
-  可以更换grub主题。只要主题文件存放在`/boot/grub/themes`里，就可以检测到。
+  可以更换grub主题。只要主题文件存放在`/usr/share/grub/themes`里，就可以检测到。
 
   使用旧脚本安装的用户可以`crul -L shorin.xyz/change-grub-theme | sudo bash`安装这个脚本。
 

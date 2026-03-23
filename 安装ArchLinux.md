@@ -50,17 +50,13 @@
 
 - 因素一：硬盘空间
 
-   `/boot`是最典型的挂载点，很多Bootloader程序只有ESP挂载点为`/boot`时才能正常工作，但是`/boot`存放着系统启动和初始化相关的文件，需要分配较大空间。`/boot/efi`和`/efi`没有这个问题。
+   `/boot`是最典型的挂载点，很多Bootloader程序只有ESP挂载点为`/boot`时才能正常工作，但是`/boot`存放着系统启动和初始化相关的文件，在多内核的情况下需要1g甚至2g空间。
 
 - 因素二：文件系统
 
-   ESP必须使用FAT文件系统，无法被btrfs快照记录和恢复，所以使用btrfs文件系统时ESP不能挂载到`/boot`。
+   ESP是FAT文件系统，无法被btrfs快照记录和恢复，所以使用btrfs文件系统时ESP不能挂载到`/boot`。
 
    假设创建快照时的内核版本是6.16，然后更新到了6.17，然后用快照回档。此时你的系统文件会被恢复到6.16，但是`/boot`里的内核文件和initramfs因为存储在FAT文件系统导致没能回档，版本仍然是6.17。两者版本不一致导致系统无法正常启动。为了避免这种情况，使用btrfs时ESP的挂载点应该是`/boot/efi`或者`/efi`。因为`/efi`是扁平布局更加简洁，所以此时的推荐挂载点为`/efi`。
-
-   另外，Grub无法在系统启动初期写入Btrfs上的文件，导致启动项记忆等功能失效，所以Grub不能存储在Btrfs上。最简单的解决办法是把grub装进ESP。但这又会产生新的问题，grub在ESP内意味着无法被快照，假设你创建快照时的内核只有linux，然后你安装了linux-zen内核并更新了grub的配置文件使grub多出了linux-zen的启动项。接着你使用快照回滚到了没有安装linux-zen的状态，但是此时grub的配置文件没有更新，grub中的linux-zen就成了无效启动项。手动更新一次grub的配置文件即可解决这个问题。我觉得这问题不大，所以选择把Grub装进ESP。如果你比起启动项记忆之类的功能更重视快照回档，可以保持默认安装位置（`/boot/grub`）达成全盘快照。
-
-   PS：这个方案的ESP内只存放.efi文件和grub的文件，文件大小加起来只有20MB左右，所以分配给ESP的空间可以非常非常小。
 
 ## 手动安装
 
@@ -571,19 +567,21 @@ passwd
 
      取消最后一行`GRUB_DISABLE_OS_PROBER=false`的注释。
 
-4. 生成grub的配置文件
-
-   ```
-   grub-mkconfig -o /efi/grub/grub.cfg
-   ```
-
-5. 在grub的默认安装位置创建链接
+4. 在grub的默认安装位置创建链接
 
    ```
    ln -sf /efi/grub /boot/grub
    ```
 
    大多数程序会默认检测`/boot/grub`作为grub的安装位置，所以创建一个链接方便使用。
+
+5. 生成grub的配置文件
+
+   ```
+   grub-mkconfig -o /boot/grub/grub.cfg
+   ```
+
+以上的grub配置方法已经足够使用，但存储在FAT文件系统上的`grub.cfg`无法被btrfs快照回档，极端情况下仍会出现问题，例如在快照启动项里生成了`grub.cfg`导致永远启动进快照启动项。如果你想要绝对稳定的回档，看进阶内容：[grub在btrfs文件系统下的最佳配置方法](附录#grub在btrfs文件系统的配置方法)
 
 ### zram
 
