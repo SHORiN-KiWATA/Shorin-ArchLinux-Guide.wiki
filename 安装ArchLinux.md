@@ -581,7 +581,7 @@ passwd
    grub-mkconfig -o /boot/grub/grub.cfg
    ```
 
-以上的grub配置方法已经足够使用，但存储在FAT文件系统上的`grub.cfg`无法被btrfs快照回档，极端情况下仍会出现问题，例如在快照启动项里生成了`grub.cfg`导致永远启动进快照启动项。如果你想要绝对稳定的回档，看进阶内容：[grub在btrfs文件系统下的最佳配置方法](附录#grub在btrfs文件系统的最佳配置方法)
+以上的grub配置方法已经足够使用，但存储在FAT文件系统上的`grub.cfg`无法被btrfs快照回档，极端情况下仍会出现问题，例如在快照启动项里生成了`grub.cfg`导致永远启动进快照启动项。如果你想要绝对稳定的回档，看进阶内容：[可选：grub在btrfs文件系统下的最佳配置方法](附录#grub在btrfs文件系统的最佳配置方法)
 
 ### zram
 
@@ -964,5 +964,7 @@ tab键勾选需要的内核，通常使用`linux`即可。台式机可以选`lin
 8. 选择bios启动项
 
 如果没有出现archlinux的启动项，看这个页面：<https://wiki.archlinux.org/title/GRUB>
+
+以上的grub配置方法已经足够使用，但存储在FAT文件系统上的`grub.cfg`无法被btrfs快照回档，极端情况下仍会出现问题，例如在快照启动项里生成了`grub.cfg`导致永远启动进快照启动项。如果你想要绝对稳定的回档，看进阶内容：[可选：grub在btrfs文件系统下的最佳配置方法](附录#grub在btrfs文件系统的最佳配置方法)
 
 ## 下一节：[安装桌面环境前的准备](安装桌面环境前的准备)
