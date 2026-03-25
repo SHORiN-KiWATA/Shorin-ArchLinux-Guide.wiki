@@ -884,20 +884,20 @@ sudo pacman -S brightnessctl
 
 ## 壁纸切换
 
-使用swww和waypaper。swww已经更名为awww，所以下个release版本应该会叫awww，但目前任然使用swww。
+使用awww和waypaper。
 
 1. 安装
 
     ```
-    yay -S swww waypaper
+    yay -S awww waypaper
     ```
 
 2. 打开waypaper切换壁纸
 
-3. 设置swww-daemon自动启动
+3. 设置awww-daemon自动启动
 
     ```
-    spawn-at-startup "swww-daemon"
+    spawn-at-startup "awww-daemon"
     ```
 
 4. 设置快捷键
@@ -1071,7 +1071,7 @@ sudo pacman -S brightnessctl
 
     ```
     [config.wallpaper]
-    command = "swww"
+    command = "awww"
     
     [templates.waybar]
     input_path = '~/.config/matugen/templates/colors.css'
@@ -1149,14 +1149,14 @@ sudo pacman -S brightnessctl
 
 ## 设置overview背景壁纸
 
-任意壁纸程序都可以，这里以swww为例。
+任意壁纸程序都可以，这里以awww为例。
 
 1. 启用壁纸程序
 
-    swww可以同时运行多个不同namespace的守护进程，所以我们可以创建一个专门用于overview壁纸的swww守护进程。
+    awww可以同时运行多个不同namespace的守护进程，所以我们可以创建一个专门用于overview壁纸的awww守护进程。
 
     ```
-    swww-daemon -n overview
+    awww-daemon -n overview
     ```
 
 2. 获取layer的namespace
@@ -1165,7 +1165,7 @@ sudo pacman -S brightnessctl
     niri msg layers
     ```
 
-    会找到swww-daemonoverview这个layer
+    会找到awww-daemonoverview这个layer
 
 3. niri配置文件里设置layer规则
 
@@ -1173,17 +1173,17 @@ sudo pacman -S brightnessctl
 
     ```
     layer-rule{
-        match namespace="swww-daemonoverview"
+        match namespace="awww-daemonoverview"
         place-within-backdrop true
     }
     ```
 
 4. 设置一个喜欢的壁纸
 
-    需要用`-n`选项指定overview的swww守护进程
+    需要用`-n`选项指定overview的awww守护进程
 
     ```
-    swww img 你喜欢的壁纸.png -n overview
+    awww img 你喜欢的壁纸.png -n overview
     ```
 
 然后你就可以发挥想象力了。比如利用`imagemagick`提供的`magick`命令自动把当前壁纸处理成模糊、暗色版本放进overview之类的。

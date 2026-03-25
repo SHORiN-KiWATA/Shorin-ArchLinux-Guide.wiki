@@ -41,7 +41,7 @@
 
 ## 壁纸和模糊
 
-壁纸功能的核心是waypaper和swww。壁纸默认存放路径为`~/Pictures/Wallpapers`。
+壁纸功能的核心是waypaper和awww。壁纸默认存放路径为`~/Pictures/Wallpapers`。
 
 - 壁纸切换
 
