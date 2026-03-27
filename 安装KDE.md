@@ -1,5 +1,4 @@
 
-
 [KED-Archwiki](https://wiki.archlinux.org/title/KDE)
 
 1. 安装
@@ -20,11 +19,15 @@
 
    `firefox`是linux上最好用的浏览器
 
+   `qt6-multimedia-ffmpeg`多媒体相关依赖
+
 2. 开启显示管理器
 
    ```
    systemctl start plasmalogin
    ```
+
+   自6.5版本开始，plasma同时提供`sddm`和`plasmalogin`，推荐使用`plasmalogin`。
 
 3. 登录普通用户
 
@@ -60,6 +63,6 @@
 LANG=en_US.UTF-8 xdg-user-dirs-update --force
 ```
 
-### 接下来你自己根据需求决定安装什么软件，进行什么配置。当然，你也可以选择参考我的。
+### 接下来你自己根据需求决定安装什么软件，进行什么配置。当然，你也可以选择参考我的
 
 ## 下一节：[软件安装相关](软件安装相关)
