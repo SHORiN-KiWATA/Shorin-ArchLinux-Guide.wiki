@@ -1,10 +1,20 @@
-Welcome to the ShorinLinuxExperience wiki!
+欢迎来到Shorin的LinuxWiki。
 
-这是我作为纯小白尝试Linux后选择日用Arch Linux的实践经历，你可以沿着我走过的路上手，会轻松很多。
+这是我作为纯小白尝试Linux后选择日用Arch Linux的实践经历。因为我是小白，所以如果有错误欢迎指出，如果有更好的方案欢迎分享。
 
-侧边栏有所有重要内容的索引，你可以按需阅读。**萌新建议从上到下依次阅读**。
+侧边栏有所有重要内容的索引，你可以按需阅读。**萌新建议从上到下依次阅读**（⚠️警告⚠️ 注意编辑时间，太久不编辑的文章可能已经过时）
 
-⚠️警告⚠️：注意编辑时间，太久不编辑的文章可能已经过时。
+---
+
+## 给新人的一段话
+
+在正式开始之前，请允许我说一段话。
+
+我是纯文科出身，完全没有计算机相关的知识和经历，电脑只是我玩游戏的工具。以本地Ai部署为契机初识Linux，惊讶于Linux桌面之独特，认为这是极具价值的东西。
+
+从Mint到Arch，我步履维艰，深感中文互联网Linux内容之匮乏，环境之恶臭。在中国，言Linux必及服务器、开发等商用场景，必对桌面端嗤之以鼻。“Linux等于开发”这样的观念根深蒂固，甚至Linux用户自己也持有这样的刻板印象。故Fedora、Ubuntu者尊，而Arch者鄙。故卖课出书者众，而桌面端内容少有。如果不是英文互联网的信息，我的路途一定会坎坷得多。开这个GitHub仓库的初衷只是方便自己回顾，但是我觉得在这样的大环境下，一定有和我一样的纯小白对Linux感兴趣但是不知从何下手，故分享了出来。
+
+最后，请谨记：使用Linux和与人交流Linux时我们必须明确区分服务端和桌面端，必须明确区分开发场景和日用场景，否则会产生不必要的麻烦和争执。你也可以通过这种区分来明确自己使用Linux的目的，避免浪费精力在不必要的学习上。
 
 ## 快速开始
 
@@ -20,7 +30,7 @@ Welcome to the ShorinLinuxExperience wiki!
 
     如果想更进一步，获得最佳的桌面端Linux体验，Steam排名第一的[Arch Linux](https://archlinux.org/)是最佳选择。
 
-    如果想要安装简单，开箱即用的Arch Linux，以下是我推荐的Arch衍生发行版：
+    Arch的安装可能有些复杂，如果想要安装简单，开箱即用的Arch Linux，以下是我推荐的Arch衍生发行版：
 
   - [CachyOS](https://cachyos.org/)
 
@@ -62,13 +72,13 @@ Welcome to the ShorinLinuxExperience wiki!
 
     > Fu*K Snap
 
-    糟糕的软件包管理让人不幸，劫持用户命令的做法令人作呕。
+    以易用的Linux闻名，但是糟糕的软件包管理让人不幸，劫持用户命令的做法令人作呕。时至今日，比Ubuntu更易用的Linux有很多，除非有专业需求，不推荐日用。
 
   - [Pop!_OS](https://system76.com/pop/)
 
     > 仍在测试
 
-    因更换自研桌面导致各种问题，处于转型期，不推荐使用。
+    因更换自研桌面导致各种问题，处于转型期，暂时不推荐日用。
 
   - [Manjaro](https://manjaro.org/)
 
@@ -80,7 +90,7 @@ Welcome to the ShorinLinuxExperience wiki!
 
     > 拒绝中二病
 
-    面向网络安全的特殊发行版，其[官方文档](https://www.kali.org/docs/introduction/should-i-use-kali-linux/)明确指出不适合日用。
+    面向网络安全的特殊发行版，其[官方文档](https://www.kali.org/docs/introduction/should-i-use-kali-linux/)明确指出不适合日用。同理，像[BlackArch](https://blackarch.org/)这样的渗透测试发行版也不适合日用。
 
   - [Debian](https://www.debian.org/)
 
