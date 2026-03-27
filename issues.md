@@ -71,16 +71,20 @@ sudo efibootmgr -b 0001 -B
 ## KDE开机会卡住，必须重启sddm才好
 
 显卡驱动没加载完sddm就加载导致的卡死。让sddm晚点加载就可以解决。
+
 ```
 sudo systemctl edit sddm.service
 ```
+
 ```
 [Service]
 ExecStartPre=/bin/sleep 2
 ```
+
 ```
 sudo systemctl daemon-reload
 ```
+
 或者试试参考这个issue：[24#issue](https://github.com/SHORiN-KiWATA/ShorinArchExperience-ArchlinuxGuide/issues/24#issue-3745629323)
 
 ## 磁盘占用异常
@@ -94,7 +98,6 @@ sudo systemctl daemon-reload
 ```
 sudo pacman -S gst-plugins-good gst-libav libde265
 ```
-
 
 ## NAUTILUS无法访问smb共享
 
@@ -152,6 +155,7 @@ sudo pacman -S vulkan-mesa-layers
 ```
 vim .config/fuzzel/fuzzel.ini
 ```
+
 ```
 terminal=kitty -e
 ```
@@ -165,17 +169,20 @@ terminal=kitty -e
    ```
    file-roller --extract-here %F
    ```
+
    出现条件勾选除了目录之外的，然后文件类型填写：
+
    ```
    *.zip;*.tar;*.tar.gz;*.tgz;*.tar.bz;*.tbz;*.tar.bz2;*.tbz2;*.tar.Z;*.taz;*.tar.xz;*.tar.lz;*.tlz;*.tar.lzo;*.tzo;*.tar.lzma;*.7z;*.rar;*.cbr;*.cab;*.arj;*.cpio;*.deb;*.rpm;*.xar;*.jar;*.war;*.ear;*.iso;*.lha;*.lzh;*.alz;*.ace;*.zoo;*.cbz;*.gz;*.bz;*.bz2;*.xz;*.Z;*.lz;*.lzo;*.lzma;*.zst;*.br;*.lrz;*.rzip
    ```
+
 - 创建压缩包
 
    ```
    file-roller --add %F
    ```
-   出现条件勾选所有
 
+   出现条件勾选所有
 
 ## nautilus等gtk4应用启动慢
 
@@ -184,11 +191,12 @@ terminal=kitty -e
 ```
 env GSK_RENDERER=gl nautilus
 ```
+
 也可以在`/etc/environment`设置全局环境变量或者在`~/.config/environment.d/myenv.conf`设置用户空间的环境变量（需要重新登录）。
 
 窗口管理器可以在配置文件里修改环境变量。
 
-- niri 
+- niri
 
    ```
    environment {
@@ -206,7 +214,7 @@ env XDG_CURRENT_DESKTOP=gnome gnome-control-center
 
 ## 软件缩放问题
 
-详情看这个网址：https://wiki.archlinuxcn.org/wiki/HiDPI#GTK+_2
+详情看这个网址：<https://wiki.archlinuxcn.org/wiki/HiDPI#GTK+_2>
 
 [archwiki_hdpi](https://wiki.archlinux.org/title/HiDPI)
 
@@ -227,6 +235,7 @@ env XDG_CURRENT_DESKTOP=gnome gnome-control-center
       ```
       echo "Xft.dpi: 144" | xrdb -merge
       ```
+
       运行这个只是临时生效，想永久生效的话可以设置此命令自动启动。
 
    - 配置文件
@@ -261,8 +270,6 @@ gsettings set org.gnome.desktop.interface color-scheme "prefer-light" && gsettin
 
 2. 终端打印x11剪贴板里的内容
 
-
-
    - 文字
 
       ```
@@ -273,6 +280,7 @@ gsettings set org.gnome.desktop.interface color-scheme "prefer-light" && gsettin
       # -sel（selection）选择要使用的剪贴板，不指定的话默认是鼠标中键的缓冲区。
       # clip（clipboard）代表ctrl+C/V的那个剪贴板
       ```
+
       此时会输出复制的文字
 
    - 图片
@@ -284,6 +292,7 @@ gsettings set org.gnome.desktop.interface color-scheme "prefer-light" && gsettin
       # -t 指定数据类
       # xclip没有wl-paste智能，不指定类型为图片的话输出图片数据会报错
       ```
+
       此时会输出复制的图片的二进制数据
 
    - 查看类型
@@ -303,6 +312,7 @@ gsettings set org.gnome.desktop.interface color-scheme "prefer-light" && gsettin
    ```
    xclip -selection clipboard -t image/png -o | wl-copy 
    ```
+
    此时你会发现qq复制的内容出现在了wayland的剪贴板里。
 
 以上就是原理。只要在检测到x11剪贴板发生变化的时候自动完成以上操作就解决了qq的剪贴板问题。
@@ -321,9 +331,9 @@ gsettings set org.gnome.desktop.interface color-scheme "prefer-light" && gsettin
 
 ## networkmanager切换到iwd后端后使用impala联网提示operation aborted
 
-删除`/etc/NetworkManager/system-connects`下记忆的wifi，重启服务之后即可联网。
+删除`/etc/NetworkManager/system-connections`下记忆的wifi，重启服务之后即可联网。
 
 ```
-sudo rm -rf /etc/NetworkManager/system-connects/*
+sudo rm -rf /etc/NetworkManager/system-connections/*
 sudo systemctl restart NetworkManager
 ```
