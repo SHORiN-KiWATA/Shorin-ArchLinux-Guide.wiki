@@ -6,8 +6,8 @@
 - [LinuxMint](https://linuxmint.com/download.php)
 - [CachyOS](https://cachyos.org/download/)
 
-
 ## 制作系统盘
+
 **⚠️警告：注意备份重要数据⚠️**
 
 - 方法一：ventoy
@@ -17,7 +17,6 @@
     ventoy制作的系统盘可以存放多个系统镜像，推荐。
 
     不知道怎么下载的话下载[图吧工具箱](https://www.tbtool.cn/)，在“其他工具”页面里有ventoy。
-
 
 - 方法二 ：压缩卷（没有u盘使用这个方法）
 
@@ -40,6 +39,7 @@
     ```powershell
     Reg add HKLM\SYSTEM\CurrentControlSet\Control\TimeZoneInformation /v RealTimeIsUniversal /t REG_DWORD /d 1
     ```
+
     <details close><summary>命令解释</summary>
 
     `Reg add` 添加一个注册表项目
@@ -60,9 +60,9 @@
 
 2. 关闭快速启动
 
-    搜索电源 --> 选择电源计划 --> 选择电源按钮的功能 → 更改当前不可用的设置 → 确认关闭了快速启动
+    搜索`电源` --> `选择电源计划` --> `选择电源按钮的功能` --> `更改当前不可用的设置` --> 确认关闭了`快速启动`
 
-    **原因**：快速启动会锁定硬盘分区，导致Linux无法挂载Windows分区，甚至无法识别Wifi网卡。
+    快速启动会锁定硬盘分区，导致Linux无法挂载Windows分区，甚至无法识别Wifi网卡。
 
 3. 关闭Bitlocker
 
@@ -70,22 +70,38 @@
 
 ## BiOS设置
 
-重启电脑进入BIOS。不同的机器进bios方法不同，现代电脑通常是esc、f2、delete。
+重启电脑进入BIOS。不同的机器进bios方法不同，现代电脑通常是esc、f2、f7、delete，如果不行的查找一下自己主板进bios的方法
 
 1. 关闭安全启动（security boot）
 
-    重启电脑进入BIOS关闭安全启动（security boot）。不同的机器进bios方法不同，现代电脑通常是esc、f2、delete，如果不行的查找一下自己主板进bios的方法。
+    重启电脑进入BIOS关闭安全启动。
 
 2. 关闭TPM
 
-    开启TPM可能会在linux下出现异常。
-.
-3. 选择启动项
+    开启TPM可能会在Linux下出现异常。
 
-    启动项选择刚刚制作的系统盘。引导界面会显示你是bios还是uefi，然后系统载入内存。这个环境被称作live环境。
+3. 调整启动项顺序
+
+    启动项第一个设置成刚刚制作的系统盘。
+
+4. 保存并退出
+
+    通常是F10键
 
 ### BIOS和UEFI
 
-本文[安装Archlinux](安装ArchLinux)一节只包含UEFI固件下的安装，不涉及BIOS下的安装。如果你的设备不支持UEFI，在安装引导程序的部分会有不同。
+开启电脑，引导界面会显示你是BIOS还是UEFI，我们没有必要知道什么是UEFI什么是BIOS，如果感兴趣的话可以自行查阅资料。
 
-## 下一节：[Archlinux安装教程](安装ArchLinux)
+- 这是BIOS
+
+    ![](pictures/bios.png)
+
+- 这是UEFI
+
+    ![](pictures/uefi.png)
+
+选择第一项回车，系统会载入内存，此环境被称作live环境，我管它叫icu（不是）。
+
+本文[安装Arch Linux](安装ArchLinux)一节只包含UEFI固件下的安装，不涉及BIOS下的安装。如果你的设备不支持UEFI，在安装引导程序的部分会有不同，可以查阅[ArchWiki_Grub](https://wiki.archlinux.org/title/GRUB#GUID_Partition_Table_(GPT)_specific_instructions)。
+
+## 下一节：[Archl Linux安装教程](安装ArchLinux)
