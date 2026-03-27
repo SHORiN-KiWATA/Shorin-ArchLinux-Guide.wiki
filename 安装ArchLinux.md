@@ -80,8 +80,6 @@ setfont -d
 
 ### 确认是UEFI固件
 
-虽然通过引导界面可以区分，但是在特殊情况下可能不准确，建议
-
 ```
 cat /sys/firmware/efi/fw_platform_size
 ```
@@ -371,6 +369,8 @@ vim是以键盘操作为核心理念的文本编辑器，很陌生，但是绝�
 
 `esc` 回到普通模式；
 
+`u` 撤销；
+
 `/`左斜杠进入搜索模式，回车跳转到搜索到的第一个，`n`n键跳转到搜索到的下一个，`Shift+n`跳转到搜索到的上一个；
 
 `:w` 冒号小写w写入；
@@ -649,6 +649,47 @@ zram将内存的一部分空间用作交换空间，如果你没有配置swap，
    grub-mkconfig -o /efi/grub/grub.cfg
    ```
 
+### 启用网络服务
+
+开启新系统的NetworkManager服务，注意大小写
+
+```
+systemctl enable NetworkManager 
+```
+
+`systemctl`调用systemd进行操作
+
+`enbale`代表从下一次开机开始自动启动
+
+- 可选：替换网络后端为`iwd`
+
+   NetworkManager的无线网默认后端是`wpa_supplicant`，可以更换为更现代的`iwd`。注意：部分设备更换`iwd`后端可能无法正常联网。
+
+   1. 安装`iwd`
+
+      ```
+      pacman -S iwd impala
+      ```
+
+      `impala`是`iwd`的tui
+
+   2. 编辑配置文件
+
+      ```
+      # 创建配置文件目录，-p代表如果已经存在就跳过
+      mkdir -p /etc/NetworkManager/conf.d
+
+      # 新建配置文件并用vim进行编辑
+      vim /etc/NetworkManager/conf.d/iwd.conf
+      ```
+
+      写入：
+
+      ```
+      [device]
+      wifi.backend=iwd
+      ```
+
 ### 退出chroot
 
 ```
@@ -681,71 +722,24 @@ reboot
 
 ### 连接网络
 
-1. 开启networkmanager服务，注意大小写
-
-   ```
-   systemctl enable --now NetworkManager 
-   ```
-
-   `systemctl`调用systemd进行操作
-
-   `enbale`代表开机自启
-   `--now`代表现在启动
-
-2. 连接wifi
+1. 连接wifi
 
    ```
    nmtui
    ```
 
-   nmtui是networkmanager提供的TUI（终端用户交互程序）
+   `nmtui`是networkmanager提供的TUI（终端用户交互程序）。如果你使用的是`iwd`后端还可以用`impala`连接wifi。
 
    - 选择activate a connection
    - 选择自己的wifi进行连接
    - esc退出
    - Ctrl+L或者`clear`清屏
 
-   PS：`iwd`还有一个专门链接wifi的tui叫作`impala`，推荐使用。
-
-3. 验证是否有网
+2. 验证是否有网
 
    ```
    ip a
    ping bilibili.com
-   ```
-
-4. 可选：替换网络后端为`iwd`
-
-   注意：部分设备更换iwd后端可能无法正常联网。
-
-   ```bash
-   # 安装iwd
-   pacman -S iwd
-   # 创建配置文件目录
-   mkdir -p /etc/NetworkManager/conf.d
-   # 编辑配置文件设置后端使用iwd
-   vim /etc/NetworkManager/conf.d/iwd.conf
-   ```
-
-   写入：
-
-   ```
-   [device]
-   wifi.backend=iwd
-   ```
-
-   如果你用NM连接过wifi的话删除NM记忆的wifi
-
-   ```
-   rm -rf /etc/NetworkManager/system-connections/*
-   ```
-
-   `*`是通配符，代表目录下的所有内容
-
-   重启NetworkManager的服务
-
-   ```
-   systemctl restart NetworkManager
    ```
 
 ### 放松一下吧

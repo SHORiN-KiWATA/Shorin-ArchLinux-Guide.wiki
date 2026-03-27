@@ -6,7 +6,6 @@
 - [分数缩放与VRR](安装GNOME#可变刷新率和分数缩放)
 - [修改默认终端](安装GNOME#修改gnome默认终端)
 - [生成Home目录](安装GNOME#生成home下目录如果没有的话)
-- [配置休眠到硬盘](安装GNOME#休眠到硬盘)
 
 ---
 
@@ -17,12 +16,10 @@
 1. 安装
 
    ```
-   pacman -S gnome-desktop gdm ghostty gnome-control-center bazaar flatpak file-roller nautilus-python firefox 
+   pacman -S gnome-shell gdm ghostty gnome-control-center bazaar flatpak file-roller nautilus-python firefox 
    ```
 
-   jack选择pipewire-jack，因为pipewire是新技术，piperwire-jack兼容jack
-
-   `gnome-desktop `最小化安装gnome；
+   `gnome-shell`最小化安装gnome；
 
    `gdm` 是显示管理器(gnome display manager)；
 
@@ -104,6 +101,8 @@ gsettings get org.gnome.desktop.default-applications.terminal exec-arg
 ### 生成home下目录（如果没有的话）
 
 ```
+sudo pacman -S --needed xdg-user-dirs
+
 LANG=en_US.UTF-8 xdg-user-dirs-update --force
 ```
 
@@ -111,6 +110,6 @@ LANG=en_US.UTF-8 xdg-user-dirs-update --force
 
 打开Settings，System --> Region & Language
 
-### 接下来你自己根据需求决定安装什么软件，进行什么配置。当然，你也可以选择参考我的。
+### 接下来你自己根据需求决定安装什么软件，进行什么配置。当然，你也可以选择参考我的
 
 ## 下一节：[软件安装相关](软件安装相关)

@@ -68,6 +68,10 @@
 
     系统设置里搜索到后关闭。Bitlocker加密会阻碍Linux访问硬盘，调整分区大小时可能导致数据丢失。
 
+4. 预留硬盘空间
+
+    右键windowslogo打开磁盘管理。右键你要使用的硬盘分区，通过压缩卷腾出给Linux空间。
+
 ## BiOS设置
 
 重启电脑进入BIOS。不同的机器进bios方法不同，现代电脑通常是esc、f2、f7、delete，如果不行的查找一下自己主板进bios的方法
@@ -87,21 +91,5 @@
 4. 保存并退出
 
     通常是F10键
-
-### BIOS和UEFI
-
-开启电脑，引导界面会显示你是BIOS还是UEFI，我们没有必要知道什么是UEFI什么是BIOS，如果感兴趣的话可以自行查阅资料。
-
-- 这是BIOS
-
-    ![](pictures/bios.png)
-
-- 这是UEFI
-
-    ![](pictures/uefi.png)
-
-选择第一项回车，系统会载入内存，此环境被称作live环境，我管它叫icu（不是）。
-
-本文[安装Arch Linux](安装ArchLinux)一节只包含UEFI固件下的安装，不涉及BIOS下的安装。如果你的设备不支持UEFI，在安装引导程序的部分会有不同，可以查阅[ArchWiki_Grub](https://wiki.archlinux.org/title/GRUB#GUID_Partition_Table_(GPT)_specific_instructions)。
 
 ## 下一节：[Archl Linux安装教程](安装ArchLinux)

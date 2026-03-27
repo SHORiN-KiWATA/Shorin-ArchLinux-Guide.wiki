@@ -109,6 +109,8 @@ sudo pacman -S fish
 
 3. 可选：修改默认终端
 
+    如果你使用的是别的终端的话可以编辑配置文件修改按键打开的终端。
+
     super+shift+E退出niri
 
     ```shell

@@ -1,10 +1,10 @@
 
-[KED-Archwiki](https://wiki.archlinux.org/title/KDE)
+[KDE-Archwiki](https://wiki.archlinux.org/title/KDE)
 
 1. 安装
 
    ```
-   pacman -S plasma-meta konsole dolphin flatpak-kcm kate firefox qt6-multimedia-ffmpeg 
+   sudo pacman -S plasma-meta konsole dolphin flatpak-kcm kate firefox qt6-multimedia-ffmpeg 
    ```
 
    `plasma-meta` 其实`plasma-desktop`这个包可以像`gnome-desktop`那样进行最小化安装，但是kde自带的东西都很实用，装meta就可以了
@@ -24,7 +24,7 @@
 2. 开启显示管理器
 
    ```
-   systemctl start plasmalogin
+   sudo systemctl start plasmalogin
    ```
 
    自6.5版本开始，plasma同时提供`sddm`和`plasmalogin`，推荐使用`plasmalogin`。

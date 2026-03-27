@@ -24,6 +24,8 @@ LinuxMint是最适合新手的发行版。本文是安装LinuxMint之后必要�
 
 3. 注销重新登录
 
+默认的切换快捷键是`ctrl+空格`
+
 ## 软件安装
 
 有几种方法
@@ -36,21 +38,28 @@ LinuxMint是最适合新手的发行版。本文是安装LinuxMint之后必要�
 
 3. 网上下载deb包双击安装
 
+    deb包就有点类似windows里的.exe或.msi安装包。
+
 4. 网上下载appimage包
 
-    下载之后需要右键设置`以可执行程序启动`。
+    下载之后需要右键设置`以可执行程序启动`。appimage可以类比为绿色免安装版。
 
 5. 命令行安装
 
     - 搜索
 
         `sudo apt search 关键词`
-        
+
     - 安装
-    
+
         `sudo apt install 包名`
-        
+
     - 卸载
-    
+
         `sudo apt remove 包名`
 
+`sudo`命令以管理员权限运行命令，需要输入密码，输入密码的过程不显示。
+
+`apt`是debian系发行版的包管理器。
+
+后面的`search` `install` `remove`都是`apt`的选项，更多选项可以通过`apt -h`查看，看不懂英文可以ai翻译。

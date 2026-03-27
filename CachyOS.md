@@ -3,7 +3,6 @@ CachyOS是当下最火热的性能特化的arch衍生发行版，本文介绍安
 
 CachyOS分为掌机版（Handheld Edition）和桌面版（Desktop Edition），本文基于桌面版。
 
-
 ## 安装CachyOS
 
 进入live环境之后打开Cachos hello窗口，点击launche installer开启安装程序。
@@ -109,10 +108,13 @@ CachyOS分为掌机版（Handheld Edition）和桌面版（Desktop Edition），
     ```
     kate /etc/default/grub
     ```
+
     删除倒数第三行开头代表注释的井号：
+
     ```
     GRUB_DISABLE_OS_PROBER=false
     ```
+
     按下`Ctrl+S`保存，输入密码。
 
 2. 生成grub.cfg
@@ -143,9 +145,11 @@ CachyOS分为掌机版（Handheld Edition）和桌面版（Desktop Edition），
     在`输入和输出-->键盘-->虚拟键盘`里激活`Fcitx5 Wayland启动器`，右下角应用，此时应该就可以使用输入法了，默认切换快捷键是`Ctrl+空格`
 
     再编辑环境变量让xwayland应用也能使用输入法：
+
     ```
     kate /etc/environment
     ```
+
     ```
     XMODIFIERS=@im=fcitx
     ```
@@ -155,10 +159,11 @@ CachyOS分为掌机版（Handheld Edition）和桌面版（Desktop Edition），
     LC_CTYPE是系统本地化相关的环境变量，为中文时会导致输入法出现漏字问题。
 
     ```
-    vim ~/.config/plasma-localerc
+    kate ~/.config/plasma-localerc
 
     # ~/.config/plasma-localerc 这个文件是plasma语言设置相关的文件
     ```
+
     在`[Formats]`里面添加一行：
 
     ```
