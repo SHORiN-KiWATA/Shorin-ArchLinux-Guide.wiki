@@ -19,23 +19,23 @@
    pacman -S gnome-shell gdm ghostty gnome-control-center bazaar flatpak file-roller nautilus-python firefox 
    ```
 
-   `gnome-shell`最小化安装gnome；
+   >`gnome-shell`最小化安装gnome；
 
-   `gdm` 是显示管理器(gnome display manager)；
+   >`gdm` 是显示管理器(gnome display manager)；
 
-   `ghostty` 是一个可高度自定义，主打无缝融入任何环境的终端模拟器（terminal emulator）。当然，如果你需要可以自行更换；
+   >`ghostty` 是一个可高度自定义，主打无缝融入任何环境的终端模拟器（terminal emulator）。当然，如果你需要可以自行更换；
 
-   `gnome-control-center` 是设置中心；
+   >`gnome-control-center` 是设置中心；
 
-   `bazaar` 是软件商城；
+   >`bazaar` 是软件商城；
 
-   `nautilus-python`开启ghostty在文档管理器右键从此处打开终端的功能，对于其他终端，还需要`nautilus-open-any-terminal`；
+   >`nautilus-python`开启ghostty在文档管理器右键从此处打开终端的功能，对于其他终端，还需要`nautilus-open-any-terminal`；
 
-   `flatpak` 是flatpak软件，这是一种全发行版通用的软件打包形式，软件沙盒运行；
+   >`flatpak` 是flatpak软件，这是一种全发行版通用的软件打包形式，软件沙盒运行；
 
-   `file-roller`是和gnome的文档管理器集成的压缩解压缩工具；
+   >`file-roller`是和gnome的文档管理器集成的压缩解压缩工具；
 
-   `firefox`是linux上最好用的浏览器。
+   >`firefox`是linux上最好用的浏览器。
 
 2. 临时开启gdm
 

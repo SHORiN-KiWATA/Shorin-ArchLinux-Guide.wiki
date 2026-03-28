@@ -17,25 +17,7 @@
 - [锁屏](#锁屏)
 - [剪贴板](#剪贴板)
 - [截图](#截图)
-- [flatpak](#flatpak)
----- [可选：更换shell为fish](#可选更换shell为fish)
-- [安装hyprland](#安装hyprland)
-- [修改系统语言](#修改系统语言)
-- [显示器设置](#显示器设置)
-- [禁用鼠标加速](#禁用鼠标加速)
-- [触摸板自然滚动](#触摸板自然滚动)
-- [xwayland缩放问题](#xwayland缩放问题)
-- [安装必要软件](#安装必要软件)
-- [GUI文档管理器](#gui文档管理器)
-  - [右键从此处打开终端](#右键从此处打开终端)
-  - [更改默认终端为kitty](#更改默认终端为kitty)
-  - [生成home目录下的目录](#生成home目录下的目录)
-- [桌面套件](#桌面套件)
-  - [程序启动器](#程序启动器)
-- [蓝牙](#蓝牙)
-- [锁屏](#锁屏)
-- [剪贴板](#剪贴板)
-- [截图](#截图)
+- [中文输入法](#中文输入法)
 - [flatpak](#flatpak)
 - [下一节：软件安装相关](#下一节软件安装相关)
 
@@ -65,11 +47,11 @@ sudo pacman -S fish
 ```
 sudo pacman -S hyprland kitty firefox
 ```
-`hyprland`本体
+>`hyprland`本体
 
-`kitty`是hyprland默认的终端仿真器，如果你已经安装了别的桌面环境可以不装`kitty`。
+>`kitty`是hyprland默认的终端仿真器，如果你已经安装了别的桌面环境可以不装`kitty`。
 
-`firefox`是linux最好用的浏览器
+>`firefox`是linux最好用的浏览器
 
 - 基础使用方法
 
@@ -102,6 +84,7 @@ sudo pacman -S hyprland kitty firefox
    ```
    
    美化kitty的部分在这里：[kitty美化](终端美化#Kitty美化)
+
 ## 修改系统语言
 
 利用配置文件提供的环境变量功能设置LANG系统语言。设置时一定要让LC_CTYPE为英文，否则中文输入法会出现异常。
@@ -239,21 +222,21 @@ sudo pacman -S xdg-desktop-portal-gtk thunar tumbler ffmpegthumbnailer poppler-g
 
 出选项的话选`pipewire-jack`
 
-`tumbler`提供图片预览功能
+>`tumbler`提供图片预览功能
 
-`ffmpegthumbnailer`视频预览
+>`ffmpegthumbnailer`视频预览
 
-`poppler-glib`pdf预览
+>`poppler-glib`pdf预览
 
-`gvfs-smb` 检查可挂载的外部设备，访问smb分享等功能
+>`gvfs-smb` 检查可挂载的外部设备，访问smb分享等功能
 
- `file-roller` 提供压缩解压缩功能
+>`file-roller` 提供压缩解压缩功能
 
- `thunar-archive-plugin`在thunar的右键菜单添加压缩解压缩选项
+>`thunar-archive-plugin`在thunar的右键菜单添加压缩解压缩选项
 
- `gnome-keyring`提供密码保存功能。第一次保存密码会让你设置keyring的密码，可以空着。
+>`gnome-keyring`提供密码保存功能。第一次保存密码会让你设置keyring的密码，可以空着。
 
-其他thunar的额外功能可以看[archwiki的thunar页面](https://wiki.archlinux.org/title/Thunar)
+更多thunar的额外功能可以看[archwiki的thunar页面](https://wiki.archlinux.org/title/Thunar)
 
 - 设置快捷键
 
@@ -292,9 +275,9 @@ sudo pacman -S xdg-user-dirs
 LANGUAGE=en_US.UTF-8 xdg-user-dirs-update --force
 ```
 
-`LANG=en_US.UTF-8`会生成英文的目录，方便终端中使用。
+>`LANG=en_US.UTF-8`会生成英文的目录，方便终端中使用。
 
-`--force`如果你已经有了中文的目录，这个选项会强制覆盖。
+>`--force`如果你已经有了中文的目录，这个选项会强制覆盖。
 
 ## 桌面套件
 

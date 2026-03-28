@@ -7,19 +7,19 @@
    sudo pacman -S plasma-meta konsole dolphin flatpak-kcm kate firefox qt6-multimedia-ffmpeg 
    ```
 
-   `plasma-meta` 其实`plasma-desktop`这个包可以像`gnome-desktop`那样进行最小化安装，但是kde自带的东西都很实用，装meta就可以了
+   >`plasma-meta` 但是kde自带的东西都很实用，装meta包就可以了
 
-   `konsole` 是kde标配终端仿真器
+   >`konsole` 是kde标配终端仿真器
 
-   `dolphin` 是kde标配文档管理器
+   >`dolphin` 是kde标配文档管理器
 
-   `flatpak-kcm` 通过系统设置管理flatpak应用的权限
+   >`flatpak-kcm` 通过系统设置管理flatpak应用的权限
 
-   `kate` 是标配文本编辑器
+   >`kate` 是标配文本编辑器
 
-   `firefox`是linux上最好用的浏览器
+   >`firefox`是linux上最好用的浏览器
 
-   `qt6-multimedia-ffmpeg`多媒体相关依赖
+   >`qt6-multimedia-ffmpeg`多媒体相关依赖
 
 2. 开启显示管理器
 

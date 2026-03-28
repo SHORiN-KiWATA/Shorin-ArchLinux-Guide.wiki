@@ -91,17 +91,17 @@ sudo pacman -S fish
 
     出现选项选择`pipewire-jack`
 
-    `niri`本体
+    >`niri`本体
 
-    `xwayland-satellite`提供xwayland功能
+    >`xwayland-satellite`提供xwayland功能
 
-    `xdg-desktop-portal-gnome`是niri推荐使用的桌面门户，提供文件选择、屏幕分享等功能
+    >`xdg-desktop-portal-gnome`是niri推荐使用的桌面门户，提供文件选择、屏幕分享等功能
 
-    `fuzzel`是niri默认的程序启动器
+    >`fuzzel`是niri默认的程序启动器
 
-    `alacritty`是niri默认的终端仿真器
+    >`alacritty`是niri默认的终端仿真器
 
-    `firefox`是linux上好用的浏览器
+    >`firefox`是linux上好用的浏览器
 
 2. 第一次运行（此时会生成配置文件）
 
@@ -127,7 +127,7 @@ sudo pacman -S fish
     Mod+T hotkey-overlay-title="Open a Terminal: alacritty" { spawn "alacritty"; }
     ```
 
-    `hotkey-overlay-title="Open a Terminal: alacritty"`设置`super+shift+/`打开的界面里的显示内容。改成`=null`可以隐藏。
+    >`hotkey-overlay-title="Open a Terminal: alacritty"`设置`super+shift+/`打开的界面里的显示内容。改成`=null`可以隐藏。
 
     把`spawn "alacritty"`改成`spawn "kitty" "-e" "fish"`
 
@@ -270,9 +270,9 @@ mouse {
     sudo pacman -S libnotify mako polkit-gnome 
     ```
 
-    `mako`精简好用的通知服务
+    >`mako`精简好用的通知服务
 
-    `polkit-gnome`需要管理员权限的软件会通过polkit询问权限，没有polkit的话就无法启动，例如`btrfs-assistant`。
+    >`polkit-gnome`需要管理员权限的软件会通过polkit询问权限，没有polkit的话就无法启动，例如`btrfs-assistant`。
 
 2. 设置重要程序随着niri启动
 
@@ -300,7 +300,9 @@ mouse {
     mako & disown 
     ```
 
-    `&`代表在终端后台运行，这样就可以运行其他命令了。`disown`命令从终端解绑程序
+    >`&`代表在终端后台运行。
+    
+    >`disown`命令从终端解绑程序。
 
 - 编辑mako的配置文件设置通知的显示时长
 
@@ -387,25 +389,25 @@ environment {
 sudo pacman -S ffmpegthumbnailer gvfs-smb nautilus-open-any-terminal file-roller gnome-keyring gst-plugins-base gst-plugins-good gst-libav
 ```
 
-`ffmpegthumbnailer`视频预览
+>`ffmpegthumbnailer`视频预览
 
-`gvfs-smb` 检查可挂载的外部设备，访问smb分享等功能
+>`gvfs-smb` 检查可挂载的外部设备，访问smb分享等功能
 
-`nautilus-open-any-terminal` 右键从此处打开终端
+>`nautilus-open-any-terminal` 右键从此处打开终端
 
-`file-roller` 提供压缩解压缩功能
+>`file-roller` 提供压缩解压缩功能
 
-`gnome-keyring`提供密码保存功能。第一次保存密码会让你设置keyring的密码，可以空着。
+>`gnome-keyring`提供密码保存功能。第一次保存密码会让你设置keyring的密码，可以空着。
 
-`gst-plugins-base gst-plugins-good gst-libav`这些让你可以预览视频信息
+>`gst-plugins-base gst-plugins-good gst-libav`这些让你可以预览视频信息
 
 可选：
 
-`nautilus-image-converter`右键方便调整图片大小或者旋转
+>`nautilus-image-converter`右键方便调整图片大小或者旋转
 
-`libheif webp-pixbuf-loader libopenraw gst-plugins-bad gst-plugins-ugly`提供更多视频、图片格式支持
+>`libheif webp-pixbuf-loader libopenraw gst-plugins-bad gst-plugins-ugly`提供更多视频、图片格式支持
 
-`gnome-font-viewer`字体缩略图
+>`gnome-font-viewer`字体缩略图
 
 - 更改默认终端为kitty
 
