@@ -98,11 +98,11 @@
 
     服务端的霸主，但是对于桌面端来说，它的软件包实在老旧。除非你要绝对的稳定性，否则不推荐使用。
 
-  - [Debian sid](https://wiki.debian.org/DebianUnstable)
+  - [Debian Sid](https://wiki.debian.org/DebianUnstable)
 
     > 面向开发者的测试分支
 
-    有些人会推荐通过sid兼顾新软件包和deb生态，但[官方文档](https://wiki.debian.org/DebianUnstable)明确指出sid不是滚动发行版本，也不保证拥有发行版的质量。
+    有些人会推荐通过Sid兼顾新软件包和deb生态，但[官方文档](https://wiki.debian.org/DebianUnstable)明确指出sid不是滚动发行版本，也不保证拥有发行版的质量。
 
   - [Deepin](https://www.deepin.org/index/zh)
 
