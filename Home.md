@@ -90,7 +90,7 @@
 
     > 拒绝中二病
 
-    面向网络安全的特殊发行版，其[官方文档](https://www.kali.org/docs/introduction/should-i-use-kali-linux/)明确指出不适合日用。同理，像[BlackArch](https://blackarch.org/)这样的渗透测试发行版也不适合日用。
+    面向网络安全的特殊发行版，其[官方文档](https://www.kali.org/docs/introduction/should-i-use-kali-linux/)明确指出不适合日用。同理，像[BlackArch](https://blackarch.org/)这样的发行版也不适合日用。
 
   - [Debian](https://www.debian.org/)
 
