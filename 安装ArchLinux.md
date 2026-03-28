@@ -84,9 +84,9 @@ setfont -d
 cat /sys/firmware/efi/fw_platform_size
 ```
 
-`cat`命令将文件内容打印在终端
+>`cat`命令将文件内容打印在终端
 
-`/sys/firmware/efi/fw_platform_size`这是一个文件的绝对路径
+>`/sys/firmware/efi/fw_platform_size`这是一个文件的绝对路径
 
 如果输出`64`，说明主板是64位x64 UEFI固件；如果输出`32`，说明是32位UEFI；如果提示`No such file or directory`没有文件或目录，说明是BIOS。本文只涉及x64 UEFI情况下安装，如果你不是的话安装引导的步骤会不一样，可以查阅[ArchWiki_Grub](https://wiki.archlinux.org/title/GRUB#GUID_Partition_Table_(GPT)_specific_instructions)。
 
