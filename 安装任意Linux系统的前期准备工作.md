@@ -42,19 +42,18 @@
 
     <details close><summary>命令解释</summary>
 
-    `Reg add` 添加一个注册表项目
+    >`Reg add` 添加一个注册表项目
 
-    `HKLM\SYSTEM\CurrentControlSet\Control\TimeZoneInformation`是路径
+    >`HKLM\SYSTEM\CurrentControlSet\Control\TimeZoneInformation`是路径
 
-    `/v RealTimeIsUniversal` /v指定项目名称
+    >`/v RealTimeIsUniversal` /v指定项目名称
 
-    `/t REG_DWORD` /t指定数据类型为REG_DWORD（32位无符号整数）
+    >`/t REG_DWORD` /t指定数据类型为REG_DWORD（32位无符号整数）
 
-    `/d 1` /d指定具体的值，1代表启用
-
-    </details>
+    >`/d 1` /d指定具体的值，1代表启用
 
     上面这条命令修改注册表，让Windows采用和Linux相同的策略，默认主板时间为UTC，根据系统设置的时区进行相应的加减后再显示。
+    </details>
 
     另一种方法是让Linux使用本地时间`timedatectl set-local-rtc 1`，我没试过，说不定会在日志、定时任务之类的地方出问题。由于我主要使用Linux，所以使用上面的方法。
 
