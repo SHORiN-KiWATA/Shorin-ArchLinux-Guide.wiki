@@ -99,7 +99,7 @@ cat /sys/firmware/efi/fw_platform_size
 确认网络连接使用：
 
 ```
-ip a #查看网络连接信息
+ip a #查看网络连接信息，如果出现了紫色的ip地址说明成功连接
 ping bilibili.com #确认网络正常
 ```
 
@@ -118,6 +118,12 @@ Ctrl+C可以中止正在运行的命令。
   2. 连接
 
      ```
+     device list #列出设备
+     
+     station wlan0 scan #扫描网络
+
+     station wlan0 get-networks #列出所有扫描的的wifi
+
      station wlan0 connect 【此处是你的wifi名字（不能是中文）】
      ```
 
@@ -125,16 +131,6 @@ Ctrl+C可以中止正在运行的命令。
 
      ```
      exit
-     ```
-
-  4. 其他命令
-
-     ```
-     device list #列出设备
-     station wlan0 scan #扫描网络
-     station wlan0 get-networks #列出所有扫描的的wifi
-     station wlan0 show #查看连接状态
-     station wlan0 disconnect #断开连接
      ```
 
 ### 确认开启了NTP（网络时间协议）
@@ -166,6 +162,12 @@ reflector -p https -a 12 -c cn --v --sort rate --save /etc/pacman.d/mirrorlist
 # --save /etc/pacman.d/mirrorlist 将结果保存到/etc/pacman.d/mirrorlist
 ```
 
+然后同步软件列表数据
+
+```
+pacman -Sy
+```
+
 ### 可选：探索Linux文件
 
 我们从u盘加载的其实也是一个archlinux系统，称为live环境。如果你有兴趣，可以安装一个终端管理器查看当前Live环境的目录。（btw，我把live环境称作icu）
@@ -174,7 +176,7 @@ reflector -p https -a 12 -c cn --v --sort rate --save /etc/pacman.d/mirrorlist
 pacman -S yazi
 ```
 
-[yazi](https://yazi-rs.github.io/)是好用的终端文档管理器，功能方便的同时内存占用也很低。如果`yazi`出现依赖问题安装失败可以使用[ranger](https://github.com/ranger/ranger)。
+[yazi](https://yazi-rs.github.io/)是好用的终端文档管理器，功能方便的同时内存占用也很低。如果`yazi`出现依赖问题安装失败可以试试同时安装`lua`和`yazi`，或者使用[ranger](https://github.com/ranger/ranger)。
 
 用`yazi`命令开启鸭子（ranger使用`ranger`命令开启）
 
@@ -418,9 +420,12 @@ swap大小参考：
 
 1. 创建swap文件
 
+   此处的`64g`应该是你实际需求的swap大小
+
    ```
    btrfs filesystem mkswapfile --size 64g --uuid clear /mnt/swap/swapfile
-   
+   ```
+
 2. 启动swap
 
    ```
@@ -722,7 +727,14 @@ reboot
 
 ### 连接网络
 
-1. 连接wifi
+1. 验证是否有网
+
+   ```
+   ip a
+   ping bilibili.com
+   ```
+
+2. 连接wifi
 
    ```
    nmtui
@@ -734,13 +746,6 @@ reboot
    - 选择自己的wifi进行连接
    - esc退出
    - Ctrl+L或者`clear`清屏
-
-2. 验证是否有网
-
-   ```
-   ip a
-   ping bilibili.com
-   ```
 
 ### 放松一下吧
 
@@ -766,6 +771,8 @@ cmatrix
 
 ```
 cmatrix | lolcat
+
+cmatrix -r
 ```
 
 `|`竖线叫作pipeline管道符，作用是把左边程序的输出结果输入到右边的程序里。
