@@ -171,6 +171,10 @@ oobe\bypassnro
 
 ## 显卡直通
 
+分为冷切换和[热切换](#热切换)两种。
+
+### 冷切换
+
 [PCI passthrough via OVMF - ArchWiki](https://wiki.archlinux.org/title/PCI_passthrough_via_OVMF)
 
 需要有两个显卡。
@@ -261,7 +265,7 @@ oobe\bypassnro
 
 10. 关闭虚拟机，虚拟机设置里显卡改成none
 
-### 取消显卡直通
+#### 取消显卡直通
 
 1. ```
    sudo vim /etc/modprobe.d/vfio.conf
@@ -278,6 +282,10 @@ oobe\bypassnro
 3. ```
    reboot
    ```
+
+### 热切换
+
+热切换属进阶内容，看：[ShorinWiki_热切换显卡直通](热切换显卡直通)
 
 ### LookingGlass
 
