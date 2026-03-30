@@ -447,6 +447,10 @@ memlbaloon的目的是提高内存的利用率，但是由于它会不停地“�
 
 可以大幅提高内存性能。用minecraft实测帧数提升了20%。注意，设置大页的那部分内存本机无法使用。
 
+内存大页默认是2MB，如果你内存够大的话可以试试1GB大页
+
+#### 2MB
+
 1. 计算大页大小
 
    内存（GB）* 1024 / 2 = 需要的大小
@@ -457,7 +461,7 @@ memlbaloon的目的是提高内存的利用率，但是由于它会不停地“�
 
 2. 编辑虚拟机xml
 
-   在virt-manager的g首选项里开启xml编辑，找到```<memoryBacking>```并添加```<hugepages/>```
+   在virt-manager的g首选项里开启xml编辑，找到`<memoryBacking>`并添加`<hugepages/>`
 
    ```
      <memoryBacking>
@@ -484,15 +488,56 @@ memlbaloon的目的是提高内存的利用率，但是由于它会不停地“�
    ```
    grep HugePages /proc/meminfo
 
-#### 取消大页
+- 取消大页
 
-```
-sudo rm /etc/sysctl.d/40-hugepage.conf
-```
+   ```
+   sudo rm /etc/sysctl.d/40-hugepage.conf
+   ```
 
-```
-reboot
-```
+   ```
+   reboot
+   ```
+
+#### 1GB
+
+1. 编辑启动参数
+
+   ```
+   sudo vim /etc/default/grub
+   ```
+   在内核参数（就是`loglevel=5`的地方）写：
+
+   ```
+   default_hugepagesz=1G hugepagesz=1G hugepages=16
+   ```
+   此处的16是你实际要使用的大页数量
+
+   编辑`/etc/default/grub`后记得更新`grub.cfg`
+
+   ```
+   sudo grub-mkconfig -o /boot/grub/grub.cfg
+   ```
+2. 编辑虚拟机xml
+
+   ```
+   <memoryBacking>
+      <hugepages>
+         <page size='1048576' unit='KiB'/>
+      </hugepages>
+   </memoryBacking>
+   ```
+
+这样就可以了。
+
+- 查看大页使用情况：
+
+   ```
+   # 查看成功分配到了多少个 1GB 大页
+   cat /sys/kernel/mm/hugepages/hugepages-1048576kB/nr_hugepages
+
+   # 查看有多少个正在被虚拟机使用
+   cat /sys/kernel/mm/hugepages/hugepages-1048576kB/resv_hugepages
+   ```
 
 ### cpupin
 
