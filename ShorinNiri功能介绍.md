@@ -1,7 +1,9 @@
 - [快捷键](#快捷键)
 - [壁纸和模糊](#壁纸和模糊)
 - [输入法](#输入法)
+- [剪贴板](#剪贴板)
 - [任务栏](#任务栏)
+  - [任务栏模块功能介绍（从左到右）](#任务栏模块功能介绍从左到右)
 - [锁屏](#锁屏)
 - [截图和录屏](#截图和录屏)
 - [Alt+Tab跳转窗口](#alttab跳转窗口)
@@ -22,14 +24,14 @@
 
 最常用的：
 
-|       快捷键        |      功能      |
-| :-----------------: | :------------: |
-|       super+Z       |   软件启动器   |
-|       super+Q       |    关闭窗口    |
-|       super+T       |      终端      |
-|      super+G/O      |  overview概览  |
-|      super+H/L      | 向左右切换聚焦 |
-|      super+u/i      |   切换工作区   |
+|  快捷键   |      功能      |
+| :-------: | :------------: |
+|  super+Z  |   软件启动器   |
+|  super+Q  |    关闭窗口    |
+|  super+T  |      终端      |
+| super+G/O |  overview概览  |
+| super+H/L | 向左右切换聚焦 |
+| super+u/i |   切换工作区   |
 
 快捷键看着多，但是都有迹可循。桌面快捷键大部分以`Mod键`，也就是`win键`开头，配合三套上下左右。
 
@@ -339,6 +341,17 @@ shell使用`fish`，配置文件在`~/.config/fish/`，其下的`config.fish`文
 
 大部分常用命令由`shorin-contrib-git`AUR包提供，运行`shorin`命令可以看到所有可用的命令和简介，我在安装时已经用`shorin link`命令将他们链接到了`~/.local/bin`下，使用时可以不加`shorin`作为父命令。
 
+
+- `shorinniri`
+  
+  `init`初始化
+  
+  `remove`移除shorin niri
+
+  `update` 更新
+
+  `protect <文件路径>` 更新时保护文件
+
 - `quicksave`
 
   快速存档（`Mod+F5`）。可以通过`-d`选项指定快照的描述。`-h`查看更多用法。
@@ -392,7 +405,3 @@ shell使用`fish`，配置文件在`~/.config/fish/`，其下的`config.fish`文
   可以更换grub主题。只要主题文件存放在`/usr/share/grub/themes`里，就可以检测到。
 
   使用旧脚本安装的用户可以`crul -L shorin.xyz/change-grub-theme | sudo bash`安装这个脚本。
-
-- `shorin-update`
-
-  更新Shorin Niri的配置文件。如果出现冲突需要用git处理。我推荐使用vscode处理冲突。
