@@ -60,7 +60,9 @@
 - [安装KDE Plasma](安装KDE)
 - [安装Hyprland](安装Hyprland)
 - [安装Niri](安装Niri)
+- [安装Labwc](安装Labwc)
 - [安装MangoWC](安装mangowc)
+
 
 ## [中文输入法](中文输入法)
 
