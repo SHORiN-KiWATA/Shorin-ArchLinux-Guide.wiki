@@ -379,7 +379,7 @@ looking glass通过共享内存实现屏幕分享，专为显卡直通虚拟机�
         请确保已经安装了你是用的内核的头文件。
    
         ```
-        sudo pacman -S --needed linux-headers looking-glass-module-dkms-git 
+        yay -S --needed linux-headers looking-glass-module-dkms-git
         ```
    
      2. 加载模块并配置权限
