@@ -356,6 +356,8 @@ looking glass通过共享内存实现屏幕分享，专为显卡直通虚拟机�
    
    ![](pictures/lookingglass.png)
    
+   计算结果以2的n次幂向上取整。
+   
    不想算的话有个简单的口诀：
    
    - 1080p非高刷32MB
