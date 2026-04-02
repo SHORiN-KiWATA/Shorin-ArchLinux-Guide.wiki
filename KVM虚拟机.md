@@ -353,10 +353,8 @@ looking glass通过共享内存实现屏幕分享，专为显卡直通虚拟机�
    ```
 
 2. 计算需要的内存大小
-   $$
-   \frac{\text{分辨率宽} \times \text{分辨率高} \times 4 \times 2}{1024 \times 1024}
-   $$
-   将计算出来的结果以2的n次幂向上取整。
+   
+   ![](pictures/lookingglass.png)
    
    不想算的话有个简单的口诀：
    
