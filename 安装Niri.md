@@ -626,8 +626,10 @@ niri配置文件默认设置了一个Mod+Alt+L锁屏的快捷键，可以搜索s
         timeout 300  'swaylock -f' \
         timeout 600  'niri msg action power-off-monitors' \
         resume       'niri msg action power-on-monitors' \
-        timeout 1200 'systemctl suspend'
+        timeout 1200 'systemctl suspend' \
     ```
+    > 因兼容性问题，此处会报错`Failed to parse get BlockInhibited property: Invalid argument`。属于正常情况，不影响脚本功能。
+
 
     添加可执行权限
 

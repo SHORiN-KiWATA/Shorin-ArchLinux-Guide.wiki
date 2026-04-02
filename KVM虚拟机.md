@@ -165,6 +165,7 @@ oobe\bypassnro
       ```
    3. 设置smb密码
 
+      `shorin`替换为你的用户名
       ```
       sudo smbpasswd -a shorin
       ```
