@@ -388,6 +388,8 @@ looking glass通过共享内存实现屏幕分享，专为显卡直通虚拟机�
         sudo vim /etc/modprobe.d/kvmfr.conf
         ```
    
+        > 把此处的`128`改成你实际需要的大小
+   
         ```
         options kvmfr static_size_mb=128
         ```
@@ -415,22 +417,13 @@ looking glass通过共享内存实现屏幕分享，专为显卡直通虚拟机�
    
         > 记得把`shorin`改成你的用户名
    
-        配置AppArmor和cgroups运行加载kvmfr
-   
-        ```
-        sudo vim /etc/apparmor.d/local/abstractions/libvirt-qemu
-        ```
-   
-        ```
-        # Looking Glass
-        /dev/kvmfr0 rw,
-        ```
+        然后编辑qemu的cgroup设备权限：
    
         ```
         sudo vim /etc/libvirt/qemu.conf
         ```
-   
-        搜索`cgroup_device_acl`，取消注释后加上`/dev/kvmfr0`
+
+        搜索`cgroup_device_acl`，取消注释后加上`/dev/kvmfr0`，注意逗号。
    
         ```
         cgroup_device_acl =[
@@ -442,13 +435,28 @@ looking glass通过共享内存实现屏幕分享，专为显卡直通虚拟机�
         ]
         ```
    
+        - 可选：配置AppArmor权限
+   
+            如果你使用了AppArmor的话
+            
+            ```
+            sudo vim /etc/apparmor.d/local/abstractions/libvirt-qemu
+            ```
+            
+            ```
+            # Looking Glass
+            /dev/kvmfr0 rw,
+            ```
+            
+            
+   
      3. 重启电脑
    
         重启后`sudo dmesg | grep kvmfr`应该能看到`kvmfr: creating 1 static devices`。
    
         用`ls -l /dev/kvmfr0`应该可以看到文件权限是`shorin kvm`
    
-   - 方法二：shmem标准内存共享
+   - 方法二：shmem标准内存共享（配置了kvmfr的跳过这一节）
    
      > 参考：[IVSHMEM with standard shared memory](https://looking-glass.io/docs/B7/ivshmem_shm/)
    
@@ -490,7 +498,7 @@ looking glass通过共享内存实现屏幕分享，专为显卡直通虚拟机�
 
    1. 添加设备
 
-       - kvmfr
+       - 如果使用kvmfr的话
 
          xml最顶部应该有一行`<domain type='kvm'>`加上namespace
 
@@ -511,7 +519,7 @@ looking glass通过共享内存实现屏幕分享，专为显卡直通虚拟机�
 
          > 把`'size':134217728`的数值改成你实际的数值，计算方法是：`你之前计算出来的内存（MB）*1024*1024`。
 
-       - shmem
+       - 如果使用shmem的话
 
          找到xml底部的  ```</devices>```，在  ```</devices>```的上面一行添加，size记得该成自己需要的，就是这种感觉：
 
@@ -527,19 +535,19 @@ looking glass通过共享内存实现屏幕分享，专为显卡直通虚拟机�
        
    2. 设置spice协议
    
-       确认有spice显示协议，显卡设置为none
+       确认有`spice显示协议`，`显卡`设置为`none`
    
       2. 键鼠传输
    
-         添加virtio键盘和virtio鼠标（要在xml里面更改bus=“ps2”为bus=“virtio”）
+         添加virtio键盘和virtio鼠标（要在xml里面更改`bus=“ps2”`为`bus=“virtio”`）
    
       3. 剪贴板同步
    
-         确认有spice信道设备，没有的话添加，设备类型为`spice`
+         确认有`信道(spice)`，没有的话添加，设备类型为`spice`
    
       4. 声音传输
    
-         确认有ich9声卡，点击概况，去到xml底部，在里面找到下面这段，确认`type`为`spice`
+         确认有`声卡ich9`，点击概况，去到xml底部，在里面找到下面这段，确认`type`为`spice`
    
          ```
          <audio id='1' type='spice'/>
