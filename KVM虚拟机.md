@@ -450,16 +450,18 @@ looking glass通过共享内存实现屏幕分享，专为显卡直通虚拟机�
    
    - 方法二：shmem标准内存共享
    
+     > 参考：[IVSHMEM with standard shared memory](https://looking-glass.io/docs/B7/ivshmem_shm/)
+   
      如果你一定要用virtiofs，可以通过shmem配置lookingglass
    
      1. 设置共享内存设备对应的文件的规则
-   
+     
          ```
          sudo vim /etc/tmpfiles.d/10-looking-glass.conf
          ```
    
      	写入（`shorin`改为自己的用户名）：
-   
+     
          ```
          f /dev/shm/looking-glass 0660 shorin kvm -
          ```
@@ -475,7 +477,7 @@ looking glass通过共享内存实现屏幕分享，专为显卡直通虚拟机�
          >`kvm` 设置所属组
    
          >`-`代表保留时间永久，不进行清理
-   
+     
      2. 无须重启，现在手动创建文件
      
         ```
