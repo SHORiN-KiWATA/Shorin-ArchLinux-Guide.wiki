@@ -811,7 +811,7 @@ Mod+Shift+S {spawn-sh "wl-paste | satty -f -";}
 
 ## 屏幕分享
 
-录屏推荐使用obs或者kooha。想要最好的录屏效果可以了解一下wf-recorder。
+录屏推荐使用obs或者kooha。想要最好的录屏效果可以了解一下`wf-recorder`或`wl-screenrec`，`wl-screenrec`性能更好。
 
 niri通过gnome的xdg桌面门户进行屏幕分享，我们已经安装了，此时应该已经可以用了。如果无法使用的话设置：
 
@@ -890,7 +890,7 @@ sudo pacman -S brightnessctl
 
 ## 壁纸切换
 
-使用awww和waypaper。
+使用`awww`和`waypaper`。
 
 1. 安装
 
@@ -900,7 +900,7 @@ sudo pacman -S brightnessctl
 
 2. 打开waypaper切换壁纸
 
-3. 设置awww-daemon自动启动
+3. 设置`awww-daemon`自动启动
 
     ```
     spawn-at-startup "awww-daemon"
@@ -1002,14 +1002,12 @@ sudo pacman -S brightnessctl
 1. 安装依赖
 
     ```
-    yay -S --needed cava grim slurp wf-recorder hyprpicker waybar-niri-taskbar-git ddcutil-service  
+    yay -S --needed cava grim slurp hyprpicker waybar-niri-taskbar-git ddcutil-service
     ```
 
     >`grim` 截图工具
 
     >`slurp`选取区域工具
-
-    >`wf-recorder`录屏工具
 
     >`hyprpicker`提取屏幕颜色
 
@@ -1017,7 +1015,6 @@ sudo pacman -S brightnessctl
 
     >`ddcutil-service`ddc调节外接屏幕亮度
 
-    >`bluebtui`蓝牙的tui
 
     - ddcutil安装和使用方法
 
@@ -1040,7 +1037,7 @@ sudo pacman -S brightnessctl
 
     重启waybar就可以啦
 
-    PS：如果有模块无法正常使用的话检查一下`.config/waybar/modules.jsonc`里的脚本路径对不对。
+    PS：如果有模块无法正常使用的话检查一下`.config/waybar/modules.jsonc`里的脚本路径对不对。还有部分依赖由`shorin-conrtib-git`提供，按需安装和调整吧。
 
 #### 根据壁纸自动更改颜色
 
@@ -1103,7 +1100,7 @@ sudo pacman -S brightnessctl
     ```
     window-rule {
         //圆角
-        geometry-corner-radius 100
+        geometry-corner-radius 8
         //剪掉圆角外的窗口内容
         clip-to-geometry true
         //透明度
@@ -1133,6 +1130,10 @@ sudo pacman -S brightnessctl
 
 6. 切换光标主题
 
+    强烈推荐breeze光标主题
+    ```
+    sudo pacman -S breeze-curosrs
+    ```
     在合适的位置写入：
 
     ```
@@ -1141,7 +1142,7 @@ sudo pacman -S brightnessctl
         xcursor-theme "breeze_cursors"
     
         //大小
-        xcursor-size 27
+        xcursor-size 30
     
         //闲置15s自动隐藏光标
         hide-after-inactive-ms 15000
@@ -1167,7 +1168,7 @@ sudo pacman -S brightnessctl
     niri msg layers
     ```
 
-    会找到awww-daemonoverview这个layer
+    会找到`awww-daemonoverview`这个layer
 
 3. niri配置文件里设置layer规则
 
@@ -1188,7 +1189,7 @@ sudo pacman -S brightnessctl
     awww img 你喜欢的壁纸.png -n overview
     ```
 
-然后你就可以发挥想象力了。比如利用`imagemagick`提供的`magick`命令自动把当前壁纸处理成模糊、暗色版本放进overview之类的。
+然后你就可以发挥想象力了。比如利用`imagemagick`提供的`magick`命令自动把当前壁纸处理成模糊暗色版本放进overview之类的。
 
 ## 可选：大写锁定显示
 
@@ -1212,7 +1213,7 @@ sudo pacman -S brightnessctl
 
 ## 可选：自动登录
 
-也可以完全不用显示管理器。这一节配置完的效果是进入tty1自动登录，然后自动打开niri会话。完全不用输密码，不用输命令。适合单用户单桌面会话的情况。
+这一节配置完的效果是进入tty1自动登录，然后自动打开niri会话。完全不用输密码，不用输命令。适合单用户单桌面会话的情况。
 
 [ArchWiki-getty](https://wiki.archlinux.org/title/Getty)
 
@@ -1298,8 +1299,6 @@ sudo pacman -S brightnessctl
     ```
 
     退出niri后用`niri --session`命令重启niri之后就是带blur版本的了。
-
-    （如果你用了我的一键安装脚本配置的niri，记得取消壁纸自动模糊相关的`spawn-at-startup`）
 
 5. 编辑niri配置文件
 
