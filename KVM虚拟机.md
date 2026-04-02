@@ -3,7 +3,7 @@
 - [嵌套虚拟化](KVM虚拟机#嵌套虚拟化)
 - [桥接网络](KVM虚拟机#配置桥接网络)
 - [win11虚拟机](KVM虚拟机#安装win11虚拟机)
-    - [文件共享](KVM虚拟机#和本机进行文件分享)
+    - [文件共享](KVM虚拟机#文件分享)
 - [远程桌面](KVM虚拟机#远程桌面)
     - [Parsec](KVM虚拟机#parsec)
     - [SunshineMoonlight](KVM虚拟机#sunshinemoonlight)
@@ -121,16 +121,67 @@ modprobe kvm_amd nested=1
 oobe\bypassnro
 ```
 
-### 和本机进行文件分享
+### 文件分享
 
-[如何在 Linux 主机和 KVM 中的 Windows 客户机之间共享文件夹 | Linux 中国 - 知乎](https://zhuanlan.zhihu.com/p/645234144)
+主要有smb和virtiofs两种，virtiofs的性能更好，但是因为是本机传输，所以smb也不差。
 
-1. 确认开启共享内存
-2. 打开文件管理器，复制要共享的文件夹的路径
-3. 在虚拟机管理器内添加共享文件夹,粘贴刚才复制的路径，取个名字
-4. win11虚拟机内安装winFSP
-   https://winfsp.dev/rel/
-5. 搜索service（服务），启用VirtIO-FS Service，设置为自动
+- virtiofs
+
+   [如何在 Linux 主机和 KVM 中的 Windows 客户机之间共享文件夹 | Linux 中国 - 知乎](https://zhuanlan.zhihu.com/p/645234144)
+
+   1. 确认开启共享内存
+   2. 打开文件管理器，复制要共享的文件夹的路径
+   3. 在虚拟机管理器内添加共享文件夹,粘贴刚才复制的路径，取个名字
+   4. win11虚拟机内安装winFSP
+      https://winfsp.dev/rel/
+   5. 搜索service（服务），启用VirtIO-FS Service，设置为自动
+
+- smb
+
+   1. 安装`samba`
+      
+      ```
+      sudo pacman -S samba 
+      ```
+   2. 新建共享配置
+
+      ```
+      sudo vim /etc/samba/smb.conf
+      ```
+      ```
+      [global]
+      workgroup = WORKGROUP
+      server string = MyArch
+      security = user
+      map to guest = bad user
+      # 优化虚拟机访问性能
+      socket options = TCP_NODELAY IPTOS_LOWDELAY SO_RCVBUF=131072 SO_SNDBUF=131072
+      
+      [Share]
+      path = /你的/arch/共享文件夹路径
+      valid users = 你的用户名
+      read only = no
+      browsable = yes
+      ```
+   3. 设置smb密码
+
+      ```
+      sudo smbpasswd -a shorin
+      ```
+
+   4. 启用服务
+
+      ```
+      systemctl enable --now smb nmb
+      ```
+   
+   5. 在虚拟机里确认虚拟机网关地址
+
+      cmd运行`ipconfig`命令，一般是`192.168.122.1`
+
+   6. 在虚拟机里连接smb
+
+      打开win的文档管理器，在地址栏输入`\\192.168.122.1`，回车后会弹出密码框。
 
 ## 远程桌面
 
@@ -287,117 +338,228 @@ oobe\bypassnro
 
 热切换属进阶内容，看：[ShorinWiki_热切换显卡直通](热切换显卡直通)
 
-### LookingGlass
+## LookingGlass
 
-[Installation — Looking Glass B7 documentation](https://looking-glass.io/docs/B7/install/)
-
-[PCI passthrough via OVMF - ArchWiki](https://wiki.archlinux.org/title/PCI_passthrough_via_OVMF)
-
-视频教程：[从这个视频的19分30秒左右开始看](https://www.bilibili.com/video/BV1zyttzPEmp/?share_source=copy_web&vd_source=1c6a132d86487c8c4a29c7ff5cd8ac50)
+> 参考：[Installation — Looking Glass B7 documentation](https://looking-glass.io/docs/B7/install/) | [PCI passthrough via OVMF - ArchWiki](https://wiki.archlinux.org/title/PCI_passthrough_via_OVMF)
 
 looking glass通过共享内存实现屏幕分享，专为显卡直通虚拟机设计。win虚拟机内需要安装虚拟显示器：[Virtual-Display-Driver](https://github.com/VirtualDrivers/Virtual-Display-Driver)
 
-1. 计算需要的共享内存大小
-   具体可以看官方档案，我是2560x1440@180hz 非HDR，需要大小是64M
+1. `groups`命令确认自己在kvm组
 
-2. 设置共享内存设备
-   打开virt-manager，点击编辑 > 首选项，勾选启用xml编辑。
-   打开虚拟机配置，找到xml底部的  ```</devices>```，在  ```</devices>```的上面添加设备，size记得该成自己需要的，就是这种感觉：
-
-   ```
-   <devices>
-       ...
-     <shmem name='looking-glass'>
-       <model type='ivshmem-plain'/>
-       <size unit='M'>64</size> 
-     </shmem>
-   </devices>
-   ```
-
-3. 开启终端，添加kvm组
+   不在的话添加，注销才能生效
 
    ```
    sudo gpasswd -a $USER kvm 
    ```
 
-4. 重启电脑
-
-   ```
-   reboot
-   ```
-
+2. 计算需要的内存大小
+   $$
+   \frac{\text{分辨率宽} \times \text{分辨率高} \times 4 \times 2}{1024 \times 1024}
+   $$
+   将计算出来的结果以2的n次幂向上取整。
    
+   不想算的话有个简单的口诀：
+   
+   - 1080p非高刷32MB
+   - 1080p高刷或2k高刷64MB
+   - 2k超高刷或4K高刷128MB
+   
+2. 共享内存配置
 
-5. 确认自己在kvm组里
+   分kvmfr内核模块和标准共享内存两种方式。
+
+   - 方法一：kvmfr （推荐）
+   
+     > 参考：[IVSHMEM with the KVMFR module ](https://looking-glass.io/docs/B7/ivshmem_kvmfr/)
+   
+     kvmfr内核模块方式的looking glass性能更好，但是不能用virtiofs进行文件共享，需要使用smb，这个取舍是值得的。
+   
+     1. 安装模块
+   
+        请确保已经安装了你是用的内核的头文件。
+   
+        ```
+        sudo pacman -S --needed linux-headers looking-glass-module-dkms-git 
+        ```
+   
+     2. 加载模块并配置权限
+   
+        ```
+        sudo vim /etc/modprobe.d/kvmfr.conf
+        ```
+   
+        ```
+        options kvmfr static_size_mb=128
+        ```
+   
+        用systemd加载：
+   
+        ```
+        sudo vim /etc/modules-load.d/kvmfr.conf
+        ```
+   
+        ```
+        # KVMFR Looking Glass module
+        kvmfr
+        ```
+   
+        设置权限：
+   
+        ```
+        sudo vim /etc/udev/rules.d/99-kvmfr.rules
+        ```
+   
+        ```
+        SUBSYSTEM=="kvmfr", OWNER="shorin", GROUP="kvm", MODE="0660"
+        ```
+   
+        > 记得把`shorin`改成你的用户名
+   
+        配置AppArmor和cgroups运行加载kvmfr
+   
+        ```
+        sudo vim /etc/apparmor.d/local/abstractions/libvirt-qemu
+        ```
+   
+        ```
+        # Looking Glass
+        /dev/kvmfr0 rw,
+        ```
+   
+        ```
+        sudo vim /etc/libvirt/qemu.conf
+        ```
+   
+        搜索`cgroup_device_acl`，取消注释后加上`/dev/kvmfr0`
+   
+        ```
+        cgroup_device_acl =[
+            "/dev/null", "/dev/full", "/dev/zero",
+            "/dev/random", "/dev/urandom",
+            "/dev/ptmx", "/dev/kvm", "/dev/kqemu",
+            "/dev/rtc","/dev/hpet", "/dev/vfio/vfio",
+            "/dev/kvmfr0"
+        ]
+        ```
+   
+     3. 重启电脑
+   
+        重启后`sudo dmesg | grep kvmfr`应该能看到`kvmfr: creating 1 static devices`。
+   
+        用`ls -l /dev/kvmfr0`应该可以看到文件权限是`shorin kvm`
+   
+   - 方法二：shmem标准内存共享
+   
+     如果你一定要用virtiofs，可以通过shmem配置lookingglass
+   
+     1. 设置共享内存设备对应的文件的规则
+   
+         ```
+         sudo vim /etc/tmpfiles.d/10-looking-glass.conf
+         ```
+   
+     	写入（`shorin`改为自己的用户名）：
+   
+         ```
+         f /dev/shm/looking-glass 0660 shorin kvm -
+         ```
+   
+         >`f` 代表定文件规则
+   
+         >`/dev/shm/looking-glass`是共享内存文件的路径
+   
+         >`0660` 设置所有者和所属组的读写权限
+   
+         >`shorin` 设置所有者
+   
+         >`kvm` 设置所属组
+   
+         >`-`代表保留时间永久，不进行清理
+   
+     2. 无须重启，现在手动创建文件
+     
+        ```
+        sudo systemd-tmpfiles --create /etc/tmpfiles.d/10-looking-glass.conf
+        ```
+   
+4. 虚拟机配置
+
+   打开virt-manager，点击编辑 > 首选项，勾选启用xml编辑。现在要把刚刚创建的共享内存加进虚拟机，并配置鼠标键盘音频剪贴板同步什么的。
+
+   1. 添加设备
+
+       - kvmfr
+
+         xml最顶部应该有一行`<domain type='kvm'>`加上namespace
+
+         ```
+         <domain type='kvm' xmlns:qemu='http://libvirt.org/schemas/domain/qemu/1.0'>
+         ```
+
+         然后在最底部`</domain>`上面一行插入
+
+         ```
+         <qemu:commandline>
+           <qemu:arg value="-device"/>
+           <qemu:arg value="{'driver':'ivshmem-plain','id':'shmem0','memdev':'looking-glass'}"/>
+           <qemu:arg value="-object"/>
+           <qemu:arg value="{'qom-type':'memory-backend-file','id':'looking-glass','mem-path':'/dev/kvmfr0','size':134217728,'share':true}"/>
+         </qemu:commandline>
+         ```
+
+         > 把`'size':134217728`的数值改成你实际的数值，计算方法是：`你之前计算出来的内存（MB）*1024*1024`。
+
+       - shmem
+
+         找到xml底部的  ```</devices>```，在  ```</devices>```的上面一行添加，size记得该成自己需要的，就是这种感觉：
+
+         ```
+         <devices>
+             ...
+           <shmem name='looking-glass'>
+             <model type='ivshmem-plain'/>
+             <size unit='M'>64</size> 
+           </shmem>
+         </devices>
+         ```
+       
+   2. 设置spice协议
+   
+       确认有spice显示协议，显卡设置为none
+   
+      2. 键鼠传输
+   
+         添加virtio键盘和virtio鼠标（要在xml里面更改bus=“ps2”为bus=“virtio”）
+   
+      3. 剪贴板同步
+   
+         确认有spice信道设备，没有的话添加，设备类型为`spice`
+   
+      4. 声音传输
+   
+         确认有ich9声卡，点击概况，去到xml底部，在里面找到下面这段，确认`type`为`spice`
+   
+         ```
+         <audio id='1' type='spice'/>
+         ```
+   
+5. 安装looking glass服务端
+
+   [Looking Glass - Download Looking Glass](https://looking-glass.io/downloads)
+
+   浏览器搜索 looking glass，点击`download`，下载`bleeding-edge`的`windows host binary`，解压后双击exe安装
+
+6. linux安装客户端
+
+   服务端和客户端的版本要匹配，最容易出错的就是这个地方。`bleeding-edge`对应`-git`包
 
    ```
-   groups
+   yay -S looking-glass-git
    ```
 
-6. 设置共享内存设备对应的文件的规则
+7. linux打开looking glass即可连接
 
-   ```
-   sudo vim /etc/tmpfiles.d/10-looking-glass.conf
-   ```
-
-   写入（shorin改为自己的用户名）：
-
-   ```
-   f /dev/shm/looking-glass 0660 shorin kvm -
-   ```
-
-   `f` 代表定文件规则
-   `/dev/shm/looking-glass`是共享内存文件的路径
-   `0660` 设置所有者和所属组的读写权限
-   `shorin` 设置所有者
-   `kvm` 设置所属组
-
-   `-`代表保留时间永久，不进行清理
-
-7. 无须重启，现在手动创建文件
-
-   ```
-   sudo systemd-tmpfiles --create /etc/tmpfiles.d/10-looking-glass.conf
-   ```
-
-8. 回到虚拟机设置
-
-   1. 设置spice协议
-
-      确认有spice显示协议，显卡设置为none
-
-   2. 键鼠传输
-
-      添加virtio键盘和virtio鼠标（要在xml里面更改bus=“ps2”为bus=“virtio”）
-
-   3. 剪贴板同步
-
-      确认有spice信道设备，没有的话添加，设备类型为spice
-
-   4. 声音传输
-
-      确认有ich9声卡，点击概况，去到xml底部，在里面找到下面这段，确认type为spice
-
-      ```
-      <audio id='1' type='spice'/>
-      ```
-
-9. 开启虚拟机，安装looking glass 服务端
-
-    [Looking Glass - Download Looking Glass](https://looking-glass.io/downloads)
-
-   浏览器搜索 looking glass，点击download，下载bleeding-edge的windows host binary，解压后双击exe安装
-
-10. linux安装客户端
-
-    服务端和客户端的版本要匹配，最容易出错的就是这个地方。bleeding-edge对应git包
-
-    ```
-    yay -S looking-glass-git
-    ```
-
-11. 桌面快捷方式打开lookingglass即可连接
-12. 关闭虚拟机。克隆虚拟机之后使用克隆机而不是初号机
+8. 关闭虚拟机。克隆虚拟机之后使用克隆机而不是初号机，避免日后需要重新配置
 
 #### 使用技巧
 
@@ -534,7 +696,7 @@ memlbaloon的目的是提高内存的利用率，但是由于它会不停地“�
    ```
    # 查看成功分配到了多少个 1GB 大页
    cat /sys/kernel/mm/hugepages/hugepages-1048576kB/nr_hugepages
-
+   
    # 查看有多少个正在被虚拟机使用
    cat /sys/kernel/mm/hugepages/hugepages-1048576kB/resv_hugepages
    ```
