@@ -223,23 +223,23 @@ oobe\bypassnro
 
 ## 显卡直通
 
-分为冷切换和[热切换](#热切换)两种。
+分为冷切换和[热切换](#热切换)两种。需要有两个显卡。
+
+再开始配置之前，要确认开启IOMMU（命令有输出说明开启）：
+
+```
+sudo dmesg | grep -e DMAR -e IOMMU
+```
+
+现代设备通常都支持IOMMU且默认开启，BIOS里的选项通常为`Intel VT-d`、`AMD-V`或者`IOMMU`。如果没有的话搜索一下自己的cpu和主板型号看看是否支持。
+
 
 ### 冷切换
 
 [PCI passthrough via OVMF - ArchWiki](https://wiki.archlinux.org/title/PCI_passthrough_via_OVMF)
 
-需要有两个显卡。
 
-1. 确认iommu是否开启，有输出说明开启
-
-   ```
-   sudo dmesg | grep -e DMAR -e IOMMU
-   ```
-
-   现代设备通常都支持IOMMU且默认开启，BIOS里的选项通常为`Intel VT-d`、`AMD-V`或者`IOMMU`。如果没有的话搜索一下自己的cpu和主板型号看看是否支持。
-
-2. 获取显卡的硬件id，显卡所在group的所有设备的id都记下
+1. 获取显卡的硬件id，显卡所在group的所有设备的id都记下
 
    ```
    for d in /sys/kernel/iommu_groups/*/devices/*; do 
@@ -249,7 +249,7 @@ oobe\bypassnro
    done
    ```
 
-3. 隔离GPU
+2. 隔离GPU
 
    ```
    sudo vim /etc/modprobe.d/vfio.conf
@@ -261,7 +261,7 @@ oobe\bypassnro
    options vfio-pci ids=10de:28e0,10de:22be （硬件id与硬件id之间用英文逗号隔开）
    ```
 
-4. 编辑内核参数让vfio-pci抢先加载
+3. 编辑内核参数让vfio-pci抢先加载
 
    1. ```
       sudo vim /etc/mkinitcpio.conf
@@ -279,13 +279,13 @@ oobe\bypassnro
       HOOKS=(... modconf ...)
       ```
 
-5. 重新生成initramfs
+4. 重新生成initramfs
 
    ```
    sudo mkinitcpio -P
    ```
 
-6. 安装和配置ovmf
+5. 安装和配置ovmf
 
    ```
    sudo pacman -S --needed edk2-ovmf
@@ -305,19 +305,19 @@ oobe\bypassnro
    ]
    ```
 
-7. 重启电脑
+6. 重启电脑
 
    记得把显示器查到核显输出的口上。
 
-8. virt-manager的虚拟机页面内添加设备
+7. virt-manager的虚拟机页面内添加设备
 
    PCI Host Device里找到要直通的显卡（只直通显卡，不要直通类似audio的东西，可能会43报错，安装完驱动之后再直通audio）， 然后USB hostDevice里面把鼠标键盘也直通进去。
 
-9. 开启win11虚拟机，下载nvidia-app安装驱动
+8. 开启win11虚拟机，下载nvidia-app安装驱动
 
-10. 关闭虚拟机，虚拟机设置里显卡改成none
+9. 关闭虚拟机，虚拟机设置里显卡改成none
 
-#### 取消显卡直通
+#### 取消冷切换显卡直通
 
 1. ```
    sudo vim /etc/modprobe.d/vfio.conf
