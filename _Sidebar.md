@@ -128,6 +128,8 @@
 - [桥接网络](KVM虚拟机#配置桥接网络)
 - [win11虚拟机](KVM虚拟机#安装win11虚拟机)
   - [文件共享](KVM虚拟机#和本机进行文件分享)
+    - [virtiofs](KVM虚拟机#文件分享)
+    - [samba](KVM虚拟机#文件分享)
 - [远程桌面](KVM虚拟机#远程桌面)
   - [Parsec](KVM虚拟机#parsec)
   - [SunshineMoonlight](KVM虚拟机#sunshinemoonlight)

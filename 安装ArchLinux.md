@@ -225,7 +225,7 @@ cfdisk /dev/nvme0n1 #选择自己要使用的硬盘进行分区
 
    上下方向键选中空闲空间，左右方向键选择NEW创建512MB的分区，类型（type）选择efi system。
 
-   PS：如果你的类型里没有efi system说明你的硬盘不是gpt分区表，可以使用`cfdisk -z 设备名`以空分区表打开硬盘，选择gpt分区表即可。
+   PS：如果你的类型里没有efi system说明你的硬盘不是gpt分区表，可以使用`cfdisk -z 设备名`以空分区表打开硬盘，选择gpt分区表即可。⚠️警告⚠️ 这个操作会清空硬盘上的分区。
 
    PS：也可以直接使用windows的efi，如果使用win的efi分区的话跳过下面格式化efi分区的步骤（windows更新会搞坏linux的引导，建议给linux单独创建efi分区）。
 
