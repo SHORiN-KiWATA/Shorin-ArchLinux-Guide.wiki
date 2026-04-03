@@ -1,42 +1,27 @@
 这里是我遇到的问题以及对应的解决方案
 
-1. [星火商店在fish下的问题](#星火商店在fish下的问题)
-
-2. [efibootmgr里面有超级多启动项](#efibootmgr里面有超级多启动项)
-
-3. [kde开机会卡住，必须重启sddm才好](#kde开机会卡住，必须重启sddm才好)
-
-4. [磁盘占用异常](#磁盘占用异常)
-
-5. [提示没有编解码器](#提示没有编解码器)
-
-6. [NAUTILUS无法访问smb共享](#NAUTILUS无法访问smb共享)
-
-7. [域名解析出现暂时性错误](#域名解析出现暂时性错误)
-
-8. [扩展windwos的efi分区空间](#扩展windwos的efi分区空间)
-
-9. [virsh list --all不显示虚拟机加上sudo后显示](#virsh不显示虚拟机加上sudo后显示)
-
-10. [GNOME混合模式独显占用异常](#GNOME混合模式独显占用异常)
-
-11. [fuzzel无法打开终端程序](#fuzzel无法打开终端程序)
-
-12. [thuanr 的压缩解压缩软件不生效](#thuanr-的压缩解压缩软件不生效)
-
-13. [nautilus等gtk4应用启动慢](#nautilus等gtk4应用启动慢)
-
-14. [gnome的设置中心无法在窗口管理器打开](#gnome的设置中心无法在窗口管理器打开)
-
-15. [软件缩放问题](#软件缩放问题)
-
-16. [gtk4软件无法即时切换主题](#gtk4软件无法即时切换主题)
-
-17. [qq用wayland运行时剪贴板异常](#qq用wayland运行时剪贴板异常)
-
-18. [quickshell图标缺失](#quickshell图标缺失)
-
-19. [networkmanager切换到iwd后端后使用impala联网提示operation aborted](#networkmanager切换到iwd后端后使用impala联网提示operation-aborted)
+- [星火商店在fish下的问题](#星火商店在fish下的问题)
+- [efibootmgr里面有超级多启动项](#efibootmgr里面有超级多启动项)
+- [KDE开机会卡住，必须重启sddm才好](#kde开机会卡住必须重启sddm才好)
+- [磁盘占用异常](#磁盘占用异常)
+- [提示没有编解码器](#提示没有编解码器)
+- [NAUTILUS无法访问smb共享](#nautilus无法访问smb共享)
+- [域名解析出现暂时性错误](#域名解析出现暂时性错误)
+- [扩展windwos的efi分区空间](#扩展windwos的efi分区空间)
+- [grub卡顿](#grub卡顿)
+- [virsh不显示虚拟机加上sudo后显示](#virsh不显示虚拟机加上sudo后显示)
+- [GNOME混合模式独显占用异常](#gnome混合模式独显占用异常)
+- [fuzzel无法打开终端程序](#fuzzel无法打开终端程序)
+- [thuanr 的压缩解压缩软件不生效](#thuanr-的压缩解压缩软件不生效)
+- [nautilus等gtk4应用启动慢](#nautilus等gtk4应用启动慢)
+- [gnome的设置中心无法在窗口管理器打开](#gnome的设置中心无法在窗口管理器打开)
+- [软件缩放问题](#软件缩放问题)
+- [btrfs-assistant没有同步matugen主题](#btrfs-assistant没有同步matugen主题)
+- [gtk4软件无法即时切换主题](#gtk4软件无法即时切换主题)
+- [qq用wayland运行时剪贴板异常](#qq用wayland运行时剪贴板异常)
+- [quickshell图标缺失](#quickshell图标缺失)
+- [networkmanager切换到iwd后端后使用impala联网提示operation aborted](#networkmanager切换到iwd后端后使用impala联网提示operation-aborted)
+- [obs导致显卡占用飙升进而导致游戏帧数大幅下降](#obs导致显卡占用飙升进而导致游戏帧数大幅下降)
 
 ## 星火商店在fish下的问题
 
@@ -337,3 +322,22 @@ gsettings set org.gnome.desktop.interface color-scheme "prefer-light" && gsettin
 sudo rm -rf /etc/NetworkManager/system-connections/*
 sudo systemctl restart NetworkManager
 ```
+
+## obs导致显卡占用飙升进而导致游戏帧数大幅下降
+
+游戏帧数大幅下降的根本原因是显卡占用过高导致画面输出堵塞。
+
+有以下几个原因：
+
+- 第三方插件
+
+   例如NDI（`distroav`），这类插件即使不激活，仅仅只是安装上，在开启obs之后就会导致显卡占用增加。
+
+- 屏幕采集
+
+   obs的屏幕采集极其吃显卡性能，你可以测试一下，开关屏幕采集，观察显卡占用的变化。窗口采集的占用要远远少于显示器采集。
+
+- osb的预览画面
+
+   obs的预览画面也相当吃显卡资源。
+
