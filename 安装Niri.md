@@ -1132,7 +1132,7 @@ sudo pacman -S brightnessctl
 
     强烈推荐breeze光标主题
     ```
-    sudo pacman -S breeze-curosrs
+    sudo pacman -S breeze-cursors
     ```
     在合适的位置写入：
 
