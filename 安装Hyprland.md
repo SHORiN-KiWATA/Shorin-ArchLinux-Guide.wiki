@@ -284,7 +284,7 @@ LANGUAGE=en_US.UTF-8 xdg-user-dirs-update --force
 推荐使用quickshell，dms。
 
 ```
-yay -S dms-shell-bin
+yay -S dms-shell
 ```
 
 在hyprland配置文件中设置自动启动
