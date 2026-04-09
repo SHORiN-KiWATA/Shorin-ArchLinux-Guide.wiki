@@ -115,9 +115,9 @@
 
 ## 剪贴板
 
-[SHORiN-KiWATA/shorinclip](https://github.com/SHORiN-KiWATA/shorinclip)
+[SHORiN-KiWATA/cliphist-tui](https://github.com/SHORiN-KiWATA/cliphist-tui)
 
-剪贴板使用自制的`shorinclip`TUI剪贴版，后端是`wl-clipboard`和`cliphist`。`Mod+Alt+V`打开剪贴板。
+剪贴板使用自制的`cliphist-tui`TUI剪贴版，后端是`wl-clipboard`和`cliphist`。`Mod+Alt+V`打开剪贴板。
 
 ## 任务栏
 
