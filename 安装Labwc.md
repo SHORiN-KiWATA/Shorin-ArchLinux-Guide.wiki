@@ -127,10 +127,10 @@ LANG=zh_CN.UTF-8
 
 ## 剪贴板
 
-推荐`wl-clipboard`配`cliphist`，gui用`shorinclip-git`
+推荐`wl-clipboard`配`cliphist`，gui用`cliphist-tui-git`
 
 ```
-yay -S wl-clipborad cliphist shorinclip-git
+yay -S wl-clipborad cliphist cliphist-tui-git
 ```
 在`autostart`里写
 
@@ -141,7 +141,7 @@ wl-paste --watch cliphist store &
 
 ```
 <keybind key="W-A-v">
-    <action name="Execute" command="foot shorinclip" />
+    <action name="Execute" command="foot cliphist-tui" />
 </keybind>
 ```
 

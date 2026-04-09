@@ -737,18 +737,18 @@ sudo systemctl enable --now bluetooth
 
     我做的TUI，使用`kitty icat`进行图片预览，原理就是刚刚小游戏中的原理，占用仅7MB。
 
-    <https://github.com/SHORiN-KiWATA/shorinclip>
+    <https://github.com/SHORiN-KiWATA/cliphist-tui>
 
     ```
-    yay -S shorinclip-git
+    yay -S cliphist-tui-git
     ```
 
-    运行`shorinclip`命令就能打开
+    运行`cliphist-tui`命令就能打开
 
     记得设置TUI的快捷键：
 
     ```rust
-    Mod+Alt+V {spawn-sh "kitty --single-instance --class shorinclip -e shorinclip";}
+    Mod+Alt+V {spawn-sh "kitty --single-instance --class cliphist-tui -e cliphist-tui";}
     
     // 因为这是一个bash脚本，所以快捷键命令会长一些
     // --single-instance避免每次开kitty都新开进程导致不必要的内存占用
@@ -761,7 +761,7 @@ sudo systemctl enable --now bluetooth
     ```rust
     window-rule{
         //用app-id指定窗口
-     match app-id="shorinclip"
+     match app-id="cliphist-tui"
         // 默认长宽
 
     default-column-width { fixed 625; }
