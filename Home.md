@@ -10,19 +10,19 @@
 
 在正式开始之前，请允许我说一段话。
 
-我是纯文科出身，完全没有计算机相关的知识和经历。以本地Ai部署为契机尝试Linux，发现远比我想象的要简单得多。惊叹Linux桌面体验之独特，认为这是极具价值的东西。
+我完全没有计算机相关的知识和经历。以本地Ai部署为契机尝试Linux，发现远比我想象的要简单得多。惊叹Linux桌面体验之独特，认为这是极具价值的东西。
 
-Distro Hopping *[注1]* 期间查阅了很多资料，深感中文互联网Linux信息之过时，内容之匮乏，环境之恶臭。在中国，言Linux必及服务器、开发等场景，必对桌面嗤之以鼻，功利至极。这样的观念根深蒂固，甚至Linux用户自己也持有这样的刻板印象。故RedHat、Ubuntu者尊，而Arch者鄙。故卖课出书者众，而桌面端内容少有。如果不是英文互联网的信息，这段路途会坎坷得多。开这个GitHub仓库的初衷只是方便自己回顾，但是我觉得在这个将桌面Linux妖魔化的大环境下，一定有和我一样的小白对桌面Linux感兴趣但是不知从何下手，故分享了出来。
+Distro Hopping *[注1]* 期间查阅了很多资料，深感中文互联网Linux信息之过时，内容之匮乏，环境之恶臭。在中国，言Linux必及服务器、开发等场景，必对桌面嗤之以鼻，功利至极。这样的观念根深蒂固，甚至Linux用户自己也持有这样的刻板印象。故RedHat、Ubuntu者尊，而Arch者鄙。故卖课出书者众，而桌面内容少有。如果不是英文互联网的信息，这段路途会坎坷得多。开这个GitHub仓库的初衷只是方便自己回顾，但是我觉得在这个将桌面Linux妖魔化的大环境下，一定有和我一样的小白对桌面Linux感兴趣但是不知从何下手，故分享了出来。从市场的增长来看，2025年毫无疑问是桌面Linux的元年，4~6%的占比已经不容小觑，所以不必在意迂腐之人的陈旧言论。如果有人说桌面Linux毫无价值，那么Win和Mac也一样是垃圾。
 
-请谨记，使用Linux和与人交流Linux时应该明确区分服务端和桌面端，明确区分开发场景和日用场景，否则会产生不必要的麻烦和争执。你也可以通过这种方式明确自己的目的，避免浪费精力在不必要的东西上。
+请谨记，使用Linux和与人交流Linux时应该明确区分服务端和桌面端，明确区分开发场景和日用场景。否则会产生不必要的麻烦和争执。你也可以通过这种方式明确自己的目的，避免浪费精力在不必要的东西上。
 
-*注 1：`Distro Hopping`，指频繁切换不同Linux发行版。`Distro`是`Distribution`的缩写，意为Linux发行版本，`Hopping`有跳跃的意象。*
+>*注 1：`Distro Hopping`，指频繁切换不同Linux发行版。`Distro`是`Distribution`的缩写，意为Linux发行版本，`Hopping`有跳跃的意象。*
  
 ## 快速开始
 
 - **选择合适的发行版**
 
-    [LinusTechTips的经历](https://www.bilibili.com/video/BV19Pw4zHEE8/?share_source=copy_web&vd_source=1c6a132d86487c8c4a29c7ff5cd8ac50)告诉我们：“好的发行版选择至关重要”。通过[Steam硬件统计排名](https://store.steampowered.com/hwsurvey/Steam-Hardware-Software-Survey-Welcome-to-Steam?platform=linux)选择发行版是我觉得最有效最贴合实际的策略。
+    [LinusTechTips的经历](https://www.bilibili.com/video/BV19Pw4zHEE8/?share_source=copy_web&vd_source=1c6a132d86487c8c4a29c7ff5cd8ac50)告诉我们：“好的发行版选择至关重要”。时至2026，Steam的Linux月活用户已经接近千万，通过[Steam硬件统计排名](https://store.steampowered.com/hwsurvey/Steam-Hardware-Software-Survey-Welcome-to-Steam?platform=linux)选择发行版是我觉得最有效最贴合实际的策略。
 
     ![](pictures/home/steamrank.png)
 
