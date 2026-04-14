@@ -203,6 +203,8 @@ env XDG_CURRENT_DESKTOP=gnome gnome-control-center
 
 [archwiki_hdpi](https://wiki.archlinux.org/title/HiDPI)
 
+最常见的fcitx5候选框过小问题也可以使用这个方法
+
 1. 安装xorg-xrdb
 
    ```

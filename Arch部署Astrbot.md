@@ -1,7 +1,7 @@
 
 本文在Arch Linux部署本地AstrBot Ai Agent并接入QQ。
 
-## 启动astrbot
+## 启动AstrBot
 
 >参考资料：[Astrbot官方文档](https://astrbot.app/)
 
@@ -15,7 +15,7 @@
     ```
     uv tool install astrbot
     ```
-    `astrbot`相关文件会被安装到`~/.local/share/uv/tools/astrbot`，通过链接的方式在`~/.local/bin`存放了一个`astrbot`可执行文件。
+    >`astrbot`相关文件会被安装到`~/.local/share/uv/tools/astrbot`，通过链接的方式在`~/.local/bin`存放了一个`astrbot`可执行文件。
 
 3. 初始化并启动
 
@@ -88,7 +88,7 @@ Astrbot的启动到此结束，下一步需要创建机器人，本文只介绍N
     
     ![](pictures/astrbot/run-napcat.png)
 
-    记录访问WebUi的地址。然后扫码登录你的小号qq，或者新建一个qq号当作机器人。第一次登录之后后续可以用以下方式快速登录
+    记录访问WebUi的地址。然后扫码登录你的小号qq，或者新建一个qq号当作机器人。后续可以用以下方式快速登录
     
     `./napcat --no-sandbox -q 你的qq号`
 
