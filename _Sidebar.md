@@ -176,7 +176,7 @@
 
 <details><summary><h2>其他内容</h2></summary>
 
-- [Arch Linux 本地部署Astrbot Ai助手](Arch部署Astrbot.md)
+- [Arch Linux 本地部署Astrbot Ai助手](Arch部署Astrbot)
 </details>
 
 
