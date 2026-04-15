@@ -1263,44 +1263,9 @@ sudo pacman -S brightnessctl
 
 ## 拓展内容：带blur的niri
 
-⚠️警告⚠️：这个blur仍在开发中。
+安装`niri-git`包即可。
 
-可以直接使用我的脚本：`curl -L shorin.xyz/niri-blur-toggle | bash`，安装之后运行`niri-blur-toggle`就可以切换测试分支了，每次切换需要重启niri。
-
-以下是手动：
-
-1. 克隆niri的git源码
-
-    ```
-    git clone -b wip/branch https://github.com/niri-wm/niri.git
-    ```
-
-2. 进入git仓库
-
-    ```
-    cd niri
-    ```
-
-3. 编译
-
-    需要安装rust。
-
-    ```
-    sudo pacman -S cargo rust
-    cargo build --release
-    ```
-
-4. 启动
-
-    把带blur的niri移动到优先级更高的`PATH`里
-
-    ```
-    sudo cp ./target/release/niri /usr/local/bin/niri
-    ```
-
-    退出niri后用`niri --session`命令重启niri之后就是带blur版本的了。
-
-5. 编辑niri配置文件
+1. 编辑niri配置文件
 
     ```
     vim ~/.config/niri/config.kdl
@@ -1309,6 +1274,7 @@ sudo pacman -S brightnessctl
     以下是我的推荐配置：
 
     ```rust
+    // --- NIRI BLUR START ---
     // 顶层的blur配置，细节调整blur的效果
     blur {
         passes 3
@@ -1323,15 +1289,24 @@ sudo pacman -S brightnessctl
             blur true
         }
     }
-    // 浮动窗口禁用xray，实时渲染模糊效果。否则浮动窗口会无视底下的其他窗口内容，直接显示透视到桌面壁纸。看个人喜好选择禁用与否吧。
+    // 浮动窗口禁用xray可以实时渲染模糊效果但是性能消耗高，开启xray会穿过浮动窗口底下的窗口直接透视到桌面。看个人喜好选择禁用与否吧。
     window-rule {
         match is-floating=true
+        background-effect {
+            xray true
+            blur true
+        }
+    }
+    // fuzzle专属的layer规则
+    layer-rule {
+        match namespace="^launcher$"
+        geometry-corner-radius 8
         background-effect {
             xray false
             blur true
         }
     }
-
+    // --- NIRI BLUR END ---
     ```
 
 ### 接下来你可以按照自己的需求决定安装什么软件。当然，你也可以选择参考我的
