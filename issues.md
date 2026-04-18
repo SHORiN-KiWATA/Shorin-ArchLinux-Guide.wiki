@@ -1,6 +1,5 @@
 这里是我遇到的问题以及对应的解决方案
 
-- [星火商店在fish下的问题](#星火商店在fish下的问题)
 - [efibootmgr里面有超级多启动项](#efibootmgr里面有超级多启动项)
 - [KDE开机会卡住，必须重启sddm才好](#kde开机会卡住必须重启sddm才好)
 - [磁盘占用异常](#磁盘占用异常)
@@ -22,18 +21,6 @@
 - [quickshell图标缺失](#quickshell图标缺失)
 - [networkmanager切换到iwd后端后使用impala联网提示operation aborted](#networkmanager切换到iwd后端后使用impala联网提示operation-aborted)
 - [obs导致显卡占用飙升进而导致游戏帧数大幅下降](#obs导致显卡占用飙升进而导致游戏帧数大幅下降)
-
-## 星火商店在fish下的问题
-
-登录shell不要使用fish
-
-1. 把本机shell从fish改成bash
-
-   ```
-   chsh -s /usr/bin/bash
-   ```
-
-2. 使用终端程序自己的配置设置打开时shell为fish
 
 ## efibootmgr里面有超级多启动项
 
