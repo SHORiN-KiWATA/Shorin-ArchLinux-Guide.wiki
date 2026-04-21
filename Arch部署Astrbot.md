@@ -102,7 +102,7 @@ Astrbot的启动到此结束，下一步需要创建机器人，本文只介绍N
 
     按照下图进行配置：
 
-    ![](pictures/astrbot/napcat-websocket2.png)
+    ![](pictures/astrbot/napcat-websocket4.png)
 
     激活`启用`，`名称`按需填写，`URL`填写`ws://localhost:6199/ws`
 
@@ -119,6 +119,15 @@ Astrbot的启动到此结束，下一步需要创建机器人，本文只介绍N
     ![](pictures/astrbot/suclog.png)
 
 现在我们需要对机器人做最后的配置。
+
+- 如果appimage版本失败了，可以尝试aur包
+
+    ```
+    yay -S xorg-server-xvfb napcatqq-git linuxqq
+    ```
+    ```
+    xvfb-run -a linuxqq --no-sandbox
+    ```
 
 ## 设置模型提供源
 
