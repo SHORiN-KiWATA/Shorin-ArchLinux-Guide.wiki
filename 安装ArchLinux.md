@@ -135,7 +135,7 @@ Ctrl+C可以中止正在运行的命令。
 
 ### 确认开启了NTP（网络时间协议）
 
-运行`timedatectl`，应该会在输出看到NTP已经开启，否则在安装时可能会出现验证方面的报错：
+运行`timedatectl`，应该在输出看到NTP已经开启，否则在安装时可能会出现验证相关的报错：
 
 ```
 NTP service: active
@@ -169,6 +169,8 @@ pacman -Sy
 ```
 
 ### 可选：探索Linux文件
+
+<details><summary>[展开/收起]</summary>
 
 我们从u盘加载的其实也是一个archlinux系统，称为live环境。如果你有兴趣，可以安装一个终端管理器查看当前Live环境的目录。（btw，我把live环境称作icu）
 
@@ -207,6 +209,8 @@ yazi
 其他的目录有兴趣的可以自己了解一下。
 
 q键退出yazi。`ctrl+L`清屏。
+
+</details>
 
 ### 硬盘分区
 
