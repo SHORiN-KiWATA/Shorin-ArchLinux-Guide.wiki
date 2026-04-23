@@ -172,7 +172,7 @@ pacman -Sy
 
 <details><summary>[展开/收起]</summary>
 
-我们从u盘加载的其实也是一个archlinux系统，称为live环境。如果你有兴趣，可以安装一个终端管理器查看当前Live环境的目录。（btw，我把live环境称作icu）
+我们从u盘加载的其实也是一个archlinux系统，称为live环境。如果你有兴趣，可以安装一个终端管理器查看当前Live环境的目录（btw，我把live环境称作icu）。
 
 ```
 pacman -S yazi
@@ -186,7 +186,7 @@ pacman -S yazi
 yazi
 ```
 
-此时应该会处在一个空的/root目录，按左方向键切换到上级目录。
+此时应该会处在一个空的`/root`目录，按左方向键切换到上级目录。
 
 左中右三块区域，左边是上级目录，中间是当前目录，右边是下级目录。上下左右键切换（或者使用vim key，jkhl对应上下左右）。
 
@@ -225,17 +225,17 @@ cfdisk /dev/nvme0n1 #选择自己要使用的硬盘进行分区
 
 1. 如果是新硬盘的话会弹出选项，选GPT。
 
-2. efi分区
+2. EFI分区
 
-   上下方向键选中空闲空间，左右方向键选择NEW创建512MB的分区，类型（type）选择efi system。
+   上下方向键选中空闲空间，左右方向键选择NEW创建512MB的分区，类型（type）选择EFI System。
 
-   PS：如果你的类型里没有efi system说明你的硬盘不是gpt分区表，可以使用`cfdisk -z 设备名`以空分区表打开硬盘，选择gpt分区表即可。⚠️警告⚠️ 这个操作会清空硬盘上的分区。
+   PS：如果你的类型里没有EFI System说明你的硬盘不是GPT分区表，可以使用`cfdisk -z 设备名`以空分区表打开硬盘，然后选择GPT。⚠️警告⚠️ 这个操作会清空硬盘上的分区。
 
-   PS：也可以直接使用windows的efi，如果使用win的efi分区的话跳过下面格式化efi分区的步骤（windows更新会搞坏linux的引导，建议给linux单独创建efi分区）。
+   PS：也可以直接使用Windows的EFI分区，如果使用Win的EFI分区的话跳过下面格式化EFI分区的步骤（推荐给Linux单独新建EFI分区，更可控）。
 
 3. 根分区
 
-   其余空间全部分到一个分区里，类型linux filesystem不需要更改。
+   其余空间全部分到一个分区里，类型`linux filesystem`不需要更改。
 
 4. 保存
 
@@ -252,13 +252,13 @@ cfdisk /dev/nvme0n1 #选择自己要使用的硬盘进行分区
    fdisk -l /dev/想要查询详细情况的硬盘  #小写字母l，查看详细分区信息
    ```
 
-2. 格式化efi分区
+2. 格式化EFI分区
 
    ```shell
    mkfs.fat -F 32 /dev/nvme0n1p1（EFI分区名）
    ```
 
-3. 格式化btrfs根分区
+3. 格式化BTRFS根分区
 
    ```shell
    mkfs.btrfs /dev/nvme0n1p2（根分区名）
@@ -266,9 +266,9 @@ cfdisk /dev/nvme0n1 #选择自己要使用的硬盘进行分区
    #加上-f参数可以强制格式化
    ```
 
-#### 创建btrfs子卷
+#### 创建BTRFS子卷
 
-子卷是btrfs的一个特性，跟快照有关。通常至少要创建root子卷（存放系统文件）和home子卷（存放用户文件），根据命名规范取名为`@`和`@home`。由于这两者是平级关系，所以创建`@`快照时不会包含`@home`中的内容。这样就可以只恢复系统文件，不影响用户数据。
+子卷是BTRFS的一个特性，跟快照（存档和回档）有关。通常至少要创建root子卷（存放系统文件）和home子卷（存放用户文件），根据命名规范取名为`@`和`@home`。由于这两者是平级关系，所以创建`@`快照时不会包含`@home`中的内容。这样就可以只恢复系统文件，不影响用户数据。
 
 - 挂载
 
@@ -287,7 +287,7 @@ cfdisk /dev/nvme0n1 #选择自己要使用的硬盘进行分区
   ```shell
   btrfs subvolume create /mnt/@
   btrfs subvolume create /mnt/@home
-  btrfs subvolume create /mnt/@swap #不需要休眠到硬盘功能的话跳过这个
+  btrfs subvolume create /mnt/@swap #如果你的内存大于等于16G且不需要休眠到硬盘功能的话跳过这个
   ```
 
 - 可选：确认
@@ -325,7 +325,7 @@ cfdisk /dev/nvme0n1 #选择自己要使用的硬盘进行分区
 
    由于`/mnt`下没有`/mnt/home`这个目录，所以要加上`--mkdir`命令创建`/mnt/home`用来挂载。把`@home`子卷挂载到了`/mnt/home`。
 
-3. 可选：挂载swap子卷（不需要休眠功能的话跳过这一步）
+3. 可选：挂载swap子卷（如果你的内存大于等于16G且不需要休眠功能的话跳过这一步）
 
    ```
    mount --mkdir -t btrfs -o subvol=/@swap,compress=zstd /dev/nvme0n1p2 /mnt/swap
@@ -365,7 +365,7 @@ pacstrap -K /mnt base base-devel linux linux-firmware btrfs-progs networkmanager
 
 注意：如果你使用的是marvell的无线网卡，这里要额外安装`linux-firmware-marvell`，否则进系统找不到网卡。
 
-#### ⚠️没有联网软件的话一会安装完系统连不了网⚠️
+#### ！警告！⚠️没有联网软件的话一会安装完系统连不了网⚠️
 
 #### vim文本编辑器基础操作
 
@@ -401,7 +401,7 @@ vim是以键盘操作为核心理念的文本编辑器，很陌生，但是绝�
 
 swap用来存放内存中的冷数据，提高电脑的运行速度。还能把硬盘当作虚拟内存使用。设置了硬盘swap还可以使用休眠功能。休眠指的是把系统当前状态写入硬盘，然后电脑完全断电，下一次开机恢复到休眠前的状态。硬盘swap有swap分区或者swap文件两种方式，前者配置更简单，后者配置稍复杂，但是更加灵活。这里采用交换文件的方式。
 
-内存swap比硬盘swap更合适现代设备，如果你不需要休眠功能的话跳过这一步，后续会有将内存用作swap的设置（zram）。
+内存swap比硬盘swap更合适现代设备，如果内存大于等于16G且不需要休眠到硬盘功能的话跳过这一步，后续会有将内存用作swap的设置（zram）。
 
 swap大小参考：
 
@@ -512,7 +512,7 @@ ln -sf /usr/share/zoneinfo/Asia/Shanghai /etc/localtime
 
    `esc`退出编辑模式；`:wq`保存并退出。
 
-   `/etc/locale.conf`这个文件是系统级的语言设置，`zh_CN.UTF-8`是中文，但是会导致tty的中文字符全部变成豆腐块，所以不建议这么做。后续安装完桌面环境后在用户空间修改系统语言。
+   `/etc/locale.conf`这个文件是系统级的语言设置，写入`zh_CN.UTF-8`可以设置系统语言为中文，但是会导致tty的中文字符全部变成豆腐块，所以不建议这么做。我们后面安装完桌面环境后在用户空间修改系统语言。
 
 ### 设置主机名
 
@@ -536,7 +536,7 @@ passwd
 
 这是uefi引导的安装方式，如果你是bios设备请看archwiki的grub页面。
 
-就像前面[重要概念讲解](#重要概念讲解)部分说的那样，根据ESP挂载点和个人需求的不同，bootloader的选择也会不同。这里安装最常用的`grub`，采用的是ESP挂载点为`/efi`且`grub`装进ESP的方案。
+就像前面[重要概念讲解](#重要概念讲解)部分说的那样，根据ESP挂载点和个人需求的不同，bootloader的选择也会不同。这里安装最常用的`grub`，采用的是“ESP挂载点为`/efi`且`grub`装进ESP”的方案。
 
 1. 安装必要的软件包
 
@@ -598,7 +598,7 @@ passwd
    ln -sf /efi/grub /boot/grub
    ```
 
-   大多数程序会默认检测`/boot/grub`作为grub的安装位置，所以创建一个链接方便使用。
+   大多数程序会默认检测`/boot/grub`作为grub的安装位置，但是我们的grub在`/efi/grub`，所以创建一个链接方便使用。
 
 5. 生成grub的配置文件
 
@@ -614,7 +614,7 @@ passwd
 
 [zram - ArchWiki](https://wiki.archlinux.org/title/Zram)
 
-zram将内存的一部分空间用作交换空间，如果你没有配置swap，请一定配置zram。
+zram将内存的部分空间用作交换空间，如果你没有配置swap，请一定配置zram。
 
 1. 安装zram-generator
 
@@ -636,7 +636,7 @@ zram将内存的一部分空间用作交换空间，如果你没有配置swap，
 
    `zram-size`设置最多存储多少数据，注意这里设置的是压缩之前的大小。
 
-   `compression-algorithm`这一行设置使用zstd算法。
+   `compression-algorithm`设置使用zstd算法。
 
 3. 禁用zswap
 
@@ -677,10 +677,10 @@ systemctl enable NetworkManager
    1. 安装`iwd`
 
       ```
-      pacman -S iwd impala
+      pacman -S iwd
       ```
 
-      `impala`是`iwd`的tui
+      >`impala`是`iwd`的tui
 
    2. 编辑配置文件
 
@@ -688,7 +688,7 @@ systemctl enable NetworkManager
       # 创建配置文件目录，-p代表如果已经存在就跳过
       mkdir -p /etc/NetworkManager/conf.d
 
-      # 新建配置文件并用vim进行编辑
+      # 新建文件并用vim进行编辑
       vim /etc/NetworkManager/conf.d/iwd.conf
       ```
 
@@ -721,7 +721,7 @@ reboot
 
 ### 选择BIOS启动项
 
-通常默认就是刚刚安装的arch，如果不是的话选择一下启动项。有的电脑的启动项可能埋在子菜单里，仔细找一下。
+通常默认就是刚刚安装的arch，如果不是的话选择一下启动项。有的电脑的启动项可能埋在子菜单里，例如BBS菜单什么的，仔细找一下。
 
 如果没有出现archlinux的启动项，看这个页面：<https://wiki.archlinux.org/title/GRUB>
 
@@ -744,7 +744,7 @@ reboot
    nmtui
    ```
 
-   `nmtui`是networkmanager提供的TUI（终端用户交互程序）。如果你使用的是`iwd`后端还可以用`impala`连接wifi。
+   `nmtui`是networkmanager提供的TUI（终端用户交互程序）。
 
    - 选择activate a connection
    - 选择自己的wifi进行连接
@@ -779,13 +779,15 @@ cmatrix | lolcat
 cmatrix -r
 ```
 
-`|`竖线叫作pipeline管道符，作用是把左边程序的输出结果输入到右边的程序里。
+>`|`竖线叫作pipeline管道符，作用是把左边程序的输出结果输入到右边的程序里。
 
 下一节：[安装桌面环境前的准备](安装桌面环境前的准备)
 
 ---
 
 ## 脚本安装
+
+>archinstall脚本更新频繁，这部分内容可能过时
 
 这部分是arch自带的archinstall脚本使用教程。这部分只介绍必要的选项，没提到的选项保持默认。想研究的话可以自己看看。
 
