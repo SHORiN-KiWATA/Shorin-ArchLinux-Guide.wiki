@@ -63,10 +63,6 @@ Niri的一切都是围绕scrolling layout滚动布局设计的。niri的特点�
 
 这些结合起来组成了极其舒适的桌面体验。
 
-- niri的“致命”问题
-
-    1. fcitx5导致gtk应用无法弹出窗口。比如nautilus的“重命名”、easyeffects的“添加效果”。解决方法是设置一个快捷键开关输入法。（后记：设置GTK_IM_MODULE=fcitx环境变量可以解决nautilus重命名的问题，其他异常的程序也可以尝试这个设置，但不一定有效，这个bug仍在排查中）
-
 ## 可选：更换shell为fish
 
 [FishShell](https://fishshell.com/)
@@ -373,11 +369,10 @@ environment {
 
 5. 可选：设置开关输入法的快捷键
 
-    fcitx5会导致部分gtk应用无法弹出窗口，可以设置一个快捷键开启和关闭输入法。
-
     ```
     Mod+F1 {spawn-sh "pkill fcitx5 || fcitx5";} 
     ```
+    >输入法卡住的时候可以快捷重启（输入法为什么会卡住你别问）
 
 ## 配置图形化文档管理器
 
@@ -1191,6 +1186,54 @@ sudo pacman -S brightnessctl
 
 然后你就可以发挥想象力了。比如利用`imagemagick`提供的`magick`命令自动把当前壁纸处理成模糊暗色版本放进overview之类的。
 
+## 窗口模糊-Blur
+
+>Niri自26.04版本开始支持Blur效果
+
+编辑niri配置文件
+
+```
+vim ~/.config/niri/config.kdl
+```
+
+以下是我的推荐配置：
+
+```rust
+// --- NIRI BLUR START ---
+// 顶层的blur配置，细节调整blur的效果
+blur {
+    passes 3
+    offset 3
+    noise 0.02
+    saturation 1.5
+}
+// 全局窗口规则。让所有普通窗口以xray的形式显示blur。xray仅渲染一次模糊版本的背景，然后将其以类似“壁纸”的形式显示在窗口后面，不是实时渲染模糊，所以完全没有性能消耗。
+window-rule {
+    background-effect {
+        xray true
+        blur true
+    }
+}
+// 浮动窗口禁用xray可以实时渲染模糊效果但是性能消耗高，开启xray会穿过浮动窗口底下的窗口直接透视到桌面。看个人喜好选择禁用与否吧。
+window-rule {
+    match is-floating=true
+    background-effect {
+        xray true
+        blur true
+    }
+}
+// fuzzle专属的layer规则
+layer-rule {
+    match namespace="^launcher$"
+    geometry-corner-radius 8
+    background-effect {
+        xray false
+        blur true
+    }
+}
+// --- NIRI BLUR END ---
+```
+
 ## 可选：大写锁定显示
 
 - swayosd
@@ -1213,7 +1256,8 @@ sudo pacman -S brightnessctl
 
 ## 可选：自动登录
 
-这一节配置完的效果是进入tty1自动登录，然后自动打开niri会话。完全不用输密码，不用输命令。适合单用户单桌面会话的情况。
+配置完的效果是进入tty1自动登录，然后自动打开niri会话。完全不用输密码，不用输命令。适合单用户单桌面会话的情况。如果你想要有一个登录界面方便管理多用户，看[ArchWiki Display Manager](https://wiki.archlinux.org/title/Display_manager)。
+
 
 [ArchWiki-getty](https://wiki.archlinux.org/title/Getty)
 
@@ -1261,53 +1305,9 @@ sudo pacman -S brightnessctl
 
 - 重启电脑
 
-## 拓展内容：带blur的niri
+## Reference
 
-安装`niri-git`包即可。
-
-1. 编辑niri配置文件
-
-    ```
-    vim ~/.config/niri/config.kdl
-    ```
-
-    以下是我的推荐配置：
-
-    ```rust
-    // --- NIRI BLUR START ---
-    // 顶层的blur配置，细节调整blur的效果
-    blur {
-        passes 3
-        offset 3
-        noise 0.02
-        saturation 1.5
-    }
-    // 全局窗口规则。让所有普通窗口以xray的形式显示blur。xray仅渲染一次模糊版本的背景，然后将其以类似“壁纸”的形式显示在窗口后面，不是实时渲染模糊，所以完全没有性能消耗。
-    window-rule {
-        background-effect {
-            xray true
-            blur true
-        }
-    }
-    // 浮动窗口禁用xray可以实时渲染模糊效果但是性能消耗高，开启xray会穿过浮动窗口底下的窗口直接透视到桌面。看个人喜好选择禁用与否吧。
-    window-rule {
-        match is-floating=true
-        background-effect {
-            xray true
-            blur true
-        }
-    }
-    // fuzzle专属的layer规则
-    layer-rule {
-        match namespace="^launcher$"
-        geometry-corner-radius 8
-        background-effect {
-            xray false
-            blur true
-        }
-    }
-    // --- NIRI BLUR END ---
-    ```
+其他更详细的配置内容可以查阅[niri的官方文档](https://niri-wm.github.io/niri/)。
 
 ### 接下来你可以按照自己的需求决定安装什么软件。当然，你也可以选择参考我的
 
