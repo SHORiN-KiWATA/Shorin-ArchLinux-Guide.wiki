@@ -997,7 +997,7 @@ sudo pacman -S brightnessctl
 1. 安装依赖
 
     ```
-    yay -S --needed cava grim slurp hyprpicker waybar-niri-taskbar-git ddcutil-service
+    yay -S --needed cava grim slurp hyprpicker waybar-niri-taskbar-git ddcutil-service wl-longshot-git shorin-contrib-git
     ```
 
     >`grim` 截图工具
@@ -1009,6 +1009,10 @@ sudo pacman -S brightnessctl
     >`waybar-niri-taskbar-git`waybar的niri任务栏模块
 
     >`ddcutil-service`ddc调节外接屏幕亮度
+
+    >`wl-longshot-git`截图模块的长截图功能
+
+    >`shorin-contrib-git`更新模块、常用命令等功能。
 
 
     - ddcutil安装和使用方法
@@ -1025,14 +1029,14 @@ sudo pacman -S brightnessctl
 2. 下载我的仓库
 
     ```
-    git clone https://github.com/SHORiN-KiWATA/ShorinArchExperience-ArchlinuxGuide.git
+    git clone https://github.com/SHORiN-KiWATA/shorin-niri.git
     ```
 
     找到`dotfiles/.config/waybar-niri-LikeWin11`文件夹，复制到`~/.config/`目录下，把文件夹重命名为`waybar`
 
     重启waybar就可以啦
 
-    PS：如果有模块无法正常使用的话检查一下`.config/waybar/modules.jsonc`里的脚本路径对不对。还有部分依赖由`shorin-conrtib-git`提供，按需安装和调整吧。
+    PS：如果有模块无法正常使用的话检查一下`.config/waybar/modules.jsonc`里的脚本路径对不对。
 
 #### 根据壁纸自动更改颜色
 
