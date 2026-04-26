@@ -997,7 +997,7 @@ sudo pacman -S brightnessctl
 1. 安装依赖
 
     ```
-    yay -S --needed cava grim slurp hyprpicker waybar-niri-taskbar-git ddcutil-service wl-longshot-git shorin-contrib-git
+    yay -S --needed cava grim slurp hyprpicker ddcutil-service wl-longshot-git shorin-contrib-git
     ```
 
     >`grim` 截图工具
@@ -1005,8 +1005,6 @@ sudo pacman -S brightnessctl
     >`slurp`选取区域工具
 
     >`hyprpicker`提取屏幕颜色
-
-    >`waybar-niri-taskbar-git`waybar的niri任务栏模块
 
     >`ddcutil-service`ddc调节外接屏幕亮度
 
