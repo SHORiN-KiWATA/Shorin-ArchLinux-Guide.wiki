@@ -220,7 +220,7 @@ mangowc可以在配置里通过`exec-once`设置软件自动启动，也可以�
 可以按照你的喜好安装文档管理器和对应的xdg桌面门户，比如dolphin对应xdg-desktop-portal-kde，nautilus对应xdg-desktop-portal-gnome。我比较喜欢thunar。
 
 ```
-sudo pacman -S xdg-desktop-portal-gtk thunar tumbler ffmpegthumbnailer poppler-glib gvfs-smb file-roller thunar-archive-plugin gnome-keyring
+sudo pacman -S xdg-desktop-portal-gtk thunar tumbler ffmpegthumbnailer poppler-glib gvfs-smb file-roller thunar-archive-plugin gnome-keyring icoextract
 ```
 
 出选项的话选`pipewire-jack`
@@ -235,11 +235,13 @@ sudo pacman -S xdg-desktop-portal-gtk thunar tumbler ffmpegthumbnailer poppler-g
 
 `gvfs-smb` 检查可挂载的外部设备，访问smb分享等功能
 
- `file-roller` 提供压缩解压缩功能
+`file-roller` 提供压缩解压缩功能
 
- `thunar-archive-plugin`在thunar的右键菜单添加压缩解压缩选项
+`thunar-archive-plugin`在thunar的右键菜单添加压缩解压缩选项
 
- `gnome-keyring`提供密码保存功能。第一次保存密码会让你设置keyring的密码，可以空着。
+`gnome-keyring`提供密码保存功能。第一次保存密码会让你设置keyring的密码，可以空着。
+
+`icoextract`exe缩略图
 
 其他thunar的额外功能可以看[archwiki的thunar页面](https://wiki.archlinux.org/title/Thunar)
 

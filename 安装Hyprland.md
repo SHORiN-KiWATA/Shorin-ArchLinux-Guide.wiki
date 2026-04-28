@@ -236,6 +236,8 @@ sudo pacman -S xdg-desktop-portal-gtk thunar tumbler ffmpegthumbnailer poppler-g
 
 >`gnome-keyring`提供密码保存功能。第一次保存密码会让你设置keyring的密码，可以空着。
 
+>`icoextract`exe缩略图
+
 更多thunar的额外功能可以看[archwiki的thunar页面](https://wiki.archlinux.org/title/Thunar)
 
 - 设置快捷键

@@ -270,7 +270,7 @@ NetworkManager使用`nmtui`，iwd用`impala`。无需额外程序。蓝牙使用
 使用`thunar`
 
 ```
-sudo pacman -S --needed xdg-desktop-portal-gtk thunar tumbler ffmpegthumbnailer poppler-glib gvfs-smb file-roller thunar-archive-plugin gnome-keyring thunar-volman gvfs-mtp gvfs-gphoto2 webp-pixbuf-loader
+sudo pacman -S --needed xdg-desktop-portal-gtk thunar tumbler ffmpegthumbnailer poppler-glib gvfs-smb file-roller thunar-archive-plugin gnome-keyring thunar-volman gvfs-mtp gvfs-gphoto2 webp-pixbuf-loader icoextract
 ```
 
 >`xdg-dekstop-portal-gtk`是gtk的xdg桌面门户
@@ -296,6 +296,9 @@ sudo pacman -S --needed xdg-desktop-portal-gtk thunar tumbler ffmpegthumbnailer 
 >`gvfs-gphoto2`连相机
 
 >`webp-pixbuf-loader` webp缩略图
+
+> `icoextract`exe缩略图
+
 
 - 右键从此处打开
 
