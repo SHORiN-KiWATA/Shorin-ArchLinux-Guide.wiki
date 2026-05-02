@@ -130,7 +130,7 @@ LANG=zh_CN.UTF-8
 推荐`wl-clipboard`配`cliphist`，gui用`cliphist-tui-git`
 
 ```
-yay -S wl-clipborad cliphist cliphist-tui-git
+yay -S wl-clipboard cliphist cliphist-tui-git
 ```
 在`autostart`里写
 

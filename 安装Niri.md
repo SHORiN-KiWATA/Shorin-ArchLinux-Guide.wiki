@@ -82,7 +82,8 @@ sudo pacman -S fish
 1. 安装
 
     ```
-    sudo pacman -S niri xwayland-satellite xdg-desktop-portal-gnome fuzzel alacritty（自己喜欢的终端仿真器）firefox   
+    sudo pacman -S niri xwayland-satellite xdg-desktop-portal-gnome fuzzel alacritty firefox
+    # alacritty 可以换成你喜欢的终端仿真器，例如 kitty / foot / ghostty   
     ```
 
     出现选项选择`pipewire-jack`
@@ -560,7 +561,7 @@ niri默认使用swaylock
 1. 安装
 
     ```
-    sudo pacman -S swaylock-effects
+    yay -S swaylock-effects
     ```
 
 2. 创建目录并编辑配置文件
