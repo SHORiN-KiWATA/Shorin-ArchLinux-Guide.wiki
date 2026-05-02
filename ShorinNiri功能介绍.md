@@ -99,7 +99,7 @@
 
 ## 输入法
 
-输入法使用fcitx5 + rime，默认输入方案是雾凇拼音。`super+空格`切换输入法。第一次启动输入法可能会卡死，用`Mod+F1`可以开关输入法进程。
+输入法使用fcitx5 + rime，默认输入方案是雾凇拼音，接入了万象语法模型和`rime-llm-translator`，`super+空格`切换输入法。第一次启动输入法可能会卡死，用`Mod+F1`可以开关输入法进程。
 
 - 输入法配置
 
@@ -111,6 +111,13 @@
 
   ![](pictures/shorin-niri/fcitx5-configtool.png)
 
+- `rime-llm-translator`
+
+  [详情点击此处跳转仓库](https://github.com/SHORiN-KiWATA/rime-llm-translator)
+
+  给Rime输入法接入大模型进行云拼音联想，支持TUI图形化配置。 输入时按下vv使用此功能。运行`rime-llm-config`可以打开tui进行配置。
+
+  
 更多输入法信息看[ShorinWiki_中文输入法](中文输入法)。
 
 ## 剪贴板
