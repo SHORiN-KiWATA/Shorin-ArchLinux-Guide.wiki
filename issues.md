@@ -21,6 +21,7 @@
 - [quickshell图标缺失](#quickshell图标缺失)
 - [networkmanager切换到iwd后端后使用impala联网提示operation aborted](#networkmanager切换到iwd后端后使用impala联网提示operation-aborted)
 - [obs导致显卡占用飙升进而导致游戏帧数大幅下降](#obs导致显卡占用飙升进而导致游戏帧数大幅下降)
+- [天选4锐龙版2023使用Niri关闭屏幕后会自己亮屏](#天选4锐龙版2023使用niri关闭屏幕后会自己亮屏)
 
 ## efibootmgr里面有超级多启动项
 
@@ -335,3 +336,19 @@ sudo systemctl restart NetworkManager
    如果obs的窗口开在前台，就会占用大量显卡资源，必须放在后台。
 
 所以obs的正确使用方法是，用窗口采集获取画面，确认排版没有问题后关闭预览，然后然后把obs的窗口关到后台。
+
+## 天选4锐龙版2023使用Niri关闭屏幕后会自己亮屏
+
+是没能正确识别主板的传感器轮询导致该轮询被视为了一次未知的按键输入，代码`240/0xf0`。
+
+如果你的情况和我相同，可以尝试屏蔽此按键：
+
+```
+sudo vim /etc/libinput/local-overrides.quirks
+```
+```
+[Asus WMI Hotkeys Ignore Phantom]
+MatchName=*Asus WMI hotkeys*
+AttrEventCode=-EV_KEY:0xf0;
+```
+重启后可以解决问题。
