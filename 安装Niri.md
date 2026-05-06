@@ -1,29 +1,7 @@
-目录
-
-- [Niri简介](安装Niri#什么是niri)
-- [更换Shell](安装Niri#可选更换shell为fish)
-- [安装Niri](安装Niri#安装)
-- [显示器配置](安装Niri#显示器配置)
-- [鼠标设置](安装Niri#关闭鼠标加速)
-- [基础组件](安装Niri#重要程序)
-- [系统语言](安装Niri#修改系统语言为中文)
-- [中文输入法](安装Niri#安装中文输入法)
-- [文件管理器](安装Niri#配置图形化文档管理器)
-- [锁屏设置](安装Niri#锁屏)
-- [电源管理](安装Niri#自动熄屏锁屏休眠)
-- [蓝牙](安装Niri#蓝牙)
-- [剪贴板](安装Niri#剪贴板)
-- [截图配置](安装Niri#截图)
-- [屏幕分享](安装Niri#屏幕分享)
-- [软件商店](安装Niri#软件商城)
-- [窗口切换](安装Niri#alttab切换窗口)
-- [亮度调节](安装Niri#笔记本屏幕亮度调节)
-- [壁纸管理](安装Niri#壁纸切换)
-- [面板(Waybar)](安装Niri#面板任务栏)
-- [进阶配置](安装Niri#niri配置文件修改)
-- [Overview壁纸](安装Niri#设置overview背景壁纸)
-- [大写锁定](安装Niri#可选大写锁定显示)
-- [自动登录](安装Niri#可选自动登录)
+- [什么是Niri](#什么是niri)
+- [可选：更换Shell为Fish](#可选更换shell为fish)
+- [安装Niri](#安装)
+- 
 
 ---
 
@@ -31,7 +9,7 @@
 
 ![](pictures/waybar-bottom-niri.png)
 
-视频教程：[「Niri入门指南」颠覆传统桌面体验，最适合新手的窗口管理器](https://www.bilibili.com/video/BV1fgUEBMEMZ/?share_source=copy_web&vd_source=1c6a132d86487c8c4a29c7ff5cd8ac50)
+视频教程（旧版）：[「Niri入门指南2025」颠覆传统桌面体验，最适合新手的窗口管理器](https://www.bilibili.com/video/BV1fgUEBMEMZ/?share_source=copy_web&vd_source=1c6a132d86487c8c4a29c7ff5cd8ac50)
 
 如果你想用我的配置文件一键安装niri，看：<https://github.com/SHORiN-KiWATA/shorin-arch-setup>
 
@@ -88,27 +66,27 @@ sudo pacman -S fish
 
     出现选项选择`pipewire-jack`
 
-    >`niri`本体
+    >`niri`本体；
 
-    >`xwayland-satellite`提供xwayland功能
+    >`xwayland-satellite`提供xwayland功能，xwayland是在wayland上运行x11软件的兼容环境；
 
-    >`xdg-desktop-portal-gnome`是niri推荐使用的桌面门户，提供文件选择、屏幕分享等功能
+    >`xdg-desktop-portal-gnome`是niri推荐使用的桌面门户，提供文件选择、屏幕分享等功能；
 
-    >`fuzzel`是niri默认的程序启动器
+    >`fuzzel`是niri默认的程序启动器；
 
-    >`alacritty`是niri默认的终端仿真器
+    >`alacritty`是niri默认的终端仿真器；
 
-    >`firefox`是linux上好用的浏览器
+    >`firefox`是linux上好用的浏览器；
 
 2. 第一次运行（此时会生成配置文件）
 
-    运行`niri-session`打开niri会话。有显示管理器的话在显示管理器切换会话。
+    运行`niri-session`打开niri会话。如果有显示管理器的话在显示管理器切换会话。
 
 3. 可选：修改默认终端
 
-    如果你使用的是别的终端的话可以编辑配置文件修改按键打开的终端。
+    如果你使用的不是`alacritty`可以编辑配置文件修改按键打开的终端。
 
-    super+shift+E退出niri
+    `super+shift+E`退出niri，用你喜欢的软件编辑Niri的配置文件：
 
     ```shell
     vim ~/.config/niri/config.kdl
@@ -116,9 +94,7 @@ sudo pacman -S fish
 
     PS：没有特指的话后面所有“编辑配置文件”指的都是这个文件。
 
-    `/`键，搜索`alacritty`；
-
-    找到：
+    `/`键，搜索`alacritty`，找到下面这行内容：
 
     ```
     Mod+T hotkey-overlay-title="Open a Terminal: alacritty" { spawn "alacritty"; }
@@ -130,31 +106,34 @@ sudo pacman -S fish
 
     - 关于niri设置自定义快捷键
 
-        当命令有多个部分时，有两种写法。一种是`spawn`，需要把命令分段写在多个引号里。
+        当命令由多个部分组成时有两种写法。一种是`spawn`，需要把命令分段写在多个引号里；
 
         ```
         spawn "kitty" "-e" "fish"
         ```
 
-        另一种是`spawn-sh`，命令不用分段，直接写在一个引号里
+        另一种是`spawn-sh`，命令不用分段，直接写在一个引号里；
 
         ```
         spawn-sh "kitty -e fish"
         ```
 
-        `-sh`的写法性能消耗会略高一点（但是方便）
+        `-sh`的写法更方便，但是会有额外的性能开销，命令很长懒得分段或者命令中有shell符号时（如`||`）使用`-sh`。
+
 
 4. 基础使用方法
 
-    `super+shift+/`打开重要快捷键教程
+    > `Super`键就是`Win`键
 
-    `super+t`打开终端
+    `Super+shift+/`打开重要快捷键教程
 
-    `super+d`打开应用启动器
+    `Super+t`打开终端
 
-    `super+u/i`上下切换工作区
+    `Super+d`打开应用启动器
 
-    知道这些就可以开始使用niri啦。
+    `Super+u/i`上下切换工作区
+
+    知道这些就可以开始使用niri啦，详细的按键教程可以后续看`快捷键教程菜单`和配置文件。
 
 ## 显示器配置
 
@@ -166,7 +145,7 @@ sudo pacman -S fish
     sudo pacman -S wdisplays
     ```
 
-    PS:`wdisplays`可以临时修改显示设置，但无法保存到niri文件。
+    `wdisplays`用于临时修改显示设置，无法保存到niri文件。
 
 1. 运行命令获取显示器信息
 
@@ -202,7 +181,7 @@ sudo pacman -S fish
    ………………
    ```
 
-   记住``eDP-1``和``DP-2``这部分，然后在``avaliable modes``里找到自己需要的模式，格式为``分辨率@刷新率``。
+   记住`eDP-1`和`DP-2`这部分名称，然后在`avaliable modes`里找到自己需要的模式，格式为`分辨率@刷新率`。
 
 2. 配置文件内修改``output{}``
 
@@ -226,9 +205,13 @@ sudo pacman -S fish
    }
    ```
 
-   有多个显示器的话就再写一个``output{}``，把最左上角的显示器的位置设置为`position x=0 y=0`，然后计算其他显示器的位置。
+3. 多显示器的情况
 
-   我的eDP-1显示器位置是``x=0 y=0``在最左上角，我想把DP-2显示器放在它的右边，那就要更改``x=0``的值。eDP-1是2560x1440分辨率，1.33缩放，那横向就是2560/1.33=1924.81203008，约等于1925。那我DP-2的位置就是``x=1925 y=0``。其他位置也是按照这个方法计算。想放在下面就修改y轴的值。设置了旋转的话计算的时候横竖的值也要对应旋转。
+   需要给每一个显示器都配置一个`output{}`，通过`DP-2`这样的名称指定该配置生效的显示器。
+   
+   显示器的位置关系需要一些计算，根据你的显示器的摆放位置，把最左边或者最左上角的显示器的位置设置为`position x=0 y=0`，然后以此为原点设置其他显示器的位置。
+
+   我的`eDP-1`显示器位置是``x=0 y=0``在最左上角，我想把DP-2显示器放在它的右边，那就要更改`x=0`的值。eDP-1的分辨率是2560x1440，1.33缩放，那横向像素就是`2560/1.33=1924.81203008`，约等于`1925`。那我DP-2的位置就应该设置为``x=1925 y=0``。以此类推，想放在下面就修改y轴的值，设置了旋转的话计算的时候横竖的值也要对应旋转。
 
    ```rust
     output "DP-2"{
@@ -242,7 +225,7 @@ sudo pacman -S fish
 
 [niri_wiki_input](https://github.com/YaLTeR/niri/wiki/Configuration:-Input)
 
-找到``input{mouse{}``取消`accel-profile "flat"`的注释。
+找到`input{mouse{}}`，取消`accel-profile "flat"`的注释。
 
 ```
 mouse {
@@ -271,9 +254,9 @@ mouse {
 
     >`polkit-gnome`需要管理员权限的软件会通过polkit询问权限，没有polkit的话就无法启动，例如`btrfs-assistant`。
 
-2. 设置重要程序随着niri启动
+2. 设置重要程序在niri启动时自动启动
 
-    niri会话是作为systemd服务启动的，所以可以用systemd启动那些重要程序，但是修改niri配置文件会更方便移植。
+    niri会话是作为systemd服务启动的，所以可以用systemd启动那些重要程序，但是修改niri配置文件会更方便。
 
     ```
     vim ~/.config/niri/config.kdl
@@ -304,7 +287,9 @@ mouse {
 - 编辑mako的配置文件设置通知的显示时长
 
     ```
+    # 创建目录
     mkdir -p ~/.config/mako
+    # 编辑文件
     vim ~/.config/mako/config
     ```
 
@@ -314,6 +299,7 @@ mouse {
     ```
 
     ```
+    # 重新加载配置
     makoctl reload
     ```
 
@@ -330,7 +316,9 @@ environment {
 
 用`LANG`变量设置本地化使用中文。再把`LC_CTYPE`设置为英文解决输入法漏字的异常。
 
-- 如果是archinstall安装，需要额外进行如下操作：
+>已知问题：`LC_CTYPE`为英文导致Steam无法输入中文，可以`yay -S pins-git`安装`pins`编辑Steam的.desktop文件，在`Exec=`的开头添加`env LC_CTYPE=zh_CN.UTF-8`以中文启动Steam。
+
+- 如果是archinstall安装的系统，需要额外进行如下操作：
 
   1. ```
      sudo vim /etc/locale.gen 
@@ -377,13 +365,14 @@ environment {
 
 ## 配置图形化文档管理器
 
-### nautilus
+### Nautilus
 
-安装`xdg-desktop-portal-gnome`会默认把`nautilus`装上，这是gnome的文档管理器。使用这条命令补全nautilus的功能。
+安装`xdg-desktop-portal-gnome`会把`nautilus`作为依赖装上，这是GNOME桌面环境的文档管理器。使用这条命令补全它的功能：
 
 ```
-sudo pacman -S ffmpegthumbnailer gvfs-smb nautilus-open-any-terminal file-roller gnome-keyring gst-plugins-base gst-plugins-good gst-libav
+sudo pacman -S ffmpegthumbnailer gvfs-smb nautilus-open-any-terminal file-roller gnome-keyring gst-plugins-base gst-plugins-good gst-libav icoextract python-pillow
 ```
+<details close><summary>[展开]软件包的介绍</summary>
 
 >`ffmpegthumbnailer`视频预览
 
@@ -397,31 +386,37 @@ sudo pacman -S ffmpegthumbnailer gvfs-smb nautilus-open-any-terminal file-roller
 
 >`gst-plugins-base gst-plugins-good gst-libav`这些让你可以预览视频信息
 
+>`icoextract` `python-pillow` exe缩略图
+
 >可选：
 
 >`nautilus-image-converter`右键方便调整图片大小或者旋转
 
 >`libheif webp-pixbuf-loader libopenraw gst-plugins-bad gst-plugins-ugly`提供更多视频、图片格式支持
 
->`gnome-font-viewer`字体缩略图
+>`gnome-font-viewer`字体缩略图和字体管理
 
-- 更改默认终端为kitty
+</details>
 
-    安装`xdg-terminal-exec`
+- 更改默认终端为kitty（你使用的终端）
+
+    安装`xdg-terminal-exec`，这个包需要从AUR安装：
 
     ```
     yay -S xdg-terminal-exec
     ```
 
-    编辑`~/.config/xdg-terminals.list`
+    编辑`~/.config/xdg-terminals.list`设置Kitty为第一优先级：
 
     ```
     echo "kitty.desktop" > ~/.config/xdg-terminals.list
     ```
 
-    如果有多个终端的话就按照顺序写多行。
+    >此处的`kitty.desktop`应为你使用的终端的实际`.desktop`文件名称
 
-- 设置nautilus右键从此处打开kitty
+    如果需要多个终端的话就按照优先级顺序从上到下写多行。
+
+- 设置Nautilus`右键从此处打开kitty`
 
     使用dbus设置dconf
 
@@ -429,11 +424,9 @@ sudo pacman -S ffmpegthumbnailer gvfs-smb nautilus-open-any-terminal file-roller
     gsettings set com.github.stunkymonkey.nautilus-open-any-terminal terminal kitty
     ```
 
-- 设置右键从此处打开终端的shell为fish
+- 设置右键从此处打开kitty的shell为fish
 
-    从nautilus右键打开kiity默认是bash，这里介绍另一种打开kitty就是fish的方法:
-
-    可以修改kitty的配置文件设置kitty的shell为fish
+    从nautilus右键打开kiity默认是bash，可以编辑kitty的配置文件设置默认使用fish:
 
     ```
     vim ~/.config/kitty/kitty.conf
@@ -447,43 +440,39 @@ sudo pacman -S ffmpegthumbnailer gvfs-smb nautilus-open-any-terminal file-roller
 
     美化kitty的部分在这里：[kitty美化](终端美化#Kitty美化)
 
-- 设置快捷键
+- 设置打开文档管理器的快捷键
 
     ```
     vim ~/.config/niri/config.kdl
     ```
 
-    搜索bind
+    找到`binds{}`，在里面新建：
 
     ```
     Mod+E { spawn "nautilus";}
     ```
 
-- 如果nautilus启动慢
+- issue: 如果nautilus启动慢
 
-    是因为gtk4使用的新的渲染器和n卡驱动工具之间有一些兼容性问题，即这个包：'nvidia-utils'，解决办法是编辑nautilus的环境变量，使用旧的渲染器。
+    如果你是带N卡的双显卡配置，大概率是因为GTK4使用的新的渲染器和N卡驱动工具之间有一些兼容性问题，解决办法是用以下环境变量启动Nautilus，让它使用旧的渲染器：
+
+    >编辑.desktop文件推荐从aur安装pins：`yay -S pins-git`
 
     ```
     env GSK_RENDERER=gl nautilus
     ```
 
-- 如果无法打开重命名窗口
-
-    加上`GTK_IM_MODULE`环境变量
-
-    ```
-    env GSK_RENDERER=gl GTK_IM_MODULE=fcitx nautilus
-    ```
-
-### thunar
+### 可选：Thunar
 
 [Xfce4-Projects](https://www.xfce.org/projects)
 
-如果你不想用nautilus，我推荐使用`xdg-desktop-portal-gtk`的thunar。thunar功能强大且内存占用仅50MB，推荐。
+如果你不想用Nautilus，我推荐使用`xdg-desktop-portal-gtk`的Thunar，功能强大，高度可自定义，且内存占用仅50MB。
 
 ```
-sudo pacman -S --needed xdg-desktop-portal-gtk thunar tumbler ffmpegthumbnailer poppler-glib gvfs-smb file-roller thunar-archive-plugin gnome-keyring thunar-volman gvfs-mtp gvfs-gphoto2 webp-pixbuf-loader icoextract
+sudo pacman -S --needed xdg-desktop-portal-gtk thunar tumbler ffmpegthumbnailer poppler-glib gvfs-smb file-roller thunar-archive-plugin gnome-keyring thunar-volman gvfs-mtp gvfs-gphoto2 webp-pixbuf-loader icoextract python-pillow
 ```
+
+<details close><summary>[展开]软件包介绍</summary>
 
 >`xdg-dekstop-portal-gtk`是gtk的xdg桌面门户
 
@@ -509,21 +498,23 @@ sudo pacman -S --needed xdg-desktop-portal-gtk thunar tumbler ffmpegthumbnailer 
 
 >`webp-pixbuf-loader` webp缩略图
 
->`icoextract`exe缩略图
+>`icoextract` `python-pillow` exe缩略图
 
-远程服务器上的图片的缩略图预览功能需要在首选项里手动开启。
+</details>
+
+预览远程服务器上的图片要调整首选项中的`缩略图`为`总是`。
 
 - 清理没什么用的侧边栏书签
 
-    在侧边栏的空白处右键即可设置显示哪些东西
+    在侧边栏的空白处右键
 
 - 右键从此处打开终端
 
-    thunar提供了强大的自定义右键功能。
+    Thunar提供了强大的自定义右键功能。点击左上角`编辑` > `配置自定义动作` > 选中`open in terminal here` > 点击小齿轮 > 命令改成`kitty`
 
-    点击左上角编辑 > 配置自定义动作 > 选中open in terminal here > 点击小齿轮 > 命令改成`kitty -e fish`
+- 配置使用Thunar进行文件选取
 
-- 配置门户
+    Niri默认使用GNOME的桌面门户进行文件选取，需要调整为GTK配合Thunar使用：
 
     ```
     mkdir -p ~/.config/xdg-desktop-portal/
@@ -536,13 +527,13 @@ sudo pacman -S --needed xdg-desktop-portal-gtk thunar tumbler ffmpegthumbnailer 
     org.freedesktop.impl.portal.FileChooser=gtk
     ```
 
-    >`default=gnome;gtk;`设置默认portal是gnome，如果gnome不行就fallback到gtk。
+    >`default=gnome;gtk;`设置默认门户是gnome，回退门户是gtk。这会让除文件选取以外的功能都使用GNOME门户，如`屏幕分享`。
 
-    >`org.freedesktop.impl.portal.FileChooser=gtk`设置文件选择器用gtk
+    >`org.freedesktop.impl.portal.FileChooser=gtk`设置文件选择用gtk
 
-    如果你使用的是kde的dolphin，可以把gtk改成kde。
+    >如果你使用的是kde的dolphin，可以把gtk改成kde。
 
-- 如果使用dolphin没有默认应用菜单可以看
+- issue: 如果使用dolphin没有默认应用菜单
 
     ```
     sudo pacman -S archlinux-xdg-menu
@@ -556,13 +547,14 @@ sudo pacman -S --needed xdg-desktop-portal-gtk thunar tumbler ffmpegthumbnailer 
 
 ## 锁屏
 
-niri默认使用swaylock
+niri默认配置文件里配使用了`swaylock`
 
 1. 安装
 
     ```
     yay -S swaylock-effects
     ```
+    >这是带美观效果的`swaylock`
 
 2. 创建目录并编辑配置文件
 
@@ -578,7 +570,7 @@ niri默认使用swaylock
     indicator-radius=200
     indicator-thickness=15
     effect-blur=10x5
-    font=Source Han Sans CN
+    font=Noto Sans CJK SC
     ```
 
     从上到下分别是：
@@ -593,11 +585,11 @@ niri默认使用swaylock
     字体（如果不设置这一项并且你没有设置fontconfig的话中文会乱码，具体使用什么字体取决于你安装了哪个字体。可以使用gnome-font-viewer查看）
     ```
 
-niri配置文件默认设置了一个Mod+Alt+L锁屏的快捷键，可以搜索swaylock自行修改
+niri默认设置了一个`Mod+Alt+L`锁屏的快捷键，如果要修改可以在配置文件搜索`swaylock`。
 
 ## 自动熄屏锁屏睡眠
 
-使用swayidle
+使用`swayidle`
 
 1. 安装
 
@@ -605,9 +597,9 @@ niri配置文件默认设置了一个Mod+Alt+L锁屏的快捷键，可以搜索s
     sudo pacman -S swayidle
     ```
 
-2. 创建swayidle脚本
+2. 创建`swayidle`脚本
 
-    虽然niri的wiki说可以使用systemd，但是为了方便移植，我使用脚本
+    >虽然niri的wiki说可以使用systemd，但是为了方便移植，我使用脚本
 
     ```
     mkdir -p ~/.config/niri/scripts
@@ -628,14 +620,13 @@ niri配置文件默认设置了一个Mod+Alt+L锁屏的快捷键，可以搜索s
     ```
     > 因兼容性问题，此处会报错`Failed to parse get BlockInhibited property: Invalid argument`。属于正常情况，不影响脚本功能。
 
-
     添加可执行权限
 
     ```
     chmod +x ~/.config/niri/scripts/swayidle.sh
     ```
 
-    现在开启（此处会有一个报错，正常，无视就行）
+    现在开启
 
     ```
     bash ~/.config/niri/scripts/swayidle.sh & disown
@@ -651,7 +642,7 @@ niri配置文件默认设置了一个Mod+Alt+L锁屏的快捷键，可以搜索s
 
 [ArchWiki-Bluetooth](https://wiki.archlinux.org/title/Bluetooth)
 
-我这里使用bluetui。
+这里使用`bluetui`。
 
 ```
 sudo pacman -S --needed bluez bluetui
@@ -664,6 +655,89 @@ sudo systemctl enable --now bluetooth
 `bluetui`可以打开终端交互界面
 
 ## 剪贴板
+
+你有两个选择，一个开箱即用，一个需要更有趣，但是要自己配置。
+
+- [Clipse](#clipse)
+- [Cliphist](#cliphist)
+
+### Clipse
+
+1. 安装 
+
+    ```
+    yay -S wl-clipboard clipse clipse-gui
+    ```
+    > `wl-clipboard`wayland合成器的标配剪贴板工具
+
+    > `clipse`是一个TUI剪贴板程序
+
+    > `clipse-gui`是基于GTK的图形界面
+
+2. 自动启动
+
+    ```
+    spawn-at-startup "clipse" "--listen"
+    ```
+
+3. 现在启动
+
+    ```
+    clipse --listen 
+    ```
+
+4. 设置打开`clipse-gui`的快捷键
+
+    ```
+    Mod+Alt+V {spawn "clipse-gui";}
+    ```
+
+5. 以浮动模式打开`clipse-gui`
+
+    ```
+    niri msg pick-window
+    ```
+
+    点选clipse-gui的窗口获取窗口信息，主要使用`title`或者`app-id`指定窗口。然后编辑niri的配置文件搜索`window-rule`，在合适的位置自己写一个窗口规则的代码块。
+
+    >或者搜`open-floating`，niri的默认配置里有一个被`/-`注释掉的示例配置。
+
+    ```
+    window-rule {
+        //match app-id用appid指定窗口规则生效的窗口
+        match app-id="clipse-gui"
+        
+        //规则是以浮动模式打开窗口
+        open-floating true
+    }
+    ```
+
+6. 禁用选取后自动粘贴
+
+    clipse-gui的配置文件里写入`enter_to_paste = False`可以禁用复制即粘贴，但是似乎没有生效。解决办法是把`paste_simulation_cmd_wayland=`里的命令改成true。
+
+    ```
+    paste_simulation_cmd_wayland = true
+    ```
+
+- Clipse的TUi
+
+    刚才介绍了，Clipse是一个TUI，你可以直接在终端运行`clipse`命令打开TUI界面。如果你要使用TUI的话以下是示例配置：
+
+    ```
+    Mod+Alt+V {spawn-sh "kitty --class clipse -e clipse";}
+    ```
+
+    ```
+    window-rule {
+        match app-id="clipse"
+        open-floating true
+    }
+    ```
+
+### Cliphist
+
+Cliphist是一个剪贴板历史cli（命令行工具），我们可以基于这个工具自定义属于自己的图形界面。
 
 1. 安装
 
@@ -731,7 +805,7 @@ sudo systemctl enable --now bluetooth
     cliphist | fuzzel -d | cliphist decode | wl-copy
     ```
 
-1. 安装TUI
+4. 安装TUI
 
     我做的TUI，使用`kitty icat`进行图片预览，原理就是刚刚小游戏中的原理，占用仅7MB。
 
@@ -775,7 +849,13 @@ sudo systemctl enable --now bluetooth
 
 niri自带了截图功能，不仅可以截区域，还可以截取窗口或者全屏，很好用。在配置文件搜索`screenshot`可以找到键位。`screenshot-path`可以设置壁纸保存的位置和文件名模板。
 
+
+
 ### 编辑截图
+
+>有一个新项目叫[mark-shot](https://github.com/jswysnemc/mark-shot)，感兴趣的可以尝试，开箱即用，功能非常全面
+
+我使用`satty`
 
 ```
 sudo pacman -S satty
@@ -793,19 +873,32 @@ sudo pacman -S satty
     copy-command = "wl-copy"
     focus-toggles-toolbars= true
     actions-on-right-click = ["save-to-clipboard"]
+    [font]
+    family = "Noto Sans"
+    style = "Regular"
+    fallback = [
+        "Noto Sans CJK SC",
+        "Noto Sans CJK JP",
+        "Noto Sans CJK TC",
+        "Noto Sans CJK KR"
+    ]
     ```
 
-​  >`focus-toggles-toolbars= true`设置自动隐藏工具栏
+    >`focus-toggles-toolbars= true`设置自动隐藏工具栏
 
-​  >`actions-on-right-click = ["save-to-clipboard"]`设置右键复制到剪贴板
+    >`actions-on-right-click = ["save-to-clipboard"]`设置右键复制到剪贴板
 
-niri截图的命令行工具暂时不支持把图片的数据传给别的软件，但截图数据会自动保存到剪贴板，我们可以从剪贴板获取图片数据。
+    >`[font]`这块的设置中文字体可以让satty支持输入中文
 
-```
-Mod+Shift+S {spawn-sh "wl-paste | satty -f -";}
-```
+- 设置编辑截图的快捷键
+  
+    niri截图的命令行工具暂时不支持把图片的数据传给别的软件，但截图数据会自动保存到剪贴板，我们可以从剪贴板获取图片数据。
 
-先用niri的截图工具截图（不论全屏、选择区域、聚焦窗口截图都可以），然后按下这个快捷键手动让satty读取剪贴板里的那张截图。最可控，最简单，无额外性能开销。
+    ```
+    Mod+Shift+S {spawn-sh "wl-paste | satty -f -";}
+    ```
+
+    先用niri的截图工具截图（不论全屏、选择区域、聚焦窗口截图都可以），然后按下这个快捷键手动让satty读取剪贴板里的那张截图。最可控，最简单，无额外性能开销。
 
 ## 屏幕分享
 
@@ -817,7 +910,7 @@ niri通过gnome的xdg桌面门户进行屏幕分享，我们已经安装了，�
 spawn-sh-at-startup "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=niri & /usr/lib/xdg-desktop-portal-gnome"
 ```
 
-做两件事，通过`WAYLAND_DISPLAY`和`XDG_CURRENT_DESKTOP=niri`这两个变量让dbus和systemd知道我的当前wayland会话是哪个，桌面环境是什么。然后确保启动gnome的桌面门户提供屏幕分享功能。设置完之后要重启niri。
+>通过`WAYLAND_DISPLAY`和`XDG_CURRENT_DESKTOP=niri`这两个变量让dbus和systemd知道我的当前wayland会话是哪个，桌面环境是什么。然后确保启动gnome的桌面门户提供屏幕分享功能。设置完之后要重启niri。
 
 ## 软件商城
 
@@ -827,56 +920,45 @@ sudo pacman -S bazaar
 
 ## alt+tab切换窗口
 
-- niri自带
+niri自带
 
-    <https://github.com/YaLTeR/niri/wiki/Configuration:-Recent-Windows>
+<https://github.com/YaLTeR/niri/wiki/Configuration:-Recent-Windows>
 
-- 可选：niriswitcher
+以下是一个示例配置
 
-    （niri从25.11版本开始自带有缩略图预览的alt+tab切换功能，此配置不再必须）
+```rust
+// 带缩略图的alt+tab切换窗口功能（但是我设置的是super+tab，更符合逻辑）
+recent-windows {
+    // 取消//off的注释可以禁用
+    // off
+    debounce-ms 750
+    open-delay-ms 150
 
-    1. 安装
+    highlight {
+        active-color "#999999ff"
+        urgent-color "#ff9999ff"
+        // 缩略图背景内间距
+        padding 30
+        // 缩略图的背景圆角
+        corner-radius 12
+    }
 
-        ```
-        yay -S niriswitcher
-        ```
+	//设置缩略图大小
+    previews {
+        max-height 480
+        max-scale 0.2
+    }
 
-        现在启动
-
-        ```
-        niriswitcher & disown
-        ```
-
-    2. 自动启动
-
-        ```
-        spawn-at-startup "niriswitcher"
-        ```
-
-    3. 快捷键
-
-        ```
-        Alt+Tab repeat=false {spawn "niriswitcherctl" "show" "--window";}
-        ```
-
-    4. 编辑niriswitcher的配置文件
-
-        ```
-        mkdir -p ~/.config/niriswitcher
-        vim ~/.config/niriswitcher/config.toml
-        ```
-
-        设置只显示当前显示器
-
-        ```
-        current_output_only = true
-        ```
-
-    5. 现在启动
-
-        ```
-        niriswitcher & disown
-        ```
+    binds {
+        // scope可以设置显示的窗口是当前工作区的、还是当前显示器的、或者显示全部窗口
+        Mod+Tab         { next-window scope="workspace"; }
+        Mod+Shift+Tab   { previous-window scope="workspace"; }
+        // grave是波浪键，显示当前应用的所有窗口
+        Mod+grave       { next-window     filter="app-id"; }
+        Mod+Shift+grave { previous-window filter="app-id"; }
+    }
+}
+```
 
 ## 笔记本屏幕亮度调节
 
@@ -1000,7 +1082,7 @@ sudo pacman -S brightnessctl
 1. 安装依赖
 
     ```
-    yay -S --needed cava grim slurp hyprpicker ddcutil-service wl-longshot-git shorin-contrib-git
+    yay -S --needed cava grim slurp hyprpicker ddcutil-service wl-longshot-git shorin-contrib-git shorin-screenrec-menu-git wf-recorder wl-screenrec
     ```
 
     >`grim` 截图工具
@@ -1015,6 +1097,7 @@ sudo pacman -S brightnessctl
 
     >`shorin-contrib-git`更新模块、常用命令等功能。
 
+    >`shorin-screenrec-menu-git` `wf-recorder` `wl-screenrec`录屏模块
 
     - ddcutil安装和使用方法
 
@@ -1033,13 +1116,9 @@ sudo pacman -S brightnessctl
     git clone https://github.com/SHORiN-KiWATA/shorin-niri.git
     ```
 
-    找到`dotfiles/.config/waybar-niri-LikeWin11`文件夹，复制到`~/.config/`目录下，把文件夹重命名为`waybar`
+    找到`dotfiles/.config/waybar-niri-LikeWin11`文件夹，复制到`~/.config/`目录下，把文件夹重命名为`waybar`，然后重启waybar就可以啦。
 
-    重启waybar就可以啦
-
-    PS：如果有模块无法正常使用的话检查一下`.config/waybar/modules.jsonc`里的脚本路径对不对。
-
-#### 根据壁纸自动更改颜色
+#### 根据壁纸自动更改waybar颜色
 
 使用matugen根据壁纸生成颜色，让waybar自动变更颜色。
 
@@ -1086,8 +1165,9 @@ sudo pacman -S brightnessctl
     把`post_command`改成：
 
     ```
-    post_command = matugen image $wallpaper
+    post_command = matugen image $wallpaper --source-color-index 0 
     ```
+    >`--source-color-index`是新版matugen的选项，可以在多个`source color`中进行选择
 
 6. 使用wayppaer切换壁纸
 
@@ -1151,6 +1231,8 @@ sudo pacman -S brightnessctl
     ```
 
 ## 设置overview背景壁纸
+
+Mod+O键打开的Overview的背景现在是灰色的，我们来设置壁纸。
 
 任意壁纸程序都可以，这里以awww为例。
 
