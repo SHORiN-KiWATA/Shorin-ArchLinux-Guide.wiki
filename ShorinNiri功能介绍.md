@@ -174,15 +174,7 @@
   
   ![](pictures/shorin-niri/waybar/screenshot-right.gif)
 
-  中键可以长截图，有`grim`、`wf-recorder`和`wl-screenrec`三种后端。
-  
-  `grim`模式的原理是用imagemagick将多个宽度相等的截图拼接起来。使用时第一次框选的宽度就是长截图的宽度，后续只要截取需要的高度即可，每次截图要自己记住截图末尾位置。这个模式还可以用来拼接视频字幕截图。
-
-  ![](pictures/shorin-niri/waybar/longshot-grim.gif)
-  
-  另外两个是用录屏+python算法生成长截图（这个模式在透明背景的情况下效果不好）。使用时框选录制区域，然后滚轮缓慢向下滚轮，回车结束录制后自动生成长截图（第一次使用会生成python环境）。
-
-  ![](pictures/shorin-niri/waybar/longshot-rec.gif)
+  中键可以长截图，详情看：[SHORiN-KiWATA/wl-longshot](https://github.com/SHORiN-KiWATA/wl-longshot)
 
 - 剪贴板模块`custom/clipboard`
 
