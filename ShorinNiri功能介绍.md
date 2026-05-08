@@ -69,16 +69,6 @@
 
   缓存文件路径：`~/.cache/blur-wallpapers/`
 
-- Niri窗口模糊
-
-  运行`niri-blur-toggle`可以切换到带blur的niri开发分支，可执行文件会安装到`/usr/local/bin`。`niri-blur-toggle -h`可以输出更多使用方法。
-
-  ![](pictures/shorin-niri/niri-blur-toggle.png)
-  
-  blur相关的配置会写在`~/.config/niri/config.kdl`底部，有中文注释。
-
-  ![](pictures/shorin-niri/niri-blur-toggle-config.png)
-
 - overview概览背景壁纸
 
   切换壁纸时通过waypaper配置文件中的`post_command`功能自动运行`~/.config/scripts/niri_set_overview_blur_dark_bg.sh`脚本设置overview背景为当前壁纸的暗色模糊版本。
@@ -304,11 +294,11 @@ shell使用`fish`，配置文件在`~/.config/fish/`，其下的`config.fish`文
 
 - `f`命令
 
-这是我自制的二次元老婆生成器，用`fastfetch`显示系统信息的同时随机下载二次元图片替代掉原本的archlogo。
+  这是我自制的二次元老婆生成器，用`fastfetch`显示系统信息的同时随机下载二次元图片替代掉原本的archlogo。
 
-脚本位置：`~/.config/scripts/fastfetch-random-wife.sh`
+  脚本位置：`~/.config/scripts/fastfetch-random-wife.sh`
 
-缓存位置：`~/.cache/fastfetch_waifu`
+  缓存位置：`~/.cache/fastfetch_waifu`
 
 - `fnsfw`命令
 
@@ -336,9 +326,15 @@ shell使用`fish`，配置文件在`~/.config/fish/`，其下的`config.fish`文
 
 - 粘贴剪贴板图片为文件（`ctrl+alt+v`）
 
-除了`thunar`，`nautilus`也作为`xdg-desktop-portal-gnome`的依赖被安装了，在软件菜单里叫文档，图标是个蓝色的柜子。
+- 右键从此处打开VSCode
 
-我还安装了`yazi`作为终端文档管理器，方便在终端管理文件。
+- 右键获取文件所有权
+
+可以在Thunar的左上角点击`编辑`-->`配置自定义动作`
+
+> btw，我保留了`右键从此处打开终端`是英文`Open Terminial Here`的设计
+
+除了`thunar`，`nautilus`也作为`xdg-desktop-portal-gnome`的依赖被安装了，在软件菜单里叫文档，图标是个蓝色的柜子。我还安装了`yazi`作为终端文档管理器，方便在终端管理文件。
 
 ## 显示管理器（登录界面）
 
@@ -347,7 +343,6 @@ shell使用`fish`，配置文件在`~/.config/fish/`，其下的`config.fish`文
 ## 常用命令
 
 大部分常用命令由`shorin-contrib-git`AUR包提供，运行`shorin`命令可以看到所有可用的命令和简介，我在安装时已经用`shorin link`命令将他们链接到了`~/.local/bin`下，使用时可以不加`shorin`作为父命令。
-
 
 - `shorinniri`
   
