@@ -77,6 +77,8 @@
 
 1. 关闭安全启动（security boot）
 
+    > 部分发行版已支持安全启动，可以查阅官方文档。
+
     重启电脑进入BIOS关闭安全启动。
 
 2. 关闭TPM
@@ -91,4 +93,5 @@
 
     通常是F10键
 
-## 下一节：[Archl Linux安装教程](安装ArchLinux)
+## 下一节：[Archl Linux安装教程](安装ArchLinux) | [Linux Mint入门指南](./Linuxmint入门.md) | [CachyOS 入门指南](./CachyOS.md)
+
