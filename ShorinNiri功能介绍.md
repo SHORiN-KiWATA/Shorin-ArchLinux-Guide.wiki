@@ -292,10 +292,6 @@ shell使用`fish`，配置文件在`~/.config/fish/`，其下的`config.fish`文
 
   缓存位置：`~/.cache/fastfetch_waifu`
 
-- `fnsfw`命令
-
-  :)
-
 - `ls`
 
   查看目录的功能使用`eza`。
