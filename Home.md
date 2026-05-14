@@ -84,12 +84,6 @@ Distro Hopping *[注1]* 期间查阅了很多资料，深感中文互联网Linux
 
     因更换自研桌面导致各种问题，处于转型期，暂时不推荐日用。
 
-  - [Manjaro](https://manjaro.org/)
-
-    > 多此一举
-
-    不符合Arch生态的Arch衍生发行版，不推荐任何人奔着“易用的Arch”这个名头使用Manjaro。
-
   - [Kali Linux](https://www.kali.org/)
 
     > 拒绝中二病
