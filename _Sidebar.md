@@ -118,6 +118,7 @@
 ## [虚拟机](虚拟机)
 
 - [VMware](虚拟机#vmware)
+- [Docker](./虚拟机.md#docker)
 - [Winboat-安装最简单的win虚拟机](虚拟机#winboat)
 - [VirutalBox](虚拟机#virtualbox)
 - [Distrobox](虚拟机#distrobox)
