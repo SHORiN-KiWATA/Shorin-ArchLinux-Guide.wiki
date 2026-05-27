@@ -266,3 +266,64 @@ lmstudio会贴心地提示你能不能使用。
 别的玩法交给你自己研究啦~
 
 
+## 网络搜索
+
+在astrbot的配置页面可以设置通过api使用网络搜索服务提供商的付费服务，以下这两个每个月有1000免费额度。
+
+- [Firecrawl](https://www.firecrawl.dev/)
+- [Tavily](https://www.tavily.com/)
+
+### searxng
+
+免费额度不够用但是又不想花钱的话可以本地部署一个[searxng](https://github.com/searxng/searxng)
+
+推荐使用docker compose部署，arch安装docker看：[虚拟机_docker](./虚拟机.md#docker)
+
+1. 创建存放searxng的目录
+
+    >随便一个你喜欢的地方
+    ```
+    mkdir -p ~/Documents/searxng
+    ```
+2. 进入目录
+
+    ```
+    cd ~/Documents/searxng
+    ```
+3. 下载配置
+
+    ```
+    curl -fsSL \
+    -O https://raw.githubusercontent.com/searxng/searxng/master/container/docker-compose.yml \
+    -O https://raw.githubusercontent.com/searxng/searxng/master/container/.env.example
+
+    # 复制.env文件（如果你需要开放外部网络访问或者编辑端口的话修改这个文件）
+    cp -i .env.example .env
+    ```
+4. 启动
+
+    ```
+    docker compose up -d
+    ```
+
+- 其他命令
+
+    ```
+    # 关闭
+    docker compose down
+
+    # 更新(要先关闭)
+    docker compose pull
+
+    # 查看
+    docker compose ps 
+    ```
+
+5. 使用
+
+    默认端口为8080，可以访问`http://localhost:8080`进行使用，设置界面可以设置具体的搜索引擎、隐私安全等内容。
+
+6. 接入ai
+
+    安装opencode，随便找个ai让你写个searxng的插件，提供给llm自动调用的工具就可以了。
+
