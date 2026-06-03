@@ -359,13 +359,7 @@ looking glass通过共享内存实现屏幕分享，专为显卡直通虚拟机�
    
    计算结果以2的n次幂向上取整。
    
-   不想算的话有个简单的口诀：
-   
-   - 1080p非高刷32MB
-   - 1080p高刷或2k高刷64MB
-   - 2k超高刷或4K高刷128MB
-   
-2. 共享内存配置
+3. 共享内存配置
 
    分kvmfr内核模块和标准共享内存两种方式。
 
@@ -538,15 +532,15 @@ looking glass通过共享内存实现屏幕分享，专为显卡直通虚拟机�
    
        确认有`spice显示协议`，`显卡`设置为`none`
    
-      2. 键鼠传输
+      1. 键鼠传输
    
          添加virtio键盘和virtio鼠标（要在xml里面更改`bus=“ps2”`为`bus=“virtio”`）
    
-      3. 剪贴板同步
+      2. 剪贴板同步
    
          确认有`信道(spice)`，没有的话添加，设备类型为`spice`
    
-      4. 声音传输
+      3. 声音传输
    
          确认有`声卡ich9`，点击概况，去到xml底部，在里面找到下面这段，确认`type`为`spice`
    
@@ -713,6 +707,8 @@ memlbaloon的目的是提高内存的利用率，但是由于它会不停地“�
    ```
 
 ### cpupin
+
+>这部分可能有些复杂，不明白的话可以装个本地的agent，比如opencode，让ai帮你配置。
 
 [PCI passthrough via OVMF - ArchWiki](https://wiki.archlinux.org/title/PCI_passthrough_via_OVMF#CPU_pinning)
 
