@@ -31,6 +31,7 @@ Distro Hopping *[注1]* 期间查阅了很多资料，深感中文互联网Linux
     除去[基于Arch开发的SteamOS](https://lists.archlinux.org/archives/list/arch-dev-public@lists.archlinux.org/thread/RIZSKIBDSLY4S5J2E2STNP5DH4XZGJMR/)，Arch Linux、Linux Mint和CachyOS常居排行榜前三。
 
     如果你是第一次接触Linux，[Linux Mint](https://linuxmint.com/)就是最佳的入门之选，你将拥有最无痛的新手体验。
+    >这涉及到Linux显示协议的变迁。现在大部分桌面和发行版都已经转向新的Wayland协议，但是Wayland严格的权限管理加上软件厂商消极的适配开发~~点名批评国产厂商~~，常常导致软件在Wayland上有各种问题，而LinuxMint仍默认使用旧的X11以获得更稳定更完整的使用体验。
 
     如果想更进一步，获得最佳的桌面端Linux体验，Steam排名第一的[Arch Linux](https://archlinux.org/)是最佳选择。
 
@@ -71,11 +72,12 @@ Distro Hopping *[注1]* 期间查阅了很多资料，深感中文互联网Linux
 - **发行版避雷**
 
   以下是我不建议当作桌面端日用的发行版。
-  - [Ubuntu]
- 
-    >Snap存在很多问题
 
-    Ubuntu强推Snap软件生态，但Snap包常常会出现各种兼容问题，我已知的有OBS录屏无法使用、浏览器创建webapp异常、文件提取器异常等。如果你奔着Ubuntu易用的名头想要使用Ubuntu，请使用Ubuntu的衍生版本，例如[ZorinOS](https://zorin.com/os/)和[AnduinOS](https://www.anduinos.com/)。
+  - [Ubuntu](https://ubuntu.com/)
+ 
+    > Snap
+
+    Ubuntu的标语是`Modern enterprise open source`（现代企业级开源），个人桌面用户并非其业务。Ubuntu的`Snap`作为一个系统至关重要的软件商城，其服务端完全闭源、中心化，被Canonical垄断，甚至你使用apt安装某些软件时会强制捆绑安装snap~~怎么我都用Linux了还要被捆绑安装~~，这样闭源垄断的软件分发应该被抵制。即使不谈立场问题，Ubuntu强推Snap，但是Snap安装的软件是在沙盒里的，这会导致各种兼容性问题。如果你奔着Ubuntu的名头想要使用Ubuntu，请使用Ubuntu的衍生版本，它们在软件安装方面通常优先使用原生deb包，辅以更符合XDG桌面规范的Flatpak，例如[LinuxMint](https://linuxmint.com/)、[ZorinOS](https://zorin.com/os/)和[AnduinOS](https://www.anduinos.com/)。
 
   - [Pop!_OS](https://system76.com/pop/)
 
