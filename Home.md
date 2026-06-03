@@ -71,12 +71,11 @@ Distro Hopping *[注1]* 期间查阅了很多资料，深感中文互联网Linux
 - **发行版避雷**
 
   以下是我不建议当作桌面端日用的发行版。
+  - [Ubuntu]
+ 
+    >Snap存在很多问题
 
-  - [Ubuntu](https://cn.ubuntu.com/)
-
-    > Fu*K Snap
-
-    以易用的Linux闻名，但是糟糕的软件包管理导致遇到问题时难以解决，劫持用户命令的做法令人作呕。现如今比Ubuntu更易用的发行版有很多，除非有特殊需求，不推荐日用。
+    Ubuntu强推Snap软件生态，但Snap包常常会出现各种兼容问题，我已知的有OBS录屏无法使用、浏览器创建webapp异常、文件提取器异常等。如果你奔着Ubuntu易用的名头想要使用Ubuntu，请使用Ubuntu的衍生版本，例如[ZorinOS](https://zorin.com/os/)和[AnduinOS](https://www.anduinos.com/)。
 
   - [Pop!_OS](https://system76.com/pop/)
 
@@ -100,7 +99,7 @@ Distro Hopping *[注1]* 期间查阅了很多资料，深感中文互联网Linux
 
     > 面向开发者的测试分支
 
-    有些人会推荐通过Sid分支兼顾新软件包和deb生态，但[官方文档](https://wiki.debian.org/DebianUnstable)明确指出Sid不是滚动发行版本，也不保证拥有发行版的质量。
+    有些人会推荐通过Sid分支兼顾新软件包和deb生态，但[官方文档](https://wiki.debian.org/DebianUnstable)明确指出Sid不是滚动发行版本，也不保证拥有发行版的质量。如果你要用Debian Sid，请使用[PikaOS Linux](https://wiki.pika-os.com/)。
 
   - [Deepin](https://www.deepin.org/index/zh)
 
