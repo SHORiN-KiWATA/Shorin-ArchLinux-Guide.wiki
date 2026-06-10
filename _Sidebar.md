@@ -58,10 +58,8 @@
   - [一键配置桌面环境](一键配置桌面环境)
 - [安装GNOME](安装GNOME)
 - [安装KDE Plasma](安装KDE)
-- [安装Hyprland](安装Hyprland)
 - [安装Niri](安装Niri)
 - [安装Labwc](安装Labwc)
-- [安装MangoWC](安装mangowc)
 
 
 ## [中文输入法](中文输入法)

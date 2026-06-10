@@ -5,7 +5,7 @@ CachyOS分为掌机版（Handheld Edition）和桌面版（Desktop Edition），
 
 ## 安装CachyOS
 
-进入live环境之后打开Cachos hello窗口，点击launche installer开启安装程序。
+进入live环境之后打开CachyOS hello窗口，点击launch installer开启安装程序。
 
 1. 语言
 
@@ -89,7 +89,7 @@ CachyOS分为掌机版（Handheld Edition）和桌面版（Desktop Edition），
 
     ![](pictures/cachyos/user.png)
 
-到这一步安装就算是完成了。CachOS会自动处理好必要的软件源和驱动，开箱即用。
+到这一步安装就算是完成了。CachyOS会自动处理好必要的软件源和驱动，开箱即用。
 
 ## 必要的配置
 

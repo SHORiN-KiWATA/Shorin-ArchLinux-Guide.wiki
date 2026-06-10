@@ -122,7 +122,7 @@ Ctrl+C可以中止正在运行的命令。
      
      station wlan0 scan #扫描网络
 
-     station wlan0 get-networks #列出所有扫描的的wifi
+     station wlan0 get-networks #列出所有扫描的wifi
 
      station wlan0 connect 【此处是你的wifi名字（不能是中文）】
      ```
