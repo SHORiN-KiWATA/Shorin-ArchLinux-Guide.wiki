@@ -2,8 +2,8 @@
 
 去想要安装的Linux系统的官网下载ISO文件。官网下载慢的话可以找一找镜像站，主流Linux发行版通常会在下载页面提供镜像站链接。
 
-- [Archlinux](https://archlinux.org/download/)
-- [LinuxMint](https://linuxmint.com/download.php)
+- [Arch Linux](https://archlinux.org/download/)
+- [Linux Mint](https://linuxmint.com/download.php)
 - [CachyOS](https://cachyos.org/download/)
 
 ## 制作系统盘
