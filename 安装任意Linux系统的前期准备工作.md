@@ -93,5 +93,5 @@
 
     通常是F10键
 
-## 下一节：[Arch Linux安装教程](安装ArchLinux) | [Linux Mint入门指南](./Linuxmint) | [CachyOS 入门指南](./CachyOS)
+## 下一节：[Arch Linux安装教程](安装ArchLinux) | [Linux Mint入门指南](./Linuxmint入门) | [CachyOS 入门指南](./CachyOS)
 
