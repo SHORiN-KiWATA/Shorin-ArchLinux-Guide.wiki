@@ -2,6 +2,8 @@
 
 - [手动安装](#手动安装)
 
+- [AI助手安装](#ai助手安装)
+
 - [脚本安装](#脚本安装)
 
 - [手动安装省流版](手动安装省流版)
@@ -784,6 +786,59 @@ cmatrix -r
 下一节：[安装桌面环境前的准备](安装桌面环境前的准备)
 
 ---
+
+## AI助手安装
+
+使用 OpenCode 提供的免费开源大模型快速进行系统安装。
+
+1. 安装AI助手
+
+   ```
+   pacman -Sy opencode
+   ```
+
+   `opencode` 命令打开AI助手，输入`/models`把模型切换成国产开源模型，如`deepseek`。
+
+2. 给AI指令进行系统安装
+
+   因为 Live 环境没有中文输入法，只能用英文和AI交流，输入一些简单的短语就行，AI会理解你的意思的，以下是一个最小化的提示词示例：
+
+   ```
+   We are in Archiso live. First, increase cowspace size. Then auto install archlinux. Root passwd: shorin. 
+
+   # 我们现在在 Archiso 的 live 环境里。首先扩大 cowspace 的大小，然后自动安装 archlinux。Root 密码设置为 shorin。
+   ```
+   > 无论你怎么写提示词，都必须要先必须告诉AI现在在 Arch Linux 的 Live 环境中，然后第一件事情必须是增加 cowspace 大小，否则运行空间会不够用。
+
+   你也可以带上更具体的需求
+   ```
+   We are in Archiso live now. First, increase cowspace size. Then auto install archlinux. 
+   BTRFS + Grub
+   root passwd: shorin
+   normal username: shorin, passwd: shorin
+   setup dual boot 
+   ESP mount to /efi
+   Grub install into /efi
+   link /efi/grub to /boot/grub
+   setup snapper
+   CN locale
+   ```
+   以上是一系列需求，翻译成中文的话就是：
+   ```
+   我们现在在 Archiso 的 live 环境里，首先扩大 cowspace 的大小，然后自动安装 archlinux。
+   BTRFS 文件系统加 GRUB 引导加载程序
+   root 密码是 shorin
+   普通用户名首 shorin，密码是 shorin
+   配置双系统
+   ESP 挂载到 /efi
+   GRUB 装进 /efi
+   把 /efi/grub 链接到 /boot/grub
+   配置 snapper 快照程序
+   配置中文本地化
+   ```
+3. 重启
+
+   安装完成后发送 `reboot` 给AI，AI会帮你重启电脑。
 
 ## 脚本安装
 
