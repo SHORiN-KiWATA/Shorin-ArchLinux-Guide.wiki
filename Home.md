@@ -25,6 +25,7 @@ Distro Hopping *[注1]* 期间查阅了很多资料，深感中文互联网Linux
     ![](pictures/home/steamrank.png)
 
     除去[基于Arch开发的SteamOS](https://lists.archlinux.org/archives/list/arch-dev-public@lists.archlinux.org/thread/RIZSKIBDSLY4S5J2E2STNP5DH4XZGJMR/)，Arch Linux、Linux Mint和CachyOS常居排行榜前三。
+    >SteamOS是专为游戏掌机和主机开发的系统，所以排除。
 
     如果你是第一次接触Linux，[Linux Mint](https://linuxmint.com/)就是最佳的入门之选，你将拥有最无痛的新手体验。
     >这涉及到Linux显示协议的变迁。现在大部分桌面和发行版都已经转向新的Wayland协议，但是Wayland严格的权限管理加上软件厂商消极的适配开发~~点名批评国产厂商~~，常常导致软件在Wayland上有各种问题，而LinuxMint仍默认使用旧的X11以获得更稳定更完整的使用体验。
@@ -61,7 +62,7 @@ Distro Hopping *[注1]* 期间查阅了很多资料，深感中文互联网Linux
 
     >二次元不得不品。
 
-    有点玩梗性质的Arch衍生发行版，能开箱即用，但是官方说不建议日常使用。
+    有点玩梗性质的Arch衍生发行版，能开箱即用，~~但是官方说不建议日常使用~~。
 
     ![](pictures/home/nyarchpreview.png)
 
@@ -91,7 +92,7 @@ Distro Hopping *[注1]* 期间查阅了很多资料，深感中文互联网Linux
 
     > 面向开发者的测试分支
 
-    有些人会推荐通过Sid分支兼顾新软件包和deb生态，但[官方文档](https://wiki.debian.org/DebianUnstable)明确指出Sid不是滚动发行版本，也不保证拥有发行版的质量。如果你要用Debian Sid，请使用[PikaOS Linux](https://wiki.pika-os.com/)。
+    有些人会推荐通过Sid分支兼顾新软件包和Debian生态，但[官方文档](https://wiki.debian.org/DebianUnstable)明确指出Sid不是滚动发行版本，也不保证拥有发行版的质量。如果你要用Debian Sid，请使用[PikaOS Linux](https://wiki.pika-os.com/)。
 
   - [Deepin](https://www.deepin.org/index/zh)
 
