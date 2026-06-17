@@ -665,7 +665,7 @@ zram将内存的部分空间用作交换空间，如果你没有配置swap，请
 4. 重新生成grub的配置文件
 
    ```
-   grub-mkconfig -o /efi/grub/grub.cfg
+   grub-mkconfig -o /boot/grub/grub.cfg
    ```
 
 ### 启用网络服务
