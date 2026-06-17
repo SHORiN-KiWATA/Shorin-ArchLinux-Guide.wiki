@@ -226,7 +226,7 @@ oobe\bypassnro
 分为冷切换和[热切换](#热切换)两种。需要有两个显卡。
 >显卡直通完毕之后需要删除原本的 Virtio、QXL 之类的显卡，然后配置任意远程桌面。
 
-再开始配置之前，要确认开启IOMMU（命令有输出说明开启）：
+在开始配置之前，要确认开启IOMMU（命令有输出说明开启）：
 
 ```
 sudo dmesg | grep -e DMAR -e IOMMU
@@ -308,7 +308,7 @@ sudo dmesg | grep -e DMAR -e IOMMU
 
 6. 重启电脑
 
-   记得把显示器查到核显输出的口上。
+   记得把显示器插到核显输出的口上。
 
 7. virt-manager的虚拟机页面内添加设备
 
@@ -372,7 +372,7 @@ looking glass通过共享内存实现屏幕分享，专为显卡直通虚拟机�
    
      1. 安装模块
    
-        请确保已经安装了你是用的内核的头文件。
+        请确保已经安装了你使用的内核的头文件。
    
         ```
         yay -S --needed linux-headers looking-glass-module-dkms-git
@@ -517,7 +517,7 @@ looking glass通过共享内存实现屏幕分享，专为显卡直通虚拟机�
 
        - 如果使用shmem的话
 
-         找到xml底部的  ```</devices>```，在  ```</devices>```的上面一行添加，size记得该成自己需要的，就是这种感觉：
+         找到xml底部的  ```</devices>```，在  ```</devices>```的上面一行添加，size记得改成自己需要的，就是这种感觉：
 
          ```
          <devices>
@@ -601,7 +601,7 @@ fullScreen = yes
 
 [libvirt/QEMU Installation — Looking Glass B7 documentation](https://looking-glass.io/docs/B7/install_libvirt/#memballoon)
 
-memlbaloon的目的是提高内存的利用率，但是由于它会不停地“取走”和“归还”虚拟机内存，导致显卡 直通时虚拟机内存性能极差。
+memballoon的目的是提高内存的利用率，但是由于它会不停地“取走”和“归还”虚拟机内存，导致显卡 直通时虚拟机内存性能极差。
 
 将虚拟机xml里面的memballoon改为none，这将显著提高low帧。
 

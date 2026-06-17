@@ -117,7 +117,7 @@ env = LC_CTYPE,en_US.UTF-8
 
 ## 显示器设置
 
-[Hyprland-Monotors](https://wiki.hypr.land/Configuring/Monitors/)
+[Hyprland-Monitors](https://wiki.hypr.land/Configuring/Monitors/)
 
 ```
 hyprctl monitors all
@@ -218,7 +218,7 @@ echo "Xft.dpi: 140" | xrdb -merge
 
 [Xfce4-Projects](https://www.xfce.org/projects)
 
-最适合`xdg-desktop-poratal-gtk`的文档管理器是thunar，内存占用极低，仅50MB。
+最适合`xdg-desktop-portal-gtk`的文档管理器是thunar，内存占用极低，仅50MB。
 
 ```
 sudo pacman -S xdg-desktop-portal-gtk thunar tumbler ffmpegthumbnailer poppler-glib gvfs-smb file-roller thunar-archive-plugin  gnome-keyring

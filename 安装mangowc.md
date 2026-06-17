@@ -123,7 +123,7 @@ mangowc可以在配置里通过`exec-once`设置软件自动启动，也可以�
     monitorrule=接口名称,mfact,nmaster,平铺布局,旋转,缩放,x轴,y轴,横向分辨率,竖向分辨率,刷新率
     ```
 
-    `mfact`和n`master`是master布局相关的设置，`mfact`是主要区域的大小，`nmaster`是主要区域内窗口数量。
+    `mfact`和`nmaster`是master布局相关的设置，`mfact`是主要区域的大小，`nmaster`是主要区域内窗口数量。
 
     示例：
 
@@ -175,7 +175,7 @@ mangowc可以在配置里通过`exec-once`设置软件自动启动，也可以�
 
 ## 触摸板自然滚动
 
-`tracpad_natural_scrolling`的值为1可以设置自然滚动。
+`touchpad_natural_scrolling`的值为1可以设置自然滚动。
 
 ## 重要程序
 
@@ -332,7 +332,7 @@ hyprland的部分使用了hyprlock，这里也可以使用hyprlock，为了新�
 
     `indicator-thickness=15`圆环粗细
 
-    更详细的配置可以看官方文档[sway-effects](https://github.com/mortie/swaylock-effects)
+    更详细的配置可以看官方文档[swaylock-effects](https://github.com/mortie/swaylock-effects)
 
 4. 设置快捷键
 
@@ -399,7 +399,7 @@ hypridle的配置更加简单所以继续用hypridle
 
 2. 下载默认配置
 
-    [在这里下载默认的waybar配置](https://github.com/Alexays/Waybar/tree/master/resources)，分别是config.jsonc、style.css，还有costom_modules目录里的power_menu.xml。把这三个文件剪贴到`~/.config/waybar`目录。
+    [在这里下载默认的waybar配置](https://github.com/Alexays/Waybar/tree/master/resources)，分别是config.jsonc、style.css，还有custom_modules目录里的power_menu.xml。把这三个文件剪贴到`~/.config/waybar`目录。
 
 3. 修改默认配置
 
@@ -423,7 +423,7 @@ hypridle的配置更加简单所以继续用hypridle
     },
     ```
 
-    然后把文件开头moudules-left里面的"sway/workspaces"改成"ext/workspaces"，把"sway/window"改成"dwl/window"。
+    然后把文件开头modules-left里面的"sway/workspaces"改成"ext/workspaces"，把"sway/window"改成"dwl/window"。
 
 4. 修改字体
 

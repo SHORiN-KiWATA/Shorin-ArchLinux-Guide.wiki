@@ -6,7 +6,7 @@
 - [提示没有编解码器](#提示没有编解码器)
 - [NAUTILUS无法访问smb共享](#nautilus无法访问smb共享)
 - [域名解析出现暂时性错误](#域名解析出现暂时性错误)
-- [扩展windwos的efi分区空间](#扩展windwos的efi分区空间)
+- [扩展windows的efi分区空间](#扩展windows的efi分区空间)
 - [grub卡顿](#grub卡顿)
 - [virsh不显示虚拟机加上sudo后显示](#virsh不显示虚拟机加上sudo后显示)
 - [GNOME混合模式独显占用异常](#gnome混合模式独显占用异常)
@@ -95,9 +95,9 @@ nameserver 8.8.8.8
 nameserver 8.8.4.4
 ```
 
-## 扩展windwos的efi分区空间
+## 扩展windows的efi分区空间
 
-NIUBI partition Editor free edition 使用这个工具
+NIUBI Partition Editor free edition 使用这个工具
 
 ## grub卡顿
 
@@ -327,7 +327,7 @@ sudo systemctl restart NetworkManager
 
    obs的屏幕采集极其吃显卡性能，你可以测试一下，开关屏幕采集，观察显卡占用的变化。窗口采集（5%）的占用要远远少于显示器采集。
 
-- osb的预览画面（5%）
+- obs的预览画面（5%）
 
    obs的预览画面也相当吃显卡资源。
 
@@ -335,7 +335,7 @@ sudo systemctl restart NetworkManager
 
    如果obs的窗口开在前台，就会占用大量显卡资源，必须放在后台。
 
-所以obs的正确使用方法是，用窗口采集获取画面，确认排版没有问题后关闭预览，然后然后把obs的窗口关到后台。
+所以obs的正确使用方法是，用窗口采集获取画面，确认排版没有问题后关闭预览，然后把obs的窗口关到后台。
 
 ## 天选4锐龙版2023使用Niri关闭屏幕后会自己亮屏
 

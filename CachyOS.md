@@ -57,7 +57,7 @@ CachyOS分为掌机版（Handheld Edition）和桌面版（Desktop Edition），
 
     分出两个分区，一个启动分区，一个根分区
 
-    - 选择空闲空间，点击creat创建
+    - 选择空闲空间，点击create创建
 
         ![](pictures/cachyos/partition2.png)
 
@@ -182,10 +182,10 @@ CachyOS分为掌机版（Handheld Edition）和桌面版（Desktop Edition），
 
 ### 快照
 
-快照代表着存档和回档，这是btrfs的一大主要功能。CachyOS预装了`snapper`和`btrfs-assistant`。具体的使用方法看：[ShorinWki_快照和系统维护](快照和系统维护)
+快照代表着存档和回档，这是btrfs的一大主要功能。CachyOS预装了`snapper`和`btrfs-assistant`。具体的使用方法看：[ShorinWiki_快照和系统维护](快照和系统维护)
 
 ### 软件安装
 
-看[ShorinWIki_软件安装相关](软件安装相关)
+看[ShorinWiki_软件安装相关](软件安装相关)
 
 至此，一个功能可供日常使用的CachyOS环境搭建完成。

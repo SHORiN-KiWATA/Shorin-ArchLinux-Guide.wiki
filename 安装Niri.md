@@ -57,7 +57,7 @@ Niri的一切都是围绕scrolling layout滚动布局设计的。niri的特点�
 
 4. column合并
 
-    可以将窗口合并到同一列，甚至可以开启标签页，这让niri可以同时做到mater布局、网格布局和标签页布局。
+    可以将窗口合并到同一列，甚至可以开启标签页，这让niri可以同时做到master布局、网格布局和标签页布局。
 
 5. 其他细节设计
 
@@ -205,7 +205,7 @@ sudo pacman -S fish
    ………………
    ```
 
-   记住`eDP-1`和`DP-2`这部分名称，然后在`avaliable modes`里找到自己需要的模式，格式为`分辨率@刷新率`。
+   记住`eDP-1`和`DP-2`这部分名称，然后在`available modes`里找到自己需要的模式，格式为`分辨率@刷新率`。
 
 2. 配置文件内修改``output{}``
 
@@ -498,7 +498,7 @@ sudo pacman -S --needed xdg-desktop-portal-gtk thunar tumbler ffmpegthumbnailer 
 
 <details close><summary>[展开]软件包介绍</summary>
 
->`xdg-dekstop-portal-gtk`是gtk的xdg桌面门户
+>`xdg-desktop-portal-gtk`是gtk的xdg桌面门户
 
 >`tumbler`提供图片预览功能
 
@@ -1049,7 +1049,7 @@ sudo pacman -S brightnessctl
 
    >`ttf-jetbrains-mono-nerd`提供图标文字
 
-   >`otf-font-awesome`是wayabr的基础字体包依赖
+   >`otf-font-awesome`是waybar的基础字体包依赖
 
 2. 现在启动
 

@@ -273,7 +273,7 @@ NetworkManager使用`nmtui`，iwd用`impala`。无需额外程序。蓝牙使用
 sudo pacman -S --needed xdg-desktop-portal-gtk thunar tumbler ffmpegthumbnailer poppler-glib gvfs-smb file-roller thunar-archive-plugin gnome-keyring thunar-volman gvfs-mtp gvfs-gphoto2 webp-pixbuf-loader icoextract
 ```
 
->`xdg-dekstop-portal-gtk`是gtk的xdg桌面门户
+>`xdg-desktop-portal-gtk`是gtk的xdg桌面门户
 
 >`tumbler`提供图片预览功能
 
@@ -302,7 +302,7 @@ sudo pacman -S --needed xdg-desktop-portal-gtk thunar tumbler ffmpegthumbnailer 
 
 - 右键从此处打开
 
-    左上角编辑配置自定动作，把open terminial here的命令改成`foot`（你的终端）。
+    左上角编辑配置自定动作，把open terminal here的命令改成`foot`（你的终端）。
 
 - 默认终端
 
@@ -316,7 +316,7 @@ sudo pacman -S --needed xdg-desktop-portal-gtk thunar tumbler ffmpegthumbnailer 
 
 ## 录屏
 
-录屏推荐使用`wf-recorder`和`wl-screerec`
+录屏推荐使用`wf-recorder`和`wl-screenrec`
 
 obs录屏需要配置门户
 

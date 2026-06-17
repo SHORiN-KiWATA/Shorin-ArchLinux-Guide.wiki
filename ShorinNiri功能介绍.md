@@ -79,7 +79,7 @@
 
 - 主题颜色切换
 
-  更换壁纸时调用`.config/scrtips/matugen-update.sh`生成主题。使用matugen提取壁纸主要色生成所有需要的主题颜色。matugen的配置文件在`~/.config/matugen/`，模板在`~/.config/matugen/templates/`，你可以自行添加或修改模板。
+  更换壁纸时调用`.config/scripts/matugen-update.sh`生成主题。使用matugen提取壁纸主要色生成所有需要的主题颜色。matugen的配置文件在`~/.config/matugen/`，模板在`~/.config/matugen/templates/`，你可以自行添加或修改模板。
   
   - 更换颜色模式
 
@@ -114,7 +114,7 @@
 
 [SHORiN-KiWATA/cliphist-tui](https://github.com/SHORiN-KiWATA/cliphist-tui)
 
-剪贴板使用自制的`cliphist-tui`TUI剪贴版，后端是`wl-clipboard`和`cliphist`。`Mod+Alt+V`打开剪贴板。
+剪贴板使用自制的`cliphist-tui`TUI剪贴板，后端是`wl-clipboard`和`cliphist`。`Mod+Alt+V`打开剪贴板。
 
 ## 任务栏
 
@@ -280,7 +280,7 @@ satty的配置文件在`~/.config/satty/`。截图保存位置可以通过niri�
 
 终端使用`kitty`，配置文件在`~/.config/kitty/kitty.conf`。
 
-提示符美化使用`starship`，配置文件在`~/.config/straship.toml`。这个文件由matugen生成，模板位于`~/.config/matugen/templates/starship-colors.toml`。如果你要更改starship配置，应该更改matugen模板，否则变更壁纸后会被覆盖。或者你可以注释掉`~/.config/matugen/config.toml`中starship相关的内容禁用它的matugen同步。
+提示符美化使用`starship`，配置文件在`~/.config/starship.toml`。这个文件由matugen生成，模板位于`~/.config/matugen/templates/starship-colors.toml`。如果你要更改starship配置，应该更改matugen模板，否则变更壁纸后会被覆盖。或者你可以注释掉`~/.config/matugen/config.toml`中starship相关的内容禁用它的matugen同步。
 
 shell使用`fish`，配置文件在`~/.config/fish/`，其下的`config.fish`文件和`function`目录里的文件定义了所有的功能。
 
@@ -320,7 +320,7 @@ shell使用`fish`，配置文件在`~/.config/fish/`，其下的`config.fish`文
 
 可以在Thunar的左上角点击`编辑`-->`配置自定义动作`
 
-> btw，我保留了`右键从此处打开终端`是英文`Open Terminial Here`的设计
+> btw，我保留了`右键从此处打开终端`是英文`Open Terminal Here`的设计
 
 除了`thunar`，`nautilus`也作为`xdg-desktop-portal-gnome`的依赖被安装了，在软件菜单里叫文档，图标是个蓝色的柜子。我还安装了`yazi`作为终端文档管理器，方便在终端管理文件。
 
@@ -394,4 +394,4 @@ shell使用`fish`，配置文件在`~/.config/fish/`，其下的`config.fish`文
 
   可以更换grub主题。只要主题文件存放在`/usr/share/grub/themes`里，就可以检测到。
 
-  使用旧脚本安装的用户可以`crul -L shorin.xyz/change-grub-theme | sudo bash`安装这个脚本。
+  使用旧脚本安装的用户可以`curl -L shorin.xyz/change-grub-theme | sudo bash`安装这个脚本。

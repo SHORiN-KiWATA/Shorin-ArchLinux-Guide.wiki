@@ -678,7 +678,7 @@ systemctl enable NetworkManager
 
 `systemctl`调用systemd进行操作
 
-`enbale`代表从下一次开机开始自动启动
+`enable`代表从下一次开机开始自动启动
 
 - 可选：替换网络后端为`iwd`
 

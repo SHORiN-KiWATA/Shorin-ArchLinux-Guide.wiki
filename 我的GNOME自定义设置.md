@@ -45,7 +45,7 @@ super+H #隐藏所有窗口
 ```
 super+alt+A #交互式截图
 super+ctrl+A #对窗口进行截图
-super+ctrl+shitf+a #截图（全屏截图）
+super+ctrl+shift+a #截图（全屏截图）
 ```
 
  * 无障碍
@@ -132,7 +132,7 @@ yay -S chrome-gnome-shell
 
 - 可选：forge
 
-  如果你更喜欢sway/hyprland那样的自动平铺功能，可以安装forge。我没有深入用过这个扩展，说不定会和tiling shell和tilling assitant冲突，所以自己探索吧。
+  如果你更喜欢sway/hyprland那样的自动平铺功能，可以安装forge。我没有深入用过这个扩展，说不定会和tiling shell和tiling assistant冲突，所以自己探索吧。
 
 - color picker 
 
@@ -208,7 +208,7 @@ yay -S chrome-gnome-shell
 
 - custom reboot
 
-  可以快捷重启到别的系统。设置里选择使用grub，然后在快捷设置菜单里reload和enbale。（grub放在btrfs的话没法使用这个）
+  可以快捷重启到别的系统。设置里选择使用grub，然后在快捷设置菜单里reload和enable。（grub放在btrfs的话没法使用这个）
 
 - search light
 
@@ -252,7 +252,7 @@ yay -S chrome-gnome-shell
 
    - desktop icons ng
 
-     实现windows那样的桌面快捷方式。如果快捷方式打了个叉让你设置执行权限的话在终端去到~/Desktop目录，然后运行这个命令设置相信元数据。这是gnome的一个安全措施。
+     实现windows那样的桌面快捷方式。如果快捷方式打了个叉让你设置执行权限的话在终端去到~/Desktop目录，然后运行这个命令设置相关元数据。这是gnome的一个安全措施。
 
      ```
      gio set ~/Desktop/*.desktop "metadata::trusted" true
@@ -284,7 +284,7 @@ yay -S chrome-gnome-shell
 
      icon size（图标大小）和padding（间距） 按需调整
 
-     panel里激活intllihide（智能隐藏），设置里把only focused window （仅选中的窗口）改成all windows（所有窗口）
+     panel里激活intellihide（智能隐藏），设置里把only focused window （仅选中的窗口）改成all windows（所有窗口）
 
      panel location（面板位置）选bottom（底部）
 
@@ -294,7 +294,7 @@ yay -S chrome-gnome-shell
 
      show weather near clock（在时钟旁显示天气）选right（右边）
 
-     clock posisiton in panel（时钟在面板中的位置）改成right
+     clock position in panel（时钟在面板中的位置）改成right
 
      这样布局就和win11一模一样了。
 
@@ -382,7 +382,7 @@ https://www.gnome-look.org/browse?cat=134&ord=latest
 
 通常下载页面都有指引，文件路径是`~/.themes/`，放进去之后在user themes扩展的设置里面改可以改主题。
 
-主题主要分gtk-3、gtk-4和gnome-shell。user themes扩展和gnome-tweaks之类的软件修改gnome-shell比较方便。修改gkt-3主题的话建议用nwg-look，gtk-4的文件自己复制粘贴到`~/.config/gtk-4.0/`
+主题主要分gtk-3、gtk-4和gnome-shell。user themes扩展和gnome-tweaks之类的软件修改gnome-shell比较方便。修改gtk-3主题的话建议用nwg-look，gtk-4的文件自己复制粘贴到`~/.config/gtk-4.0/`
 
 ## 下一节：[终端美化](终端美化)
 

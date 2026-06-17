@@ -69,9 +69,9 @@
 
     右键windowslogo打开磁盘管理。右键你要使用的硬盘分区，通过压缩卷腾出给Linux空间。
 
-## BiOS设置
+## BIOS设置
 
-重启电脑进入BIOS。不同的机器进bios方法不同，现代电脑通常是esc、f2、f7、delete，如果不行的查找一下自己主板进bios的方法
+重启电脑进入BIOS。不同的机器进bios方法不同，现代电脑通常是esc、f2、f7、delete，如果不行的话查找一下自己主板进bios的方法
 
 1. 关闭安全启动（security boot）
 

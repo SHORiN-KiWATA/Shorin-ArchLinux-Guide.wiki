@@ -41,7 +41,7 @@
 
 ### 设置系统语言
 
-- 系统设置 > regin&language > language边上的modify > 点击add more添加简体中文 > 移动到english上方
+- 系统设置 > region&language > language边上的modify > 点击add more添加简体中文 > 移动到english上方
 
 - 如果是archinstall安装，需要进行如下操作：
 

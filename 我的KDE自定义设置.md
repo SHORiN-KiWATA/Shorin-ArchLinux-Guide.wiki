@@ -45,9 +45,9 @@
 yay -S plasma6-applets-wallpaper-effects
 ```
 
-添加到桌面后进行配置：blur radius 改成 30；pixelate effect的enbale改成never；grain改成never；color effects改成never；激活rounded corners，radius改成15
+添加到桌面后进行配置：blur radius 改成 30；pixelate effect的enable改成never；grain改成never；color effects改成never；激活rounded corners，radius改成15
 
-#### Apdatifier
+#### Adaptifier
 
 更新相关的桌面组件
 
@@ -81,7 +81,7 @@ sudo pacman -S kdeconnect
 
 - 应用程序
 
-  KRuner: meta+Z
+  KRunner: meta+Z
 
   浏览器： meta+B
 
@@ -98,7 +98,7 @@ sudo pacman -S kdeconnect
 
   关闭窗口：meta+Q
 
-  强制终止窗口：meta+crtl+Q
+  强制终止窗口：meta+ctrl+Q
 
   全屏显示窗口：meta+alt+F
 
