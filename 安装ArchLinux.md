@@ -809,7 +809,9 @@ cmatrix -r
 
 2. 给AI指令进行系统安装
 
-   因为 Live 环境没有中文输入法，只能用英文和AI交流，输入一些简单的短语就行，AI会理解你的意思的，以下是一个最小化的提示词示例：
+   >因为 Live 环境没有中文输入法，只能用英文和AI交流，输入一些简单的短语就行，实在不懂的话让豆包帮忙翻译。
+
+   以下是一个最小化的提示词示例，注意把root密码改成你自己的：
 
    ```
    We are in Archiso live. First, increase cowspace size. Then auto install archlinux. Root passwd: shorin. 
@@ -831,7 +833,7 @@ cmatrix -r
    setup snapper
    CN locale
    ```
-   以上是一系列需求，翻译成中文的话就是：
+   翻译成中文就是：
    ```
    我们现在在 Archiso 的 live 环境里，首先扩大 cowspace 的大小，然后自动安装 archlinux。
    BTRFS 文件系统加 GRUB 引导加载程序
@@ -844,6 +846,13 @@ cmatrix -r
    配置 snapper 快照程序
    配置中文本地化
    ```
+   更推荐的用法是让 AI 按照这篇文档进行安装。Opencode 自带了网络搜索和网页爬取工具：
+
+   ```
+   We are in the archiso live. First, increase cowspace size. Then install archlinux following the guide from github.com/SHORiN-KiWATA/wiki.
+   ```
+   此时 AI 会根据文档的步骤要求你进行一系列确认。当然你也可以补充更具体的需求。
+
 3. 重启
 
    安装完成后发送 `reboot` 给AI，AI会帮你重启电脑。
