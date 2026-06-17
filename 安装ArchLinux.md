@@ -814,15 +814,15 @@ cmatrix -r
    以下是一个最小化的提示词示例，注意把root密码改成你自己的：
 
    ```
-   We are in Archiso live. First, increase cowspace size. Then auto install archlinux. Root passwd: shorin. 
+   We are in the archiso live. First, increase the cowspace size. Then auto install archlinux. Root passwd: shorin. 
 
-   # 我们现在在 Archiso 的 live 环境里。首先扩大 cowspace 的大小，然后自动安装 archlinux。Root 密码设置为 shorin。
+   # 我们现在在 archiso 的 live 环境里。首先扩大 cowspace 的大小，然后自动安装 archlinux。Root 密码设置为 shorin。
    ```
-   > 无论你怎么写提示词，都必须要先必须告诉AI现在在 Arch Linux 的 Live 环境中，然后第一件事情必须是增加 cowspace 大小，否则运行空间会不够用。
+   > 无论你怎么写提示词，都必须要先必须告诉 AI 现在在 Arch Linux 的 Live 环境中，然后第一件事情必须是增加 cowspace 大小，否则运行空间会不够用。
 
    你也可以带上更具体的需求
    ```
-   We are in Archiso live now. First, increase cowspace size. Then auto install archlinux. 
+   We are in the archiso live. First, increase the cowspace size. Then auto install archlinux. 
    BTRFS + Grub
    root passwd: shorin
    normal username: shorin, passwd: shorin
@@ -835,7 +835,7 @@ cmatrix -r
    ```
    翻译成中文就是：
    ```
-   我们现在在 Archiso 的 live 环境里，首先扩大 cowspace 的大小，然后自动安装 archlinux。
+   我们现在在 archiso 的 live 环境里，首先扩大 cowspace 的大小，然后自动安装 archlinux。
    BTRFS 文件系统加 GRUB 引导加载程序
    root 密码是 shorin
    普通用户名首 shorin，密码是 shorin
@@ -849,7 +849,7 @@ cmatrix -r
    更推荐的用法是让 AI 按照这篇文档进行安装。Opencode 自带了网络搜索和网页爬取工具：
 
    ```
-   We are in the archiso live. First, increase cowspace size. Then install archlinux following the guide from github.com/SHORiN-KiWATA/wiki.
+   We are in the archiso live. First, increase the cowspace size. Then install archlinux following the guide from github.com/SHORiN-KiWATA/wiki.
    ```
    此时 AI 会根据文档的步骤要求你进行一系列确认。当然你也可以补充更具体的需求。
 
