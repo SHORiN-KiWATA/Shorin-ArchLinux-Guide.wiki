@@ -1,6 +1,8 @@
+>整个Wiki假定了你拥有一个Windows系统，如果你不想双系统，自行跳过Windows相关的内容。
+
 ## 下载ISO
 
-去想要安装的Linux系统的官网下载ISO文件。官网下载慢的话可以找一找镜像站，主流Linux发行版通常会在下载页面提供镜像站链接。
+去想要安装的Linux系统的官网下载ISO（系统镜像）文件。官网下载慢的话可以找一找你所在地区的镜像站，主流Linux发行版通常会在下载页面提供镜像站相关链接。
 
 - [Arch Linux](https://archlinux.org/download/)
 - [Linux Mint](https://linuxmint.com/download.php)
@@ -10,11 +12,11 @@
 
 **⚠️警告：注意备份重要数据⚠️**
 
-- 方法一：ventoy
+- 方法一：Ventoy
 
     [ventoy/Ventoy: A new bootable USB solution.](https://www.ventoy.net/cn/index.html)
 
-    ventoy制作的系统盘可以存放多个系统镜像，推荐。
+    Ventoy制作的系统盘可以存放多个系统镜像，推荐。
 
     不知道怎么下载的话下载[图吧工具箱](https://www.tbtool.cn/)，在“其他工具”页面里有ventoy。
 
