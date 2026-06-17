@@ -163,7 +163,7 @@ timedatectl set-ntp true
 reflector -p https -a 12 -c cn --v --sort rate --save /etc/pacman.d/mirrorlist 
 
 # -p（protocol） https 指定https协议的链接
-# -a（age） 12 指定最近24小时更新过的源
+# -a（age） 12 指定最近12小时更新过的源
 # -c（country） cn 指定国家为中国（可以增加邻国）
 # --v（verbose） 过程可视化
 # --sort rate 按照下载速度排序（经过前面几道筛选，镜像源通常已经足够稳定，所以这里直接按照速度排序即可）
