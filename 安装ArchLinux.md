@@ -44,7 +44,7 @@
 
    [efi system partition](https://wiki.archlinux.org/title/EFI_system_partition)
 
-   一个特殊的分区，用于存放.efi文件，这是启动系统的“第一把钥匙”，文件系统通常使用FAT，否则主板无法读取。
+   一个特殊的分区，用于存放 `.efi` 文件，主板读取并运行该文件后可以加载系统内核以启动系统。因为主板通常只有 FAT 文件系统的驱动，故该分区的文件系统通常使用 FAT，否则主板无法识别。
 
 ### ESP挂载点
 
