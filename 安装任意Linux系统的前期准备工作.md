@@ -55,7 +55,7 @@
     上面这条命令修改注册表，让Windows采用和Linux相同的策略，默认主板时间为UTC，根据系统设置的时区进行相应的加减后再显示。
     </details>
 
-    另一种方法是让Linux使用本地时间`timedatectl set-local-rtc 1`，我没试过，说不定会在日志、定时任务之类的地方出问题。由于我主要使用Linux，所以使用上面的方法。
+    另一种方法是让Linux使用本地时间`timedatectl set-local-rtc 1`，我没试过，说不定会在日志、定时任务之类的地方出问题。
 
 2. 关闭快速启动
 
