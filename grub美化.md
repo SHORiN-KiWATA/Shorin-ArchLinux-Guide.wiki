@@ -1,23 +1,21 @@
+1. 网上下载 GRUB 主题放到 `/efi/grub/themes`。
 
+    其他可能会用到的路径有 `/usr/share/grub/themes/` 和 `/boot/grub/themes`。
 
-1. 网上下载grub主题放到`/efi/grub/themes`  
+2. 编辑 GRUB 源文件
 
-    其他可能会用到的路径有`/usr/share/grub/themes/`和`/boot/grub/themes`。
-
-2. 编辑grub源文件
-
-    ```
+    ```bash
     vim /etc/default/grub
     ```
     - 主题路径
         `GRUB_THEME="/path/to/theme.txt"`
 
     - 分辨率
-        `GRUB_GFXMODE=2560X1440,1920x1080,auto`
+        `GRUB_GFXMODE=2560x1440,1920x1080,auto`
 
-3. 生成grub的配置文件
+3. 生成 GRUB 的配置文件
 
-    ```
+    ```bash
     grub-mkconfig -o /efi/grub/grub.cfg
     ```
 
@@ -27,7 +25,7 @@
 
 [Crossgrub](https://github.com/krypciak/crossgrub)
 
-这个repo有一些别人收集的主题：
+这个 repo 有一些别人收集的主题：
 
 https://github.com/Jacksaur/Gorgeous-GRUB
 

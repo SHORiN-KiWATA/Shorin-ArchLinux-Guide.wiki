@@ -1,11 +1,11 @@
 
-CachyOS是当下最火热的性能特化的arch衍生发行版，本文介绍安装CachyOS的方法和一些必要的配置。
+CachyOS 是当下最火热的性能特化的 Arch 衍生发行版，本文介绍安装 CachyOS 的方法和一些必要的配置。
 
-CachyOS分为掌机版（Handheld Edition）和桌面版（Desktop Edition），本文基于桌面版。
+CachyOS 分为掌机版（Handheld Edition）和桌面版（Desktop Edition），本文基于桌面版。
 
-## 安装CachyOS
+## 安装 CachyOS
 
-进入live环境之后打开CachyOS hello窗口，点击launch installer开启安装程序。
+进入 Live 环境之后打开 CachyOS hello 窗口，点击 launch installer 开启安装程序。
 
 1. 语言
 
@@ -17,19 +17,19 @@ CachyOS分为掌机版（Handheld Edition）和桌面版（Desktop Edition），
 
     ![](pictures/cachyos/timezone.png)
 
-    中国对应的时区是Asia/Shanghai
+    中国对应的时区是 Asia/Shanghai。
 
 3. 键盘布局
 
     ![](pictures/cachyos/keyboard-layout.png)
 
-    选US或者Chinese都可以
+    选 US 或者 Chinese 都可以。
 
-4. bootloader引导加载程序
+4. Bootloader 引导加载程序
 
     ![](pictures/cachyos/bootloader.png)
 
-    如果你不知道选哪个请选择GRUB
+    如果你不知道选哪个请选择 GRUB。
 
 5. 分区
 
@@ -37,142 +37,142 @@ CachyOS分为掌机版（Handheld Edition）和桌面版（Desktop Edition），
 
     这一步是重点，根据需求选择。
 
-    - install alongside（并存）
+    - install alongside （并存）
 
-        如果你是一个盘装win+cachy双系统，进live环境前没有事先腾出硬盘空间，且win的efi分区大于512MB，选择这一项。
+        如果你是一个盘装 Win + Cachy 双系统，进 Live 环境前没有事先腾出硬盘空间，且 Win 的 EFI 分区大于 512MB，选择这一项。
 
-    - replace a partition（替代一个分区）
+    - replace a partition （替代一个分区）
 
-        如果你是一个盘装win+cachy双系统，进live环境前事先腾出了硬盘空间，且win的efi分区大于512MB，选择这一项。
+        如果你是一个盘装 Win + Cachy 双系统，进 Live 环境前事先腾出了硬盘空间，且 Win 的 EFI 分区大于 512MB，选择这一项。
 
-    - erase disk（抹掉磁盘）
+    - erase disk （抹掉磁盘）
 
-        如果你使用一整个硬盘安装cachy，选择这一项
+        如果你使用一整个硬盘安装 Cachy，选择这一项。
 
     - manual partitioning（手动分区）
 
-        如果以上都不满足，选这一项
+        如果以上都不满足，选这一项。
 
 6. 手动分区
 
-    分出两个分区，一个启动分区，一个根分区
+    分出两个分区，一个启动分区，一个根分区。
 
-    - 选择空闲空间，点击create创建
+    - 选择空闲空间，点击 create 创建。
 
         ![](pictures/cachyos/partition2.png)
 
     - 新建启动分区
 
-        CachyOS要求启动分区Size（大小）至少为`512MB`，fileSystem（文件系统）为`fat32`，MountPoint（挂载点）为`/boot/efi`，Flags（标记）为`boot`。
+        CachyOS 要求启动分区 Size（大小）至少为 `512MB`，FileSystem（文件系统）为 `fat32`，MountPoint（挂载点）为 `/boot/efi`，Flags（标记）为 `boot`。
 
         ![](pictures/cachyos/partition3.png)
 
     - 新建根分区
 
-        剩下的空闲空间都是跟分区，文件系统推荐`btrfs`，挂载点为`/`
+        剩下的空闲空间都是根分区，文件系统推荐 `btrfs`，挂载点为 `/`。
 
         ![](pictures/cachyos/partition4.png)
 
 7. 桌面环境
 
-    如果没有特殊需求，选择`Plasma Desktop`
+    如果没有特殊需求，选择 `Plasma Desktop`。
 
     ![](pictures/cachyos/desktop.png)
 
 8. 选择要安装的包
 
-    没有特殊需求默认即可，需要打印机驱动的勾选带print字样的选项
+    没有特殊需求默认即可，需要打印机驱动的勾选带 print 字样的选项。
 
 9. 普通用户
 
-    很多软件拒绝在root权限运行，普通用户是必须的。
+    很多软件拒绝在 root 权限运行，普通用户是必须的。
 
     ![](pictures/cachyos/user.png)
 
-到这一步安装就算是完成了。CachyOS会自动处理好必要的软件源和驱动，开箱即用。
+到这一步安装就算是完成了。CachyOS 会自动处理好必要的软件源和驱动，开箱即用。
 
 ## 必要的配置
 
-安装完成后重启进入系统，登入普通账户。有一些必要的基本配置需要完成
+安装完成后重启进入系统，登入普通账户。有一些必要的基本配置需要完成。
 
 ### 更新系统
 
-在cachyos hello点击`apps tweaks`，激活`Cachy Update enabled`，这是任务栏上的更新模块；然后再点击`System Update`确保系统在最新状态。
+在 CachyOS hello 点击 `Apps Tweaks`，激活 `Cachy Update enabled`，这是任务栏上的更新模块；然后再点击 `System Update` 确保系统在最新状态。
 
 ### 双系统引导
 
 1. 允许搜索其他系统
 
-    按下`Ctrl+Alt+T`打开konsole终端。运行如下命令：
+    按下 `Ctrl+Alt+T` 打开 Konsole 终端。运行如下命令：
 
-    ```
+    ```bash
     kate /etc/default/grub
     ```
 
     删除倒数第三行开头代表注释的井号：
 
-    ```
+    ```text
     GRUB_DISABLE_OS_PROBER=false
     ```
 
-    按下`Ctrl+S`保存，输入密码。
+    按下 `Ctrl+S` 保存，输入密码。
 
-2. 生成grub.cfg
+2. 生成 grub.cfg
 
-    接着在终端运行
+    接着在终端运行：
 
-    ```
+    ```bash
     sudo grub-mkconfig -o /boot/grub/grub.cfg
     ```
 
 ### 更改系统语言为中文
 
-左下角打开系统设置，在`Region & Language`里把语言改成简体中文，点击右下角`apply`应用，重启之后系统语言就变成中文了。
+左下角打开系统设置，在 `Region & Language` 里把语言改成简体中文，点击右下角 `Apply` 应用，重启之后系统语言就变成中文了。
 
 ### 安装中文输入法
 
 1. 安装必要的包
 
-    ```
+    ```bash
     sudo pacman -S fcitx5-im fcitx5-chinese-addons
-    
-    # fcitx5-im是基础包
-    # fcitx5-chinese-addons包含了绝大多数中文输入方案
+
+    # fcitx5-im 是基础包
+    # fcitx5-chinese-addons 包含了绝大多数中文输入方案
     ```
 
 2. 系统设置
 
-    在`输入和输出-->键盘-->虚拟键盘`里激活`Fcitx5 Wayland启动器`，右下角应用，此时应该就可以使用输入法了，默认切换快捷键是`Ctrl+空格`
+    在 `输入和输出 --> 键盘 --> 虚拟键盘` 里激活 `Fcitx5 Wayland 启动器`，右下角应用，此时应该就可以使用输入法了，默认切换快捷键是 `Ctrl+空格`。
 
-    再编辑环境变量让xwayland应用也能使用输入法：
+    再编辑环境变量让 XWayland 应用也能使用输入法：
 
-    ```
+    ```bash
     kate /etc/environment
     ```
 
-    ```
+    ```text
     XMODIFIERS=@im=fcitx
     ```
 
-3. 修改LC_CTYPE
+3. 修改 LC_CTYPE
 
-    LC_CTYPE是系统本地化相关的环境变量，为中文时会导致输入法出现漏字问题。
+    LC_CTYPE 是系统本地化相关的环境变量，为中文时会导致输入法出现漏字问题。
 
-    ```
+    ```bash
     kate ~/.config/plasma-localerc
 
-    # ~/.config/plasma-localerc 这个文件是plasma语言设置相关的文件
+    # ~/.config/plasma-localerc 这个文件是 Plasma 语言设置相关的文件
     ```
 
-    在`[Formats]`里面添加一行：
+    在 `[Formats]` 里面添加一行：
 
-    ```
+    ```text
     LC_CTYPE=en_US.UTF-8
     ```
 
 4. 注销重新登录
 
-    在开始菜单点击`会话-->注销`，重新登录即可。
+    在开始菜单点击 `会话 --> 注销`，重新登录即可。
 
 更多输入法信息看：
 
@@ -182,10 +182,10 @@ CachyOS分为掌机版（Handheld Edition）和桌面版（Desktop Edition），
 
 ### 快照
 
-快照代表着存档和回档，这是btrfs的一大主要功能。CachyOS预装了`snapper`和`btrfs-assistant`。具体的使用方法看：[ShorinWiki_快照和系统维护](快照和系统维护)
+快照代表着存档和回档，这是 btrfs 的一大主要功能。CachyOS 预装了 `snapper` 和 `btrfs-assistant`。具体的使用方法看：[ShorinWiki_快照和系统维护](快照和系统维护)
 
 ### 软件安装
 
-看[ShorinWiki_软件安装相关](软件安装相关)
+看 [ShorinWiki_软件安装相关](软件安装相关)。
 
-至此，一个功能可供日常使用的CachyOS环境搭建完成。
+至此，一个功能可供日常使用的 CachyOS 环境搭建完成。
