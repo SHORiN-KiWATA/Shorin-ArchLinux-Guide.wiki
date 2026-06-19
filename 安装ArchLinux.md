@@ -113,7 +113,7 @@ ping bilibili.com #确认网络正常
 
 Ctrl+C可以中止正在运行的命令。
 
-- 使用iwctl命令行工具连接wifi（此工具由`iwd`提供）
+- 使用`iwctl`命令行工具连接wifi（此工具由`iwd`提供）
 
   1. 启动
 
@@ -180,7 +180,7 @@ pacman -Sy
 
 <details><summary>[展开/收起]</summary>
 
-我们从u盘加载的其实也是一个archlinux系统，称为live环境。如果你有兴趣，可以安装一个终端管理器查看当前Live环境的目录（btw，我把live环境称作icu）。
+我们从u盘加载的其实也是一个archlinux系统，称为live环境。如果你有兴趣，可以安装一个终端文档管理器可视化查看当前Live环境的目录（btw，我把live环境称作icu）。
 
 ```
 pacman -S yazi
