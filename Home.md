@@ -28,7 +28,7 @@ Distro Hopping *[注1]* 期间查阅了很多资料，深感中文互联网Linux
     >SteamOS是专为游戏掌机和主机开发的系统，所以排除。
 
     如果你是第一次接触Linux，[Linux Mint](https://linuxmint.com/)就是最佳的入门之选，你将拥有最无痛的新手体验。
-    >这涉及到Linux显示协议的变迁。现在大部分桌面和发行版都已经转向新的Wayland协议，但是Wayland严格的权限管理加上软件厂商消极的适配开发~~点名批评国产厂商~~，常常导致软件在Wayland上有各种问题，而LinuxMint仍默认使用旧的X11以获得更稳定更完整的使用体验。
+    >这涉及到Linux显示协议的变迁。现在大部分桌面和发行版都已经转向新的Wayland协议，但是Wayland严格的权限管理加上软件厂商消极的适配开发，~~点名批评国产厂商~~，常常导致软件在Wayland上有各种问题，而LinuxMint仍默认使用旧的X11以获得更稳定更完整的使用体验。
 
     如果想更进一步，获得最佳的桌面端Linux体验，Steam排名第一的[Arch Linux](https://archlinux.org/)是最佳选择。
 
