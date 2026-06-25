@@ -11,6 +11,7 @@
 - [文档管理器](#文档管理器)
 - [显示管理器（登录界面）](#显示管理器登录界面)
 - [常用命令](#常用命令)
+- [`niri-shorin-fork-git`](#niri-shorin-fork-git)
 
 ## 快捷键
 
@@ -395,3 +396,95 @@ Shell 使用 Fish，配置文件在 `~/.config/fish/`，其下的 `config.fish` 
   可以更换 GRUB 主题。只要主题文件存放在 `/usr/share/grub/themes` 里，就可以检测到。
 
   使用旧脚本安装的用户可以 `curl -L shorin.xyz/change-grub-theme | sudo bash` 安装这个脚本。
+
+## `niri-shorin-fork-git`
+
+这是我的 niri 分支。
+
+新增了以下几个功能：
+
+- 晃动鼠标放大
+
+    ```ini
+    cursor {
+        shake-to-enlarge {
+            //off
+            grow
+            grow-speed 0.01
+            threshold 2000
+            hold-duration-ms 1500
+            zoom-factor 5
+        }
+    }
+    ```
+
+- 屏幕放大
+
+    ```ini
+    magnifier {
+        // off
+        zoom-factor 3
+        //track-cursor false
+        //scale-cursor false
+    }
+
+    binds{
+        Mod+Alt+WheelScrollUp   { adjust-magnifier-zoom 0.2; }
+        Mod+Alt+WheelScrollDown { adjust-magnifier-zoom -0.2; }
+        Mod+Shift+Z         { toggle-magnifier; }
+    }
+    ```
+
+- 网格概览
+
+    ```ini
+    grid-overview {
+        default-mod-action
+        gap 16
+        padding {
+            left 64
+            right 64
+            top 48
+            bottom 48
+        }
+        grid-all-monitors true
+    }
+
+    binds {
+        Mod hotkey-overlay-title="切换网格总览界面 toggle grid overview" repeat=false { toggle-grid-overview; }
+    }
+    ```
+
+- 截图支持 stdout
+
+    ```bash
+    niri msg action screenshot --stdout
+    ```
+
+- 支持单独给 mod 键绑定功能
+
+    ```ini
+    Mod hotkey-overlay-title="切换网格总览界面 toggle grid overview" repeat=false { toggle-grid-overview; }
+    ```
+
+-  热角
+
+    ```ini
+    gesture {
+
+        hot-corners {
+            bottom-left { grid-overview }
+        }
+    }
+    ```
+- 窗口规则
+
+    ```ini
+    window-rule {
+
+        match is-floating=true
+        ignore-grid-overview true
+    }
+    ```
+- grid 和 overview 打开后中键直接关闭窗口。
+- grid 和 overview 中 hjkl 切换聚焦，聚焦窗口在边缘时依旧往边缘切换聚焦会切换工作区。
