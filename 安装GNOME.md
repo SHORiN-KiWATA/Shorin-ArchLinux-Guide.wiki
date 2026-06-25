@@ -16,7 +16,7 @@
 1. 安装
 
    ```
-   pacman -S gnome-shell gdm ghostty gnome-control-center bazaar flatpak file-roller nautilus-python firefox
+   pacman -S gnome-shell gdm ghostty gnome-control-center gnome-software flatpak file-roller nautilus-python firefox 
    ```
 
    >`gnome-shell` 最小化安装 GNOME；
@@ -37,15 +37,41 @@
 
    >`firefox` 是 Linux 上最好用的浏览器。
 
-2. 临时开启 gdm
+
+2. 补全文档管理器的功能
+
+   ```
+   pacman -S ffmpegthumbnailer gnome-keyring gvfs-smb gst-plugins-base gst-plugins-good gst-libav icoextract python-pillow
+   ```
+   <details close><summary>[展开]软件包的介绍</summary>
+
+   >`ffmpegthumbnailer` 视频预览。
+
+   >`gnome-keyring` 提供密码保存功能。
+
+   >`gvfs-smb` 检查可挂载的外部设备，访问 smb 分享等功能。
+
+   >`gst-plugins-base gst-plugins-good gst-libav` 这些让你可以预览视频信息。
+
+   >`icoextract` `python-pillow` exe 缩略图。
+
+   >可选：
+
+   >`nautilus-image-converter` 右键方便调整图片大小或者旋转。
+
+   >`libheif webp-pixbuf-loader libopenraw gst-plugins-bad gst-plugins-ugly` 提供更多视频、图片格式支持。
+
+   </details>
+
+3. 临时开启 gdm
 
    ```
    systemctl start gdm
    ```
 
-3. 登录普通用户账号
+4. 登录普通用户账号
 
-4. 设置 gdm 开机自启
+5. 设置 gdm 开机自启
 
    正常开启桌面后打开 ghostty 设置 gdm。
 
@@ -110,6 +136,6 @@ LANG=en_US.UTF-8 xdg-user-dirs-update --force
 
 打开 Settings，System --> Region & Language。
 
-### 接下来你自己根据需求决定安装什么软件，进行什么配置。当然，你也可以选择参考我的
+接下来你自己根据需求决定安装什么软件，进行什么配置。当然，你也可以选择参考我的。
 
-## 下一节：[软件安装相关](软件安装相关)
+## 下一节：[中文输入法](中文输入法)

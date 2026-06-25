@@ -14,7 +14,8 @@
 
 ## 重要概念讲解
 
-太长不看的总结：ESP（启动分区）的挂载点通常是 `/boot`，但是本文为了使用 Btrfs 快照功能将其挂载到了 `/efi`。GRUB 安装路径从默认的 `/boot/grub` 移动到了 `/efi/grub`。
+<details>
+<summary>[展开/收起]</summary>
 
 - Linux 目录结构
 
@@ -59,6 +60,8 @@
    ESP 是 FAT 文件系统，无法被 Btrfs 快照记录和恢复，所以使用 Btrfs 文件系统时 ESP 不能挂载到 `/boot`。
 
    假设创建快照时的内核版本是 6.16，然后更新到了 6.17，然后用快照回档。此时你的系统文件会被恢复到 6.16，但是 `/boot` 里的内核文件和 initramfs 因为存储在 FAT 文件系统导致没能回档，版本仍然是 6.17。两者版本不一致导致系统无法正常启动。为了避免这种情况，使用 Btrfs 时 ESP 的挂载点应该是 `/boot/efi` 或者 `/efi`。因为 `/efi` 是扁平布局更加简洁，所以此时的推荐挂载点为 `/efi`。
+
+</details>
 
 ## 安装方案简述
 
@@ -236,9 +239,9 @@ cfdisk /dev/nvme0n1 #选择自己要使用的硬盘进行分区
 
    上下方向键选中空闲空间，左右方向键选择 NEW 创建 512MB 的分区，类型（type）选择 EFI System。
 
-   PS：如果你的类型里没有 EFI System 说明你的硬盘不是 GPT 分区表，可以使用 `cfdisk -z 设备名` 以空分区表打开硬盘，然后选择 GPT。⚠️警告⚠️ 这个操作会清空硬盘上的分区。
+   >如果你的类型里没有 EFI System 说明你的硬盘不是 GPT 分区表，可以使用 `cfdisk -z 设备名` 以空分区表打开硬盘，然后选择 GPT。⚠️警告⚠️ 这个操作会清空硬盘上的分区。
 
-   PS：也可以直接使用 Windows 的 EFI 分区，如果使用 Win 的 EFI 分区的话跳过下面格式化 EFI 分区的步骤（推荐给 Linux 单独新建 EFI 分区，更可控）。
+   >也可以直接使用 Windows 的 EFI 分区，如果使用 Win 的 EFI 分区的话跳过下面格式化 EFI 分区的步骤（推荐给 Linux 单独新建 EFI 分区，更可控）。
 
 3. 根分区
 
@@ -295,7 +298,7 @@ cfdisk /dev/nvme0n1 #选择自己要使用的硬盘进行分区
   ```shell
   btrfs subvolume create /mnt/@
   btrfs subvolume create /mnt/@home
-   btrfs subvolume create /mnt/@swap #如果你的内存大于等于 16G 且不需要休眠到硬盘功能的话跳过这个
+  btrfs subvolume create /mnt/@swap #如果你的内存大于等于 16G 且不需要休眠到硬盘功能的话跳过这个
   ```
 
 - 可选：确认
@@ -359,6 +362,7 @@ cfdisk /dev/nvme0n1 #选择自己要使用的硬盘进行分区
 pacstrap -K /mnt base base-devel linux linux-firmware btrfs-progs networkmanager vim sudo amd-ucode
 
 # -K 初始化密钥
+# base 基本包
 # base-devel是编译其他软件的时候用的
 # linux是内核，可以更换
 # linux-firmware是固件
@@ -369,11 +373,9 @@ pacstrap -K /mnt base base-devel linux linux-firmware btrfs-progs networkmanager
 # amd-ucode 是微码，用来修复和优化 CPU，Intel 用户安装 intel-ucode
 ```
 
-`pacstrap` 命令是把软件安装到指定的根目录下。
+>`pacstrap` 命令是把软件安装到指定的根目录下。
 
-注意：如果你使用的是 marvell 的无线网卡，这里要额外安装 `linux-firmware-marvell`，否则进系统找不到网卡。
-
-#### ！警告！⚠️没有联网软件的话一会安装完系统连不了网⚠️
+>如果你使用的是 marvell 的无线网卡，这里要额外安装 `linux-firmware-marvell`，否则进系统找不到网卡。
 
 #### Vim 文本编辑器基础操作
 
@@ -466,19 +468,21 @@ genfstab -U /mnt > /mnt/etc/fstab
 arch-chroot /mnt
 ```
 
-此时根目录从 Live 环境变成了 /mnt，可以注意到提示符的变化。
+此时根目录从 Live 环境变成了 `/mnt`，可以注意到提示符的变化。
 
-### 设置时间和时区
+### 设置时区和时间
+
+设置时区：
 
 ```shell
 timedatectl set-timezone Asia/Shanghai
 ```
 
+同步硬件时间：
+
 ```bash
 hwclock --systohc
 ```
-
-`hwclock --systohc` 生成调节时间误差的文件。
 
 除了 `timedatectl` 命令，还可以手动创建链接。
 
@@ -857,207 +861,8 @@ cmatrix -r
 
 ## 脚本安装
 
->archinstall 脚本更新频繁，这部分内容可能过时。
+>因 archinstall 脚本更新频繁，移除详细内容。
 
-这部分是 Arch 自带的 archinstall 脚本使用教程。这部分只介绍必要的选项，没提到的选项保持默认。想研究的话可以自己看看。
-
-### 开启 archinstall
-
-新版本 archinstall 脚本提供了连接网络的功能，可以进 ISO 之后直接运行 `archinstall` 命令，失败的话重试一下。
-
-```bash
-archinstall
-```
-
-第一项是脚本语言，第二项是系统本地化，保持英文就行，改了会乱码，等进桌面之后再改中文。直接看第三项。
-
-### Mirrors and repositories 设置镜像源
-
-1. 选择第一项 `Select regions` 设置自己的所在地。加载会比较慢，耐心等一等。左斜杠可以搜索。
-
-2. 选择第三项 `optional repositories` 回车激活 `multilib`。这是 32 位程序的源。
-
-### Disk configuration 磁盘分区
-
-选择 `partitioning` 进入磁盘分区。
-
-第一项是自动分区，默认格式化整块硬盘，ESP 挂载到 `/boot`。
-
-我要把 ESP 挂载到 `/efi`，所以使用手动分区，具体原因看[重要概念讲解](#重要概念讲解)。
-
-选择第二项手动分区 > 要使用的硬盘
-
-1. 创建启动分区
-
-   选中要使用的空闲空间 > Size（分区大小）`512MB` > Filesystem（文件系统）`fat32` > Mountpoint（挂载点）`/efi`
-
-   选中刚刚创建的分区，回车设置 `bootable` 和 `ESP`。
-
-2. 可选：创建 swap 分区
-
-   **如果你不需要休眠功能的话跳过这一步**。休眠指的是把系统当前状态写入硬盘，然后电脑完全断电，下一次开机恢复到休眠前的状态。
-
-   swap 交换空间与虚拟内存和休眠有关。有 Swap 分区或者 Swap 文件两种方式，前者配置更简单，后者配置稍复杂，但是更加灵活。这里采用交换分区的方式。
-
-   | 内存(GB) | 不需要休眠(GB) | 需要休眠（GB） | 不建议超过（GB） |
-   | -------- | -------------- | -------------- | ---------------- |
-   | 1        | 1              | 2              | 2                |
-   | 2        | 2              | 3              | 4                |
-   | 3        | 3              | 5              | 6                |
-   | 4        | 4              | 6              | 8                |
-   | 5        | 2              | 7              | 10               |
-   | 6        | 2              | 8              | 12               |
-   | 8        | 3              | 11             | 16               |
-   | 12       | 3              | 15             | 24               |
-   | 16       | 4              | 20             | 32               |
-   | 24       | 5              | 29             | 48               |
-   | 32       | 6              | 38             | 64               |
-   | 64       | 8              | 72             | 128              |
-   | 128      | 11             | 139            | 256              |
-   | 256      | 16             | 272            | 512              |
-
-   Size 参考上面的表 > Filesystem 选 `linux-swap`
-
-3. 创建 root 分区
-
-   Size 部分直接回车分配全部空间 > Filesystem 选 `btrfs`
-
-   选中刚刚创建的 Btrfs，回车。选择 `Mark/Unmark as compressed` 设置透明压缩；再选择 `Set subvolumes`（创建子卷）> 选 `Add subvolume` 添加子卷。
-
-   第一个子卷 Subvolume name 输入 `@`，回车设置 Subvolume mountpoint 是 `/`；
-
-   第二个子卷 name 是 `@home`，mountpoint 是 `/home`。
-
-   `confirm and exit` > `confirm and exit` > `back` 完成硬盘分区。
-
-   关于子卷是什么，可以看[创建 Btrfs 子卷](#创建btrfs子卷)
-
-### Bootloader 引导系统
-
-如果你不知道选什么的话选 `GRUB`。
-
-### Kernels
-
-tab 键勾选需要的内核，通常使用 `linux` 即可。台式机可以选 `linux-zen` 以些许功耗为代价提高性能。
-
-### Hostname 主机名
-
-设置一个自己想要的主机名。
-
-### Authentication 身份认证
-
-- `Root password` 设置管理员密码
-
-- `User account` > `Add a user` 创建普通用户
-
-  `Should "你的用户名" be a superuser(sudo)` 是问你要不要给这个用户管理员权限，选 yes 就行。
-
-### Profile
-
-`Type` > `Minimal` 是最小化安装。
-
-`Desktop` 可以自动安装桌面，如果不知道装什么桌面就装 KDE Plasma。选择自动安装桌面的话还会出现 `Graphics driver` 选项，可以自动安装显卡驱动。
-
-- 关于 N 卡驱动
-
-  去[CodeNames · freedesktop.org](https://nouveau.freedesktop.org/CodeNames.html)这个页面搜索你的显卡型号，确认对应的 NV family；NV160 以后的显卡选 `Nvidia (open kernel module ...)`；NV110~NV140 的选 `Nvidia (proprietary)`；其他的看[ArchWiki NVIDIA](https://wiki.archlinux.org/title/NVIDIA)
-
-### Applications（蓝牙和音视频）
-
-- `Audio` > `pipewire` 自动安装音视频服务
-
-- `Bluetooth` > `Yes` 自动安装蓝牙
-
-- `Print service` > `yes` 安装打印机驱动
-
-### Network configuration（网络配置）
-
-不知道选什么就选第四项 `NetworkManager（iwd backend）`。
-
-### Additional packages（自定义安装其他软件包）
-
-左斜杠键搜索，tab 键选择。
-
-- 必须安装
-
-   `vim`（任意终端文本编辑器）
-
-   如果你使用的是 marvell 的无线网卡，这里要额外安装 `linux-firmware-marvell`，否则进系统找不到网卡。
-
-### Timezone（时区）
-
-左斜杠键搜索 `Shanghai`。
-
-### Install
-
-选择 install 安装。
-
-### 双系统
-
-安装完成后配置 Windows 和 Linux 的双系统。
-
-1. archinstall 安装完成后选择 `chroot`
-
-2. 安装需要的组件
-
-   ```bash
-   pacman -S os-prober exfat-utils
-   ```
-
-3. 编辑 GRUB 的源文件
-
-   ```bash
-   vim /etc/default/grub
-   ```
-
-   方向键移动光标；`i` 键进入编辑模式；取消最后一行 `GRUB_DISABLE_OS_PROBER=false` 的注释；`esc` 退出编辑模式；`:wq` 保存并退出。
-
-   还有一些其他的设置：
-
-   - 启动项记忆功能
-
-     `GRUB_DEFAULT=0` 改成 `=saved`，再取消 `GRUB_SAVEDEFAULT=true` 的注释。
-
-   - 显示开机日志
-
-     `GRUB_CMDLINE_LINUX_DEFAULT` 里面去掉 `quiet` 以显示开机日志。再设置 `loglevel=5` 把日志等级为 5。`loglevel` 共 7 级，5 级是一个信息量的平衡点。
-
-   - 禁用 watchdog
-
-     `GRUB_CMDLINE_LINUX_DEFAULT` 里添加 `nowatchdog` 以及 `modprobe.blacklist=sp5100_tco`。Intel CPU 用户把 `sp5100_tco` 换成 `iTCO_wdt`。
-
-     watchdog 的目的简单来说是在系统死机的时候自动重启系统。对个人用户来说没有意义，禁用以节省系统资源、提高开机和关机速度。
-
-4. 生成 GRUB 的配置文件
-
-   ```bash
-   grub-mkconfig -o /efi/grub/grub.cfg
-   ```
-
-5. 在 GRUB 的默认安装位置创建链接
-
-   ```bash
-   ln -sf /efi/grub /boot/grub
-   ```
-
-   我们的 GRUB 在 `/efi/grub`，大多数程序会默认检测 `/boot/grub` 作为 GRUB 的安装位置，所以创建一个链接方便使用。
-
-6. 退出 chroot
-
-   ```bash
-   exit
-   ```
-
-7. 重启
-
-   ```bash
-   reboot
-   ```
-
-8. 选择 BIOS 启动项
-
-如果没有出现 Arch Linux 的启动项，看这个页面：<https://wiki.archlinux.org/title/GRUB>
-
-以上的 GRUB 配置方法已经足够使用，但存储在 FAT 文件系统上的 `grub.cfg` 无法被 Btrfs 快照回档，极端情况下仍会出现问题，例如在快照启动项里生成了 `grub.cfg` 导致永远启动进快照启动项。如果你想要绝对稳定的回档，看进阶内容：[可选：GRUB 在 Btrfs 文件系统下的最佳配置方法](附录#grub在btrfs文件系统的最佳配置方法)
+运行 `archinstall` 打开安装脚本。
 
 ## 下一节：[安装桌面环境前的准备](安装桌面环境前的准备)

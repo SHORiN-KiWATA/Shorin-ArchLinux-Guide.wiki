@@ -14,7 +14,7 @@ Distro Hopping *[注1]* 期间查阅了很多资料，深感中文互联网 Linu
 
 请谨记，使用 Linux 和与人交流 Linux 时应该明确区分服务端和桌面端，明确区分开发场景和日用场景，否则会产生不必要的麻烦和争执。你也可以通过这种方式明确自己的目的，避免浪费精力在不必要的东西上。
 
->*注 1：`Distro Hopping`，指频繁切换不同 Linux 发行版。`Distro` 是 `Distribution` 的缩写，意为 Linux 发行版本，`Hopping` 有跳跃的意象。*
+>*注 1：`Distro Hopping`，指反复切换不同 Linux 发行版。`Distro` 是 `Distribution` 的缩写，意为 Linux 发行版本，`Hopping` 有跳跃的意象。*
 
 ## 快速开始
 
@@ -30,7 +30,7 @@ Distro Hopping *[注1]* 期间查阅了很多资料，深感中文互联网 Linu
     如果你是第一次接触 Linux，[Linux Mint](https://linuxmint.com/) 就是最佳的入门之选，你将拥有最无痛的新手体验。
     >这涉及到 Linux 显示协议的变迁。现在大部分桌面和发行版都已经转向新的 Wayland 协议，但是 Wayland 严格的权限管理加上软件厂商消极的适配开发，~~点名批评国产厂商~~，常常导致软件在 Wayland 上有各种问题，而 Linux Mint 仍默认使用旧的 X11 以获得更稳定更完整的使用体验。
 
-    如果想更进一步，获得最佳的桌面端 Linux 体验，Steam 排名第一的 [Arch Linux](https://archlinux.org/) 是最佳选择。
+    如果想更进一步，获得最佳的桌面端 Linux 体验，[Arch Linux](https://archlinux.org/) 是最佳选择。
 
     Arch 的安装可能有些复杂，如果想要安装简单，开箱即用的 Arch Linux，以下是我推荐的 Arch 衍生发行版：
 
@@ -57,14 +57,6 @@ Distro Hopping *[注1]* 期间查阅了很多资料，深感中文互联网 Linu
     我个人最喜欢的 Arch 衍生发行版，主题设计很棒，还提供了很多便利工具，缺点是资源占用略高。
 
     ![](pictures/home/garudapreview.webp)
-
-  - [Nyarch Linux](https://nyarchlinux.moe/)
-
-    >二次元不得不品。
-
-    有点玩梗性质的 Arch 衍生发行版，能开箱即用，~~但是官方说不建议日常使用~~。
-
-    ![](pictures/home/nyarchpreview.png)
 
 - **发行版避雷**
 
