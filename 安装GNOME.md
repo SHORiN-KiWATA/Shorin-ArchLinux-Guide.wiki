@@ -16,7 +16,7 @@
 1. 安装
 
    ```
-   pacman -S gnome-shell gdm ghostty gnome-control-center gnome-software flatpak file-roller nautilus-python firefox 
+   sudo pacman -S gnome-shell gdm ghostty gnome-control-center gnome-software flatpak file-roller firefox gnome-backgrounds
    ```
 
    >`gnome-shell` 最小化安装 GNOME；
@@ -27,9 +27,7 @@
 
    >`gnome-control-center` 是设置中心；
 
-   >`bazaar` 是软件商城；
-
-   >`nautilus-python` 开启 ghostty 在文档管理器右键从此处打开终端的功能，对于其他终端，还需要 `nautilus-open-any-terminal`；
+   >`gnome-software` 是软件商城；
 
    >`flatpak` 是 flatpak 软件，这是一种全发行版通用的软件打包形式，软件沙盒运行；
 
@@ -37,11 +35,13 @@
 
    >`firefox` 是 Linux 上最好用的浏览器。
 
+   >`gnome-backgrounds` 是 GNOME 的壁纸包。
+
 
 2. 补全文档管理器的功能
 
    ```
-   pacman -S ffmpegthumbnailer gnome-keyring gvfs-smb gst-plugins-base gst-plugins-good gst-libav icoextract python-pillow
+   sudo pacman -S ffmpegthumbnailer gnome-keyring gvfs-smb gst-plugins-base gst-plugins-good gst-libav icoextract python-pillow
    ```
    <details close><summary>[展开]软件包的介绍</summary>
 
@@ -79,6 +79,52 @@
    sudo systemctl enable gdm
    ```
 
+### 隐藏不需要的图标
+
+软件商城搜索 `pinapp` 安装 `pins`，激活想要隐藏的软件的 `Invisible`。
+
+### 文档管理器中右键从此处打开终端
+
+```
+yay -S nautilus-open-any-terminal
+```
+
+```
+gsettings set com.github.stunkymonkey.nautilus-open-any-terminal terminal custom
+gsettings set com.github.stunkymonkey.nautilus-open-any-terminal custom-local-command 'ghostty --working-directory=%s'
+```
+
+### 修改 GNOME 默认终端
+
+- 方法一：dconf-editor
+
+  ```
+  sudo pacman -S dconf-editor
+  ```
+
+  `org.gnome.desktop.applications.terminal` 里的 `exec` 取消`使用默认值`，自定义值填 `ghostty`，`exec-arg` 同理，自定义值改成 `-e`。这么写是因为别的程序调用 ghostty 运行命令时需要通过 `-e` 参数把命令传给 `ghostty`。
+
+- 方法二：gsettings 命令
+
+  ```
+  gsettings set org.gnome.desktop.default-applications.terminal exec 'ghostty'
+  gsettings set org.gnome.desktop.default-applications.terminal exec-arg '-e'
+  ```
+
+- 验证
+
+   ```
+   gsettings get org.gnome.desktop.default-applications.terminal exec
+   gsettings get org.gnome.desktop.default-applications.terminal exec-arg
+   ```
+
+   输出应该为：
+
+   ```
+   ‘ghostty’
+   ‘-e’
+   ```
+
 ### 安装高级网络配置工具 nm-connection-editor
 
 ```
@@ -91,37 +137,6 @@ sudo pacman -S --needed nm-connection-editor dnsmasq
 
 ```
 flatpak install flathub page.tesk.Refine
-```
-
-### 修改 GNOME 默认终端
-
-- 方法一：dconf-editor
-
-  ```
-  sudo pacman -S dconf-editor
-  ```
-
-  org.gnome.desktop.applications.terminal 里的 exec 取消“使用默认值”，自定义值填 ghostty，exec-arg 同理，自定义值改成 -e。这么写是因为别的程序调用 ghostty 运行命令时需要通过 -e 参数把命令传给 ghostty。
-
-- 方法二：gsettings 命令
-
-  ```
-  gsettings set org.gnome.desktop.default-applications.terminal exec 'ghostty'
-  gsettings set org.gnome.desktop.default-applications.terminal exec-arg '-e'
-  ```
-
-两个方法效果是一样的，可以运行这段命令查看是否修改成功：
-
-```
-gsettings get org.gnome.desktop.default-applications.terminal exec
-gsettings get org.gnome.desktop.default-applications.terminal exec-arg
-```
-
-输出应该为：
-
-```
-‘ghostty’
-‘-e’
 ```
 
 ### 生成 home 下目录（如果没有的话）
