@@ -1,4 +1,4 @@
-欢迎来到 Shorin 的 Linux Wiki。
+欢迎来到 Shorin 的 Wiki。
 
 如果有错误欢迎指出，如果有更好的方案欢迎分享。
 
