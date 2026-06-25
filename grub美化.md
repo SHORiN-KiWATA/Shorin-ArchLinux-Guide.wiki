@@ -1,6 +1,4 @@
-1. 网上下载 GRUB 主题放到 `/efi/grub/themes`。
-
-    其他可能会用到的路径有 `/usr/share/grub/themes/` 和 `/boot/grub/themes`。
+1. 网上下载 GRUB 主题放到 `/usr/share/grub/themes/`。
 
 2. 编辑 GRUB 源文件
 
