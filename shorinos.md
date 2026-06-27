@@ -180,6 +180,13 @@
 
         把之前生成的公钥也上传到库里，例如 `repo.shorin.xyz/archlinux/shorin-arch.pub`
 
+        或者传到公钥服务器中
+
+        ```
+        gpg --keyserver hkp://keyserver.ubuntu.com --send-keys 8ED9ABE61CDBAABAC4B6A694C9218E60C13B4BA8
+        ```
+        > 国内连 `hkp://keyserver.ubuntu.com` 可能比较吃力，可以去 `https://keys.openpgp.org/upload` 上传你的公钥，验证邮箱后用 `hkp://keys.openpgp.org` 拉取
+
     - 导入公钥
 
         使用源的用户要导入公钥。
@@ -202,6 +209,12 @@
         sudo pacman-key --lsign-key 8ED9ABE61CDBAABAC4B6A694C9218E60C13B4BA8
         ```
         >`--add` 后面的 `-` 代表读取从管道传入的数据
+
+        如果公钥是传到公钥服务器的，用下面这两条命令下载后本地信任：
+        ```
+        sudo pacman-key --keyserver hkp://keyserver.ubuntu.com --recv-keys 8ED9ABE61CDBAABAC4B6A694C9218E60C13B4BA8
+        sudo pacman-key --lsign-key 8ED9ABE61CDBAABAC4B6A694C9218E60C13B4BA8
+        ```
 
     - 备份密钥对
 
