@@ -19,9 +19,7 @@
 
 我喜欢的主题：
 
-[CyberGRUB-2077](https://github.com/adnksharp/CyberGRUB-2077)
-
-[Crossgrub](https://github.com/krypciak/crossgrub)
+> [CyberGRUB-2077](https://github.com/adnksharp/CyberGRUB-2077) | [Crossgrub](https://github.com/krypciak/crossgrub)
 
 这个 repo 有一些别人收集的主题：
 

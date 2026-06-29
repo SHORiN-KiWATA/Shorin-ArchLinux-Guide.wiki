@@ -215,7 +215,7 @@ mangowc可以在配置里通过`exec-once`设置软件自动启动，也可以�
 
 ## GUI文档管理器
 
-[Xfce4-Projects](https://www.xfce.org/projects)
+> [Xfce4-Projects](https://www.xfce.org/projects)
 
 可以按照你的喜好安装文档管理器和对应的xdg桌面门户，比如dolphin对应xdg-desktop-portal-kde，nautilus对应xdg-desktop-portal-gnome。我比较喜欢thunar。
 
@@ -279,7 +279,7 @@ echo "kitty.desktop" > ~/.config/xdg-terminals.list
 
 ### 生成home目录下的目录
 
-[Archwiki-XDG-user-directories](https://wiki.archlinux.org/title/XDG_user_directories)
+> [Archwiki-XDG-user-directories](https://wiki.archlinux.org/title/XDG_user_directories)
 
 ```
 sudo pacman -S xdg-user-dirs

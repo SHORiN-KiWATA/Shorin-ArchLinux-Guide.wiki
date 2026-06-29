@@ -8,6 +8,8 @@ Linux Mint 是最适合新手的发行版。本文是安装 Linux Mint 之后必
 
 >官方的文字教程：[Install Linux Mint](https://linuxmint-installation-guide.readthedocs.io/en/latest/install.html)
 
+下面是安装之后需要进行的配置。
+
 ## 镜像源和系统更新
 
 首先在欢迎程序点击 `第一步` --> `更新管理器` --> `确定`。

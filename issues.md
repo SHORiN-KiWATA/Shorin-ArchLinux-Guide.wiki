@@ -82,7 +82,7 @@ sudo pacman -S gvfs-smb
 
 ## 域名解析出现暂时性错误
 
-[解决 Ubuntu 系统中 "Temporary Failure in Name Resolution" 错误-CSDN博客](https://blog.csdn.net/qq_15603633/article/details/141032652)
+> [解决 Ubuntu 系统中 "Temporary Failure in Name Resolution" 错误-CSDN博客](https://blog.csdn.net/qq_15603633/article/details/141032652)
 
 ```bash
 sudo vim /etc/resolv.conf

@@ -33,7 +33,7 @@ hyprland 从 0.55 版本开始用 lua 替代原本的 hyprlang 作为配置文�
 
 ## 可选：更换 shell 为 fish
 
-[FishShell](https://fishshell.com/)
+> [FishShell](https://fishshell.com/)
 
 由于要频繁用到终端，安装 fish 更加便利。
 
@@ -49,7 +49,7 @@ sudo pacman -S fish
 
 ## 安装 hyprland
 
-[Hyprland-Installation](https://wiki.hypr.land/Getting-Started/Installation/)
+> [Hyprland-Installation](https://wiki.hypr.land/Getting-Started/Installation/)
 
 ```
 sudo pacman -S hyprland kitty firefox
@@ -120,7 +120,7 @@ env = LC_CTYPE,en_US.UTF-8
 
 ## 显示器设置
 
-[Hyprland-Monitors](https://wiki.hypr.land/Configuring/Monitors/)
+> [Hyprland-Monitors](https://wiki.hypr.land/Configuring/Monitors/)
 
 ```
 hyprctl monitors all
@@ -142,7 +142,7 @@ monitor=DP-2,2560x1440@180,1600x0,1
 
 ## 禁用鼠标加速
 
-[Hyprland-Input](https://wiki.hypr.land/Configuring/Variables/#input)
+> [Hyprland-Input](https://wiki.hypr.land/Configuring/Variables/#input)
 
 ```
 vim ~/.config/hypr/hyprland.conf
@@ -162,7 +162,7 @@ input{
 
 ## xwayland 缩放问题
 
-[Hyprland-XWayland](https://wiki.hypr.land/Configuring/XWayland/)
+> [Hyprland-XWayland](https://wiki.hypr.land/Configuring/XWayland/)
 
 xwayland 软件在 hyprland 会像素化，需要在 hyprland 配置文件新增 `xwayland{}`，填入 `force_zero_scaling=true`。
 
@@ -185,9 +185,7 @@ echo "Xft.dpi: 140" | xrdb -merge
 
 ## 安装必要软件
 
-[Hyprland-Must-have](https://wiki.hypr.land/Useful-Utilities/Must-have/)
-
-[ArchWiki XDG Desktop Portal](https://wiki.archlinux.org/title/XDG_Desktop_Portal)
+> [Hyprland-Must-have](https://wiki.hypr.land/Useful-Utilities/Must-have/) | [ArchWiki XDG Desktop Portal](https://wiki.archlinux.org/title/XDG_Desktop_Portal)
 
 1. 安装
 
@@ -220,7 +218,7 @@ echo "Xft.dpi: 140" | xrdb -merge
 
 ## GUI 文档管理器
 
-[Xfce4-Projects](https://www.xfce.org/projects)
+> [Xfce4-Projects](https://www.xfce.org/projects)
 
 最适合 `xdg-desktop-portal-gtk` 的文档管理器是 thunar，内存占用极低，仅 50MB。
 
@@ -278,7 +276,7 @@ echo "kitty.desktop" > ~/.config/xdg-terminals.list
 
 ### 生成 home 目录下的目录
 
-[ArchWiki XDG user directories](https://wiki.archlinux.org/title/XDG_user_directories)
+> [ArchWiki XDG user directories](https://wiki.archlinux.org/title/XDG_user_directories)
 
 ```
 sudo pacman -S xdg-user-dirs
@@ -309,7 +307,7 @@ exec-once = dms run
 
 ## 蓝牙
 
-[ArchWiki Bluetooth](https://wiki.archlinux.org/title/Bluetooth)
+> [ArchWiki Bluetooth](https://wiki.archlinux.org/title/Bluetooth)
 
 ```
 sudo pacman -S --needed bluez

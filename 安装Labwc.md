@@ -355,7 +355,6 @@ XCURSOR_SIZE=30
 
     ```ini
     XMODIFIERS=@im=fcitx
-    LC_CTYPE=en_US.UTF-8
     ```
 
 ## 壁纸

@@ -113,7 +113,7 @@
 
 ## 剪贴板
 
-[SHORiN-KiWATA/cliphist-tui](https://github.com/SHORiN-KiWATA/cliphist-tui)
+> [SHORiN-KiWATA/cliphist-tui](https://github.com/SHORiN-KiWATA/cliphist-tui)
 
 剪贴板使用自制的 `cliphist-tui` TUI 剪贴板，后端是 `wl-clipboard` 和 `cliphist`。`Mod+Alt+V` 打开剪贴板。
 

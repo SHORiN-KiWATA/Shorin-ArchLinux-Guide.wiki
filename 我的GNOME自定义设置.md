@@ -304,7 +304,7 @@ yay -S chrome-gnome-shell
 
 ## 调节外接屏幕亮度
 
-[ddcutil-service](https://github.com/digitaltrails/ddcutil-service)
+> [ddcutil-service](https://github.com/digitaltrails/ddcutil-service)
 
 GNOME 默认没法调节外接屏幕亮度，通过 ddcutil + 扩展可以进行调节。
 

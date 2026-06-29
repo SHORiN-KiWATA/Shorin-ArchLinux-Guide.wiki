@@ -93,7 +93,7 @@ modprobe kvm_amd nested=1
 
 ## 安装 Win11 虚拟机
 
-[手把手教你给笔记本重装系统（Windows篇）_哔哩哔哩_bilibili](https://www.bilibili.com/video/BV16h4y1B7md/?spm_id_from=333.337.search-card.all.click)
+> [手把手教你给笔记本重装系统（Windows篇）_哔哩哔哩_bilibili](https://www.bilibili.com/video/BV16h4y1B7md/?spm_id_from=333.337.search-card.all.click)
 
 1. 任选一个网站下载镜像
 
@@ -203,7 +203,7 @@ oobe\bypassnro
 
 ### Sunshine+Moonlight
 
-[GitHub - LizardByte/Sunshine: Self-hosted game stream host for Moonlight.](https://github.com/LizardByte/Sunshine)
+> [GitHub - LizardByte/Sunshine: Self-hosted game stream host for Moonlight.](https://github.com/LizardByte/Sunshine)
 
 1. 虚拟机 Win11 内安装 Sunshine
 
@@ -239,7 +239,7 @@ sudo dmesg | grep -e DMAR -e IOMMU
 
 ### 冷切换
 
-[PCI passthrough via OVMF - ArchWiki](https://wiki.archlinux.org/title/PCI_passthrough_via_OVMF)
+> [PCI passthrough via OVMF - ArchWiki](https://wiki.archlinux.org/title/PCI_passthrough_via_OVMF)
 
 
 1. 获取显卡的硬件 ID，显卡所在 group 的所有设备的 ID 都记下
@@ -601,7 +601,7 @@ fullScreen = yes
 
 ### 禁用 memballoon
 
-[libvirt/QEMU Installation — Looking Glass B7 documentation](https://looking-glass.io/docs/B7/install_libvirt/#memballoon)
+> [libvirt/QEMU Installation — Looking Glass B7 documentation](https://looking-glass.io/docs/B7/install_libvirt/#memballoon)
 
 memballoon 的目的是提高内存的利用率，但是由于它会不停地"取走"和"归还"虚拟机内存，导致显卡直通时虚拟机内存性能极差。
 
@@ -613,7 +613,7 @@ memballoon 的目的是提高内存的利用率，但是由于它会不停地"�
 
 ### 内存大页
 
-[KVM - Arch Linux 中文维基](https://wiki.archlinuxcn.org/wiki/KVM#%E5%BC%80%E5%90%AF%E5%86%85%E5%AD%98%E5%A4%A7%E9%A1%B5)
+> [KVM - Arch Linux 中文维基](https://wiki.archlinuxcn.org/wiki/KVM#%E5%BC%80%E5%90%AF%E5%86%85%E5%AD%98%E5%A4%A7%E9%A1%B5)
 
 可以大幅提高内存性能。用 Minecraft 实测帧数提升了 20%。注意，设置大页的那部分内存本机无法使用。
 

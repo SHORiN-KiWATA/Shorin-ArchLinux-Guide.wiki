@@ -73,9 +73,7 @@ Win 加 Linux 双系统；分区时创建独立于 Windows 的启动分区（ESP
 
 参考链接：
 
-[Arch Linux 简明指南](https://arch.icekylin.online/)
-
-[安装指南 - Arch Linux 中文维基](https://wiki.archlinuxcn.org/wiki/%E5%AE%89%E8%A3%85%E6%8C%87%E5%8D%97)
+> [Arch Linux 简明指南](https://arch.icekylin.online/) | [安装指南 - Arch Linux 中文维基](https://wiki.archlinuxcn.org/wiki/%E5%AE%89%E8%A3%85%E6%8C%87%E5%8D%97)
 
 ### 可选：调大字体
 
@@ -298,7 +296,7 @@ cfdisk /dev/nvme0n1 #选择自己要使用的硬盘进行分区
   ```shell
   btrfs subvolume create /mnt/@
   btrfs subvolume create /mnt/@home
-  btrfs subvolume create /mnt/@swap #如果你的内存大于等于 16G 且不需要休眠到硬盘功能的话跳过这个
+  btrfs subvolume create /mnt/@swap #如果你的内存大于等于 16G 且不需要休眠到硬盘功能，不做大型项目的话跳过这个
   ```
 
 - 可选：确认
@@ -336,7 +334,7 @@ cfdisk /dev/nvme0n1 #选择自己要使用的硬盘进行分区
 
    由于 `/mnt` 下没有 `/mnt/home` 这个目录，所以要加上 `--mkdir` 命令创建 `/mnt/home` 用来挂载。把 `@home` 子卷挂载到了 `/mnt/home`。
 
-3. 可选：挂载 swap 子卷（如果你的内存大于等于 16G 且不需要休眠功能的话跳过这一步）
+3. 可选：挂载 swap 子卷
 
    ```bash
    mount --mkdir -t btrfs -o subvol=/@swap,compress=zstd /dev/nvme0n1p2 /mnt/swap
@@ -399,19 +397,15 @@ Vim 是以键盘操作为核心理念的文本编辑器，很陌生，但是绝�
 
 知道这些就可以开始使用了。不习惯的话可以安装 `nano`。`nano` 的基础操作只需要记住 `Ctrl+F` 搜索、`Ctrl+S` 保存和 `Ctrl+X` 退出即可。你也可以选择安装 `neovim`，Vim 的加强版，更现代更好用。如果安装 `neovim` 的话后面所有 `vim` 命令都改成 `nvim`。
 
-### 可选：swap 交换空间
+### 可选：硬盘 Swap 交换空间
+
+<details><summary>[展开/收起] 如果内存大于等于 16G 且不需要休眠到硬盘功能，不做大型项目的话跳过硬盘 Swap，后面会配置更适合现代设备的内存 Swap（ZRAM）</summary>
 
 参考链接：
 
-[电源管理/挂起与睡眠 - Arch Linux 中文维基](https://wiki.archlinuxcn.org/wiki/%E7%94%B5%E6%BA%90%E7%AE%A1%E7%90%86/%E6%8C%82%E8%B5%B7%E4%B8%8E%E4%BC%91%E7%9C%A0#%E7%A6%81%E7%94%A8_zswap_%E5%86%99%E5%9B%9E%E4%BB%A5%E4%BB%85%E5%B0%86%E4%BA%A4%E6%8D%A2%E7%A9%BA%E9%97%B4%E7%94%A8%E4%BA%8E%E4%BC%91%E7%9C%A0)
-
-[Swap - ArchWiki](https://wiki.archlinux.org/title/Swap)
-
-[Swap - Manjaro](https://wiki.manjaro.org/index.php/Swap)
+> [电源管理/挂起与睡眠 - Arch Linux 中文维基](https://wiki.archlinuxcn.org/wiki/%E7%94%B5%E6%BA%90%E7%AE%A1%E7%90%86/%E6%8C%82%E8%B5%B7%E4%B8%8E%E4%BC%91%E7%9C%A0#%E7%A6%81%E7%94%A8_zswap_%E5%86%99%E5%9B%9E%E4%BB%A5%E4%BB%85%E5%B0%86%E4%BA%A4%E6%8D%A2%E7%A9%BA%E9%97%B4%E7%94%A8%E4%BA%8E%E4%BC%91%E7%9C%A0) | [Swap - ArchWiki](https://wiki.archlinux.org/title/Swap) | [Swap - Manjaro](https://wiki.manjaro.org/index.php/Swap)
 
 Swap 用来存放内存中的冷数据，提高电脑的运行速度。还能把硬盘当作虚拟内存使用。设置了硬盘 Swap 还可以使用休眠功能。休眠指的是把系统当前状态写入硬盘，然后电脑完全断电，下一次开机恢复到休眠前的状态。硬盘 Swap 有 Swap 分区或者 Swap 文件两种方式，前者配置更简单，后者配置稍复杂，但是更加灵活。这里采用交换文件的方式。
-
-内存 Swap 比硬盘 Swap 更合适现代设备，如果内存大于等于 16G 且不需要休眠到硬盘功能的话跳过这一步，后续会有将内存用作 Swap 的设置（ZRAM）。
 
 swap 大小参考：
 
@@ -445,6 +439,8 @@ swap 大小参考：
    ```bash
    swapon /mnt/swap/swapfile
    ```
+
+</details>
 
 ### 生成 fstab 文件
 
@@ -622,9 +618,7 @@ passwd
 
 ### ZRAM
 
-[zswap - ArchWiki](https://wiki.archlinux.org/title/Zswap)
-
-[zram - ArchWiki](https://wiki.archlinux.org/title/Zram)
+> [zswap - ArchWiki](https://wiki.archlinux.org/title/Zswap) | [zram - ArchWiki](https://wiki.archlinux.org/title/Zram)
 
 ZRAM 将内存的部分空间用作交换空间，如果你没有配置 Swap，请一定配置 ZRAM。
 
@@ -684,7 +678,9 @@ systemctl enable NetworkManager
 
 - 可选：替换网络后端为 `iwd`
 
-   NetworkManager 的无线网默认后端是 `wpa_supplicant`，可以更换为更现代的 `iwd`。注意：部分设备更换 `iwd` 后端可能无法正常联网。
+   <details><summary>NetworkManager 的无线网默认后端是 wpa_supplicant，可以更换为更现代的 iwd。</summary>
+   
+   >注意：部分设备更换 `iwd` 后端可能无法正常联网。
 
    1. 安装 `iwd`
 
@@ -710,6 +706,7 @@ systemctl enable NetworkManager
       [device]
       wifi.backend=iwd
       ```
+   </details>
 
 ### 退出 chroot
 

@@ -10,6 +10,7 @@
 - [配置图形化文档管理器](#配置图形化文档管理器)
   - [Nautilus](#nautilus)
   - [可选：Thunar](#可选thunar)
+  - [可选：dolphin](#可选dolphin)
 - [锁屏](#锁屏)
 - [自动熄屏锁屏睡眠](#自动熄屏锁屏睡眠)
 - [蓝牙](#蓝牙)
@@ -52,27 +53,29 @@ Niri 的一切都是围绕 scrolling layout 滚动布局设计的。Niri 的特�
 
 1. 无限卷轴式平铺
 
-    传统桌面不论是 Windows、Mac、KDE、GNOME、Hyprland、Sway，它们的工作区都只有一个屏幕的大小，新开的窗口会挤占其他窗口的空间。而 Niri 的工作区可以横向无限延伸，像是一个无限长的"卷轴"。
+    传统桌面不论是 Windows、Mac、KDE、GNOME、Hyprland、Sway，它们的工作区都只有一个屏幕的大小，新开的窗口会挤占其他窗口的空间。而 Niri 的工作区可以横向无限延伸，像是一个无限长的"卷轴"，**新开的窗口不会影响已经打开的窗口**。
 
 2. 垂直工作区切换
 
-    顾名思义，工作区切换是垂直的而不是常见的水平切换。
+    工作区切换是上下方向而不是常见的左右切换。
 
 3. 动态工作区数量增减
 
+    常规窗口管理器的工作区数量是固定的，而 Niri 的工作区数量是动态变化的，空的会被自动删除。
+
 4. Column 合并
 
-    可以将窗口合并到同一列，甚至可以开启标签页，这让 Niri 可以同时做到 master 布局、网格布局和标签页布局。
+    可以将窗口合并到同一列，甚至支持开启标签页，这让 Niri 可以同时做到 Master 布局、网格布局和标签页布局。
 
 5. 其他细节设计
 
-    比如 overview、快捷键教程、舒适的默认配置等等。
+    Overview、快捷键教程、舒适的默认配置、详细的默认配置文件注释等等。
 
-这些结合起来组成了极其舒适的桌面体验。
+以上这些结合起来组成了极其舒适的桌面体验。
 
 ## 可选：更换 shell 为 fish
 
-[FishShell](https://fishshell.com/)
+> [FishShell](https://fishshell.com/)
 
 由于会频繁用到命令行，有一个便利的 shell 会方便很多。
 
@@ -84,7 +87,7 @@ sudo pacman -S fish
 
 ## 安装
 
-[Niri-Getting-Started](https://yalter.github.io/niri/Getting-Started.html)
+> [Niri-Getting-Started](https://yalter.github.io/niri/Getting-Started.html)
 
 1. 安装
 
@@ -166,17 +169,17 @@ sudo pacman -S fish
 
 ## 显示器配置
 
-[niri_wiki_outputs](https://github.com/YaLTeR/niri/wiki/Configuration:-Outputs)
+> [niri_wiki_outputs](https://github.com/YaLTeR/niri/wiki/Configuration:-Outputs)
 
-0. 可选：GUI
+1. 可选：临时修改
+
+    使用`wdisplays`临时修改显示设置
 
     ```bash
     sudo pacman -S wdisplays
     ```
 
-    `wdisplays` 用于临时修改显示设置，无法保存到 Niri 文件。
-
-1. 运行命令获取显示器信息
+2. 运行命令获取显示器信息
 
     ```bash
     niri msg outputs
@@ -212,7 +215,7 @@ sudo pacman -S fish
 
     记住 `eDP-1` 和 `DP-2` 这部分名称，然后在 `available modes` 里找到自己需要的模式，格式为 `分辨率@刷新率`。
 
-2. 配置文件内修改 ``output{}``
+3. 配置文件内修改 ``output{}``
 
     左斜杠搜索 `output` 在示例配置下面自己写一个
 
@@ -234,13 +237,13 @@ sudo pacman -S fish
     }
     ```
 
-3. 多显示器的情况
+4. 多显示器的情况
 
     需要给每一个显示器都配置一个 `output{}`，通过 `DP-2` 这样的名称指定该配置生效的显示器。
 
     显示器的位置关系需要一些计算，根据你的显示器的摆放位置，把最左边或者最左上角的显示器的位置设置为 `position x=0 y=0`，然后以此为原点设置其他显示器的位置。
 
-    我的 `eDP-1` 显示器位置是 ``x=0 y=0`` 在最左上角，我想把 DP-2 显示器放在它的右边，那就要更改 `x=0` 的值。eDP-1 的分辨率是 2560x1440，1.33 缩放，那横向像素就是 `2560/1.33=1924.81203008`，约等于 `1925`。那我 DP-2 的位置就应该设置为 ``x=1925 y=0``。以此类推，想放在下面就修改 y 轴的值，设置了旋转的话计算的时候横竖的值也要对应旋转。
+    我的 `eDP-1` 显示器位置在最左上角，所以位置设置成 `x=0 y=0`。我想把 DP-2 显示器放在它的右边，那就要更改 `x=0` 的值。eDP-1 的分辨率是 2560x1440，1.33 缩放，那横向像素就是 `2560/1.33=1924.81203008`，约等于 `1925`。那我 DP-2 的位置就应该设置为 ``x=1925 y=0``。以此类推，想放在下面就修改 y 轴的值，设置了旋转的话计算的时候横竖的值也要对应旋转。
 
     ```text
      output "DP-2"{
@@ -252,7 +255,7 @@ sudo pacman -S fish
 
 ## 关闭鼠标加速
 
-[niri_wiki_input](https://github.com/YaLTeR/niri/wiki/Configuration:-Input)
+> [niri_wiki_input](https://github.com/YaLTeR/niri/wiki/Configuration:-Input)
 
 找到 `input{mouse{}}`，取消 `accel-profile "flat"` 的注释。
 
@@ -269,9 +272,7 @@ mouse {
 
 ## 重要程序
 
-[Niri-List-of-Important_Software](https://yalter.github.io/niri/Important-Software.html)
-
-[Niri-XWayland](https://yalter.github.io/niri/Xwayland.html)
+> [Niri-List-of-Important_Software](https://yalter.github.io/niri/Important-Software.html) | [Niri-XWayland](https://yalter.github.io/niri/Xwayland.html)
 
 1. 安装
 
@@ -339,7 +340,7 @@ mouse {
 ```text
 environment {
     LANG "zh_CN.UTF-8"
-    LC_CTYPE "en_US.UTF-8"
+    LANGUAGE "zh_CN.UTF-8"
 }
 ```
 
@@ -493,9 +494,11 @@ sudo pacman -S ffmpegthumbnailer gvfs-smb nautilus-open-any-terminal file-roller
 
 ### 可选：Thunar
 
-[Xfce4-Projects](https://www.xfce.org/projects)
+<details><summary>[展开/收起] 如果你不想用 Nautilus，我推荐使用 Xfce 生态的 Thunar。功能强大，高度可自定义，且内存占用极低。</summary>
 
-如果你不想用 Nautilus，我推荐使用 `xdg-desktop-portal-gtk` 的 Thunar，功能强大，高度可自定义，且内存占用仅 50MB。
+> [Xfce4-Projects](https://www.xfce.org/projects)
+
+安装：
 
 ```bash
 sudo pacman -S --needed xdg-desktop-portal-gtk thunar tumbler ffmpegthumbnailer poppler-glib gvfs-smb file-roller thunar-archive-plugin gnome-keyring thunar-volman gvfs-mtp gvfs-gphoto2 webp-pixbuf-loader icoextract python-pillow
@@ -560,7 +563,29 @@ sudo pacman -S --needed xdg-desktop-portal-gtk thunar tumbler ffmpegthumbnailer 
 
     >`org.freedesktop.impl.portal.FileChooser=gtk` 设置文件选择用 GTK。
 
-    >如果你使用的是 KDE 的 dolphin，可以把 gtk 改成 KDE。
+</details>
+
+### 可选：dolphin
+
+<details close><summary>[展开/收起] 还可以安装 KDE 生态的 Dolphin。</summary>
+
+1. 安装
+
+    ```
+    sudo pacman -S dolphin xdg-desktop-portal-kde
+    ```
+
+2. 编辑文件选择器
+    
+    ```
+    vim ~/.config/xdg-desktop-portal/niri-portals.conf
+    ```
+
+    ```ini
+    [preferred]
+    default=gnome;gtk;
+    org.freedesktop.impl.portal.FileChooser=kde
+    ```
 
 - Issue: 如果使用 dolphin 没有默认应用菜单
 
@@ -571,8 +596,12 @@ sudo pacman -S --needed xdg-desktop-portal-gtk thunar tumbler ffmpegthumbnailer 
     编辑 Niri 的环境变量
 
     ```text
-    XDG_MENU_PREFIX "arch-"
+    environment {
+        XDG_MENU_PREFIX "arch-"
+    }
     ```
+
+</details>
 
 ## 锁屏
 
@@ -669,7 +698,7 @@ Niri 默认设置了一个 `Mod+Alt+L` 锁屏的快捷键，如果要修改可�
 
 ## 蓝牙
 
-[ArchWiki Bluetooth](https://wiki.archlinux.org/title/Bluetooth)
+> [ArchWiki Bluetooth](https://wiki.archlinux.org/title/Bluetooth)
 
 这里使用 `bluetui`。
 
@@ -766,7 +795,7 @@ sudo systemctl enable --now bluetooth
 
 ### Cliphist
 
-Cliphist 是一个剪贴板历史 CLI（命令行工具），我们可以基于这个工具自定义属于自己的图形界面。
+<details close><summary>[展开/收起] Cliphist 是一个剪贴板历史 CLI（命令行工具），我们可以基于这个工具自定义属于自己的图形界面。</summary>
 
 1. 安装
 
@@ -873,6 +902,7 @@ Cliphist 是一个剪贴板历史 CLI（命令行工具），我们可以基于�
         default-floating-position x=0 y=18 relative-to="top"
     }
     ```
+</details>
 
 ## 截图
 
@@ -890,7 +920,7 @@ Niri 自带了截图功能，不仅可以截区域，还可以截取窗口或者
 sudo pacman -S satty
 ```
 
-- 设置 satty 的复制命令为 `wl-copy`
+- 编辑配置文件
 
     ```bash
     mkdir -p ~/.config/satty
@@ -913,6 +943,8 @@ sudo pacman -S satty
     ]
     ```
 
+    >`copy-command = "wl-copy"`设置 satty 的复制命令为 `wl-copy`，这样才能正确从 satty 复制图片到剪贴板。
+
     >`focus-toggles-toolbars= true` 设置自动隐藏工具栏。
 
     >`actions-on-right-click = ["save-to-clipboard"]` 设置右键复制到剪贴板。
@@ -927,7 +959,7 @@ sudo pacman -S satty
     Mod+Shift+S {spawn-sh "wl-paste | satty -f -";}
     ```
 
-    先用 Niri 的截图工具截图（不论全屏、选择区域、聚焦窗口截图都可以），然后按下这个快捷键手动让 satty 读取剪贴板里的那张截图。最可控，最简单，无额外性能开销。
+    先用 Niri 的截图工具截图（不论全屏、选择区域、聚焦窗口截图都可以），然后按下这个快捷键让 satty 读取剪贴板里的那张截图。最可控，最简单，无额外性能开销。
 
 ## 屏幕分享
 
@@ -946,14 +978,13 @@ spawn-sh-at-startup "dbus-update-activation-environment --systemd WAYLAND_DISPLA
 ```bash
 sudo pacman -S bazaar
 ```
+>这是 Flatpak 的 GUI 商城，需要安装`flatpak`。
 
 ## Alt+Tab 切换窗口
 
-Niri 自带
+>参考：[Configuration:-Recent-Windows](https://github.com/YaLTeR/niri/wiki/Configuration:-Recent-Windows)
 
-<https://github.com/YaLTeR/niri/wiki/Configuration:-Recent-Windows>
-
-以下是一个示例配置
+Niri 自带此功能。以下是一个示例配置，我把快捷键改成了 `Mod+Tab`：
 
 ```text
 // 带缩略图的 Alt+Tab 切换窗口功能（但是我设置的是 Super+Tab，更符合逻辑）
@@ -1042,9 +1073,9 @@ sudo pacman -S brightnessctl
 
 ## 面板（任务栏）
 
-[Github-Wiki-Waybar](https://github.com/Alexays/Waybar/wiki)
+> [Github-Wiki-Waybar](https://github.com/Alexays/Waybar/wiki)
 
-初学使用 waybar 即可
+这里使用 Waybar，一个相当热门、高度可自定义的任务栏。
 
 1. 安装
 
